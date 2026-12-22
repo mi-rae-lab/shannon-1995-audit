@@ -81,6 +81,10 @@ The Lean results hold under the hypotheses in the [proof register](PROOF_STATUS.
 
 The v1.1.0 theorem [Tails.f_nonrejection](ShannonExact/Tails.lean#L52) derives the stronger bound and passes it to that lemma. For $y\geq 0$ with $700y^2=1$, it first proves $y<0.03779644731$. The proof takes $\pi\geq 3.14159265$, an upper estimate of $\arctan y$, the closed-form F survival identity and monotonicity as inputs. It proves that every $0\leq F<0.01$ has upper-tail probability at least $0.99858396$ under those assumptions. The theorem does not take a numerical probability or critical value as a premise.
 
+In v1.2.0 the [analytic proofs](ANALYTIC_PROOFS.md) establish those inputs for the specified density. [`literalF`](ShannonAnalytic.lean) requires only $0\leq x$ and $x<0.01$ for a statistic $x$. Under the defined F(3,21) law, it proves that the probability of the upper ray $(x,\infty)$ exceeds $0.99858396016493309182$ and rules out rejection at 1%. The reference law itself is a modeling choice.
+
+For the separate 1998 comparisons, [`mismatchAfterRounding` and `roundedNegative317`](ShannonAnalytic/Grades.lean) connect the signed rounding ranges to real tail probabilities. The two-sided classification is stable across each range. The lower-tail result for −3.17 would matter only under an appropriate directional test. No theorem establishes the authors' test plan.
+
 The [Python interval calculation](exact_bounds.py) and [Simpson integration](crosscheck.py) separately check the boundary. The two methods share distribution assumptions. Tests check the elementary bounds and the margin in the Lean argument using rational arithmetic. The observed statistic and actual p-value remain unknown.
 
 The most useful records would be the original ANOVA output by outcome, unpooled participant scores, sentence-scoring key, exact test directions, score transformations and the rule for printing statistics. The available evidence warrants focused questions about reporting. It does not establish research misconduct.

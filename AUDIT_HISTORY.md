@@ -14,7 +14,9 @@ The repository owner reports sending **one inquiry to *Science*** about the enve
 
 ## Verification update
 
-[Version 1.1.0](PROOF_STATUS.md) adds a conditional proof linking the analytic F boundary to the printed inequality, checks the transcription before calculation and records the dependencies of all 29 public theorems. The [verification log](verification/run.txt) covers the audit code and calculations. It does not establish any journal action.
+[Version 1.1.0](https://github.com/mi-rae-lab/shannon-1995-audit/blob/v1.1.0/PROOF_STATUS.md) added a conditional proof linking the analytic F boundary to the printed inequality, checked the transcription before calculation and recorded the dependencies of the original 29 public theorems.
+
+[Version 1.2.0](ANALYTIC_PROOFS.md) adds 88 public theorems. It derives the reference tails from density definitions, proves seven numerical enclosures and checks the effect of rounding on all 51 later comparisons. The [combined register](PROOF_STATUS.md) covers 117 public theorems. The original transcriptions and numerical results are unchanged. The [verification log](verification/run.txt) covers the audit code and calculations. It does not establish any journal action.
 
 ## Status by finding
 

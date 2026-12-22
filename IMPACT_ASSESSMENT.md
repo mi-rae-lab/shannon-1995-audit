@@ -9,7 +9,7 @@ The identifiers below refer to [transcribed source entries](data/study_parameter
 
 ## Filter test
 
-**S95-020 · Conflict in the printed notation.** [The 1995 results, p. 303](https://www.cns.nyu.edu/~david/courses/perceptionGrad/Readings/Shannon-Science1995.pdf#page=1), call the cutoff effect significant and print `F(3,21) < 0.01`. Under the conventional upper-tail test, the [tail probability at the boundary](results/probabilities.csv) is about 0.998584. A smaller F gives a larger probability.
+**S95-020 · Conflict in the printed notation.** [The 1995 results, p. 303](https://www.cns.nyu.edu/~david/courses/perceptionGrad/Readings/Shannon-Science1995.pdf#page=1), call the cutoff effect significant and print `F(3,21) < 0.01`. Under the conventional upper-tail test, the [tail probability at the boundary](results/probabilities.csv) is about 0.998584. A smaller nonnegative F gives a larger probability. The [Lean proof](ANALYTIC_PROOFS.md#main-result) derives the tail bound and strict decrease from the specified density.
 
 The printed inequality cannot support the significance claim. An omitted statistic or a mislabeled probability could explain the line. The original ANOVA output by outcome would establish the observed F and p-value. The band-count results and the separate 16 Hz comparisons (S95-021 and S95-022) require their own evidence.
 
@@ -31,7 +31,7 @@ This limits exact reconstruction of the stimuli. A dated program or paired input
 
 ## Vowel comparison
 
-**[1998 Table II, vowels, column 4](https://cpb-us-e2.wpmucdn.com/faculty.sites.uci.edu/dist/6/480/files/2015/08/1998-Shannon-Zeng-Wygonski-JASA.pdf#page=5) · Test direction unresolved.** LOG–LIN versus single channel carries a 1% mark at `t(7) = −3.17`. The [unadjusted two-sided calculation](results/tests_1998.csv) gives about 0.01571, below 5% but above 1%. A prespecified negative-tail test gives about 0.00785 and would support the mark. The planned direction of the test would settle the discrepancy. This is the sole disagreement among 51 classifications under the two-sided convention.
+**[1998 Table II, vowels, column 4](https://cpb-us-e2.wpmucdn.com/faculty.sites.uci.edu/dist/6/480/files/2015/08/1998-Shannon-Zeng-Wygonski-JASA.pdf#page=5) · Test direction unresolved.** LOG–LIN versus single channel carries a 1% mark at `t(7) = −3.17`. The [unadjusted two-sided calculation](results/tests_1998.csv) gives about 0.01571, below 5% but above 1%. A prespecified negative-tail test gives about 0.00785 and would support the mark. The planned direction of the test would settle the discrepancy. This is the sole disagreement among 51 classifications under the two-sided convention. [The proof](ShannonAnalytic/Grades.lean) covers every signed value within 0.005 of each printed statistic, including both endpoints.
 
 ## Sentence comparison
 

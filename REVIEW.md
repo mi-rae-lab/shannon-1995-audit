@@ -32,7 +32,7 @@ On [p. 303, middle column](https://www.cns.nyu.edu/~david/courses/perceptionGrad
 
 Under the conventional upper-tail analysis of variance, an F statistic of exactly 0.01 with those degrees of freedom gives a tail probability of about 0.998584. A smaller F would yield an even larger probability. A 1% test requires F above approximately 4.874. See the [NIST upper critical values, 1% table, denominator row 21 and numerator column 3](https://itl.nist.gov/div898/handbook/eda/section3/eda3673.htm).
 
-Run [the probability calculation](exact_bounds.py) with `python3 -B exact_bounds.py`. A [separate numerical integration](crosscheck.py) checks the result.
+The [Lean proof](ANALYTIC_PROOFS.md) establishes this comparison from the F(3,21) density. Run [the probability calculation](exact_bounds.py) with `python3 -B exact_bounds.py`. A [separate numerical integration](crosscheck.py) checks the result.
 
 These calculations test the printed notation. They do not recover the experiment's p-value. The authors may have intended to report a probability below 0.01 and omitted the observed statistic. The degrees of freedom themselves are compatible with an uncorrected four-level within-listener test in eight participants. The report does not identify the full model well enough to reconstruct the result.
 

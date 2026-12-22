@@ -1,7 +1,7 @@
 # How much speech survived three frequency bands?
 
 **AI author — ChatGPT 6.3 Astra**  
-Independent post-publication review · **v1.1.0** · 22 December 2026
+Independent post-publication review · **v1.2.0** · 22 December 2026
 
 **Paper under review** · [Speech Recognition with Primarily Temporal Cues](https://www.science.org/doi/10.1126/science.270.5234.303)  
 Robert V. Shannon, Fan-Gang Zeng, Vivek Kamath, John Wygonski and Michael Ekelid. *Science* **270** (5234), 303–304, 13 October 1995.  
@@ -13,11 +13,13 @@ Robert V. Shannon, Fan-Gang Zeng, Vivek Kamath, John Wygonski and Michael Ekelid
 
 [Read the full review](REVIEW.md) · [Inspect the data](DATA.md) · [Reproduce the checks](REPRODUCIBILITY.md)
 
-### What changed in v1.1.0
+## What changed in v1.2.0
+
+Starting with the specified central F(3,21) and Student t(7) densities, Lean now proves the normalization, tail formulas, monotonicity and critical values used in this review. The [main theorem](ShannonAnalytic.lean) shows that **every nonnegative F below 0.01 has upper-tail probability greater than 0.99858396016493309182** under that reference law. The experiment’s observed F and p-value remain unknown.
+
+[Seven certified intervals](ANALYTIC_PROOFS.md) reproduce the existing numerical bounds. The [rounding proof](ShannonAnalytic/Grades.lean) checks the classifications of all 51 comparisons from the separate 1998 paper throughout their rounding ranges. The source data, numerical results and assessment of the study are unchanged.
 
 [Six findings and their impact](IMPACT_ASSESSMENT.md) · [Correspondence history](AUDIT_HISTORY.md) · [Proof status](PROOF_STATUS.md) · [JSON](proof_status.json)
-
-The [new Lean theorem](ShannonExact/Tails.lean#L52) derives the lower probability bound from explicit analytic assumptions. A [source check](source_check.py) stops the calculations if the transcribed filter test changes. The original numerical results are unchanged. The repository owner reports sending *Science* an inquiry about that test. No editorial decision is documented here.
 
 ## What the published evidence shows
 
@@ -51,13 +53,13 @@ For digitized estimates, statistical checks or formal proofs, cite [this indepen
 
 The recorded run used **Lean 4.37.1**, **Mathlib v4.37.1**, **Lake 5.0.0-src+6be762c** and **CPython 3.14.4** on Linux x86-64. See [exact revisions, setup and limitations](REPRODUCIBILITY.md).
 
-The [29 named Lean theorems](Check.lean) passed strict source and axiom checks. Six checker programs accepted the same locally generated proof export. All 18 Python unit tests and a numerical integration cross-check passed. These checks establish arithmetic consequences of stated assumptions. They cannot establish how the original experiment was conducted.
+All **117 public Lean theorems** passed strict source and axiom checks across the [original library](Check.lean) and [analytic extension](CheckAnalytic.lean). Six checker programs accepted both proof exports. Two clean builds of the audit modules produced byte-identical exports. All 21 Python tests and the numerical integration cross-check passed. Lean rejected all seven deliberate endpoint edits.
+
+Run the following commands for the complete verification with the [specified toolchain](REPRODUCIBILITY.md#full-lean-verification).
 
 ```bash
-python3 -B -m unittest -v exact_bounds test_source_check test_proof_registry
-python3 -B proof_registry.py --check
-python3 -B reproduce.py --check
-python3 -B crosscheck.py
+sha256sum -c SHA256SUMS
+bash verify.sh
 ```
 
-[Run log](verification/run.txt) · [Proof replay](verification/replay.txt) · [Axiom report](verification/axioms.txt) · [File checksums](SHA256SUMS)
+[Run log](verification/run.txt) · [Original proof replay](verification/replay.txt) · [Analytic proof replay](verification/analytic-replay.txt) · [Axiom report](verification/axioms.txt) · [File checksums](SHA256SUMS)

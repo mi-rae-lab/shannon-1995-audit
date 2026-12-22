@@ -1,5 +1,5 @@
 {
-  "version": "1.1.0",
+  "version": "1.2.0",
   "lean": "4.37.1",
   "mathlib": "v4.37.1",
   "python": "CPython 3.14.4",
@@ -111,15 +111,17 @@
       "assessment": "Printed F inequality conflicts with conventional upper-tail significance.",
       "related_theorems": [
         "ShannonExact.Report.printed_F_cannot_reject",
-        "ShannonExact.Tails.f_nonrejection"
+        "ShannonExact.Tails.f_nonrejection",
+        "ShannonAnalytic.literalF",
+        "ShannonAnalytic.sharpCritical"
       ]
     },
     {
       "source_id": "S95-020",
-      "status": "Computationally Checked",
-      "assessment": "Upper-tail probability at the boundary, not an observed p-value.",
+      "status": "Verified",
+      "assessment": "Lean proves a strict interval of width 10⁻²⁰ for the F(3,21) upper tail at 0.01. Python checks the same endpoints. The observed p-value remains unknown.",
       "related_theorems": [
-        "ShannonExact.Tails.f_boundary"
+        "ShannonAnalytic.fPrecise"
       ]
     },
     {
@@ -153,10 +155,13 @@
     {
       "source_id": "J98-027",
       "status": "Conditionally Verified",
-      "assessment": "The −3.17 mark depends on the tail convention.",
+      "assessment": "For all 51 entries within ±0.005 the only disagreement under the unadjusted two-sided t(7) rule is −3.17 marked a. The lower-tail rule supports that mark. The historical test direction is unknown.",
       "related_theorems": [
         "ShannonExact.Thresholds.unique_mismatch",
-        "ShannonExact.Tails.t_boundary"
+        "ShannonAnalytic.mismatchAfterRounding",
+        "ShannonAnalytic.roundedNegative317",
+        "ShannonAnalytic.tPrecise",
+        "ShannonAnalytic.tLowerPrecise"
       ]
     },
     {
@@ -340,7 +345,7 @@
         "S95-020"
       ],
       "result": "F is below the critical cutoff.",
-      "scope": "F < 0.01 and c ≥ 4.8735. The critical value comes from an external table or interval calculation."
+      "scope": "F < 0.01 and c ≥ 4.8735. The analytic extension proves the cutoff bracket for the reference law."
     },
     {
       "direct_dependencies": [],
@@ -854,6 +859,1804 @@
       ],
       "result": "The signed value lies below the negative critical point throughout the intervals.",
       "scope": "Positive scale, signed value and lower-tail cutoff in their stated ranges."
+    },
+    {
+      "direct_dependencies": [],
+      "hypotheses": [
+        {
+          "name": "hx",
+          "occurs": true
+        }
+      ],
+      "name": "ShannonAnalytic.atanBounds",
+      "status": "Conditionally Verified",
+      "source": "ShannonAnalytic/Bounds.lean#L18",
+      "statement": "theorem atanBounds {x : ℝ} (hx : 0 ≤ x) :\n    x - x ^ 3 / 3 ≤ Real.arctan x ∧\n      Real.arctan x ≤ x - x ^ 3 / 3 + x ^ 5 / 5",
+      "statement_sha256": "026180cbf01fd7249aebda1b1d76710466e73a78bfe1f1ee7aab23ef72a92f13",
+      "source_ids": [],
+      "result": "Bounds arctangent by degree-three and degree-five polynomials on nonnegative inputs.",
+      "scope": "Auxiliary mathematical result."
+    },
+    {
+      "direct_dependencies": [
+        "ShannonAnalytic.atanBounds"
+      ],
+      "hypotheses": [
+        {
+          "name": "hy",
+          "occurs": true
+        },
+        {
+          "name": "hsq",
+          "occurs": true
+        }
+      ],
+      "name": "ShannonAnalytic.atanF",
+      "status": "Conditionally Verified",
+      "source": "ShannonAnalytic/Bounds.lean#L49",
+      "statement": "theorem atanF {y : ℝ} (hy : 0 ≤ y) (hsq : 700 * y ^ 2 = 1) :\n    y - y / 2100 ≤ Real.arctan y ∧\n      Real.arctan y ≤ y - y / 2100 + y / 2450000",
+      "statement_sha256": "e86346c4f2052cc91b6f44365904214d1d2399768b03214d1418911e48545c7e",
+      "source_ids": [
+        "S95-020"
+      ],
+      "result": "Specializes the arctangent bounds to the nonnegative root of 700y² = 1.",
+      "scope": "F(3,21) reference calculation."
+    },
+    {
+      "direct_dependencies": [
+        "ShannonAnalytic.atanBounds"
+      ],
+      "hypotheses": [
+        {
+          "name": "hu",
+          "occurs": true
+        }
+      ],
+      "name": "ShannonAnalytic.atanT",
+      "status": "Conditionally Verified",
+      "source": "ShannonAnalytic/Bounds.lean#L63",
+      "statement": "theorem atanT {u : ℝ} (hu : 0 ≤ u) :\n    u - u ^ 3 / 3 ≤ Real.arctan u ∧ Real.arctan u ≤ u",
+      "statement_sha256": "8305daa3ab1faf7c51b7eba2872056c62c0c460b64120f3f2e47770b9aea2f73",
+      "source_ids": [
+        "J98-004",
+        "J98-027"
+      ],
+      "result": "Bounds arctangent between the cubic and linear polynomials on nonnegative inputs.",
+      "scope": "1998 t(7) reference calculation."
+    },
+    {
+      "direct_dependencies": [],
+      "hypotheses": [
+        {
+          "name": "hy",
+          "occurs": true
+        }
+      ],
+      "name": "ShannonAnalytic.atanShiftBelow",
+      "status": "Conditionally Verified",
+      "source": "ShannonAnalytic/Bounds.lean#L68",
+      "statement": "theorem atanShiftBelow {y : ℝ} (hy : 0 ≤ y) :\n    Real.arctan y = Real.pi / 4 - Real.arctan ((1 - y) / (y + 1))",
+      "statement_sha256": "08c0feb5b9bf0e68bfa526776004454158cd6a6ed572b6c98bf59721bf85396f",
+      "source_ids": [],
+      "result": "Rewrites arctangent as π/4 minus a shifted arctangent for y ≥ 0.",
+      "scope": "Auxiliary mathematical result."
+    },
+    {
+      "direct_dependencies": [
+        "ShannonAnalytic.atanShiftBelow"
+      ],
+      "hypotheses": [
+        {
+          "name": "hy",
+          "occurs": true
+        }
+      ],
+      "name": "ShannonAnalytic.atanShift",
+      "status": "Conditionally Verified",
+      "source": "ShannonAnalytic/Bounds.lean#L76",
+      "statement": "theorem atanShift {y : ℝ} (hy : 1 ≤ y) :\n    Real.arctan y = Real.pi / 4 + Real.arctan ((y - 1) / (y + 1))",
+      "statement_sha256": "b3b7b569d485224061573274754a75b4cadb8b08651d1f0580dead2a64a69f99",
+      "source_ids": [],
+      "result": "Rewrites arctangent as π/4 plus a shifted arctangent for y ≥ 1.",
+      "scope": "Auxiliary mathematical result."
+    },
+    {
+      "direct_dependencies": [
+        "ShannonAnalytic.fAntitone"
+      ],
+      "hypotheses": [],
+      "name": "ShannonAnalytic.fCriticalBracket",
+      "status": "Verified",
+      "source": "ShannonAnalytic/Critical.lean#L38",
+      "statement": "theorem fCriticalBracket :\n    1/100 < fTail (48735/10000) ∧ fTail (48745/10000) < 1/100",
+      "statement_sha256": "cdf3eabb731ff5acc5d4eb481f0f6bafced0e67151e1da5108a4a167fda1cf69",
+      "source_ids": [
+        "S95-020"
+      ],
+      "result": "The upper tail crosses 1% between 4.8735 and 4.8745.",
+      "scope": "F(3,21) reference calculation."
+    },
+    {
+      "direct_dependencies": [
+        "ShannonAnalytic.fCriticalBracket",
+        "ShannonAnalytic.fAntitone"
+      ],
+      "hypotheses": [
+        {
+          "name": "hc",
+          "occurs": true
+        }
+      ],
+      "name": "ShannonAnalytic.fCriticalRounding",
+      "status": "Conditionally Verified",
+      "source": "ShannonAnalytic/Critical.lean#L44",
+      "statement": "theorem fCriticalRounding {c : ℝ} (hc : fTail c = 1/100) :\n    48735/10000 < c ∧ c < 48745/10000",
+      "statement_sha256": "cf4bf1b3d21eefc54582728cf641c4c797aa5c1ca91e7c11b459f3fa2e9e2f2e",
+      "source_ids": [
+        "S95-020"
+      ],
+      "result": "Any 1% critical value lies strictly inside that rounding interval.",
+      "scope": "F(3,21) reference calculation."
+    },
+    {
+      "direct_dependencies": [
+        "ShannonExact.Report.printed_F_cannot_reject",
+        "ShannonAnalytic.fCriticalRounding"
+      ],
+      "hypotheses": [
+        {
+          "name": "hf",
+          "occurs": true
+        },
+        {
+          "name": "hc",
+          "occurs": true
+        }
+      ],
+      "name": "ShannonAnalytic.printedBelowCritical",
+      "status": "Conditionally Verified",
+      "source": "ShannonAnalytic/Critical.lean#L52",
+      "statement": "theorem printedBelowCritical {F c : ℝ} (hf : F < 1/100) (hc : fTail c = 1/100) :\n    F < c ∧ ¬ (c ≤ F)",
+      "statement_sha256": "896ff39106d76fb42aa3da894754d16365398f07b2e3816ab599e8d7849295eb",
+      "source_ids": [
+        "S95-020"
+      ],
+      "result": "Any F below 0.01 lies below every 1% upper-tail cutoff.",
+      "scope": "F(3,21) reference calculation."
+    },
+    {
+      "direct_dependencies": [],
+      "hypotheses": [],
+      "name": "ShannonAnalytic.fKernel_continuousOn",
+      "status": "Verified",
+      "source": "ShannonAnalytic/Density.lean#L29",
+      "statement": "theorem fKernel_continuousOn : ContinuousOn fKernel (Set.Ici 0)",
+      "statement_sha256": "59fe7c3a8c4ffe174c1e2a5ff6bb22d1385e5b591b40b83e6caa0f693a84713a",
+      "source_ids": [
+        "S95-020"
+      ],
+      "result": "The F kernel is continuous on the nonnegative half-line.",
+      "scope": "F(3,21) reference calculation."
+    },
+    {
+      "direct_dependencies": [],
+      "hypotheses": [],
+      "name": "ShannonAnalytic.tKernel_continuous",
+      "status": "Verified",
+      "source": "ShannonAnalytic/Density.lean#L36",
+      "statement": "theorem tKernel_continuous : Continuous tKernel",
+      "statement_sha256": "e82c35d98cbc2cbcf3ab0d326f699906eb73727d33849a7f85ec57de2c36851b",
+      "source_ids": [
+        "J98-004",
+        "J98-027"
+      ],
+      "result": "The t kernel is continuous on the real line.",
+      "scope": "1998 t(7) reference calculation."
+    },
+    {
+      "direct_dependencies": [
+        "ShannonAnalytic.fKernel_continuousOn"
+      ],
+      "hypotheses": [
+        {
+          "name": "hy",
+          "occurs": true
+        }
+      ],
+      "name": "ShannonAnalytic.fMass_subst",
+      "status": "Conditionally Verified",
+      "source": "ShannonAnalytic/Density.lean#L43",
+      "statement": "theorem fMass_subst {y : ℝ} (hy : 0 ≤ y) :\n    fMass (7 * y^2) =\n      14 * Real.sqrt 7 * (∫ u in (0 : ℝ)..y, u^2 / (1 + u^2)^12)",
+      "statement_sha256": "c79e34c9f0150e1c206b4b701f4b20ffa5b29f16f24c21aa2f3bdcb171a0e4a0",
+      "source_ids": [
+        "S95-020"
+      ],
+      "result": "Substituting 7y² expresses the mass as an integral of a rational function for y ≥ 0.",
+      "scope": "F(3,21) reference calculation."
+    },
+    {
+      "direct_dependencies": [],
+      "hypotheses": [],
+      "name": "ShannonAnalytic.tMass_subst",
+      "status": "Verified",
+      "source": "ShannonAnalytic/Density.lean#L70",
+      "statement": "theorem tMass_subst (y : ℝ) :\n    tMass (Real.sqrt 7 * y) =\n      Real.sqrt 7 * (∫ u in (0 : ℝ)..y, 1 / (1 + u^2)^4)",
+      "statement_sha256": "ec62f07c79eaae61bebac72178fae1ae1a3d9cf852ea8a703bcd8c03296ca78b",
+      "source_ids": [
+        "J98-004",
+        "J98-027"
+      ],
+      "result": "Substituting √7 y expresses the signed integral from zero through a rational integrand.",
+      "scope": "1998 t(7) reference calculation."
+    },
+    {
+      "direct_dependencies": [
+        "ShannonAnalytic.fKernel_continuousOn"
+      ],
+      "hypotheses": [
+        {
+          "name": "hx",
+          "occurs": true
+        },
+        {
+          "name": "hxy",
+          "occurs": true
+        }
+      ],
+      "name": "ShannonAnalytic.fMass_mono",
+      "status": "Conditionally Verified",
+      "source": "ShannonAnalytic/Density.lean#L85",
+      "statement": "theorem fMass_mono {x y : ℝ} (hx : 0 ≤ x) (hxy : x ≤ y) : fMass x ≤ fMass y",
+      "statement_sha256": "87d9f461e83314a5f29189dda4b25ff3ecbb234fb8b0a9bd42745b647995bd75",
+      "source_ids": [
+        "S95-020"
+      ],
+      "result": "The integrated F kernel is nondecreasing for nonnegative arguments.",
+      "scope": "F(3,21) reference calculation."
+    },
+    {
+      "direct_dependencies": [
+        "ShannonAnalytic.tKernel_continuous"
+      ],
+      "hypotheses": [
+        {
+          "name": "hx",
+          "occurs": true
+        },
+        {
+          "name": "hxy",
+          "occurs": true
+        }
+      ],
+      "name": "ShannonAnalytic.tMass_mono",
+      "status": "Conditionally Verified",
+      "source": "ShannonAnalytic/Density.lean#L95",
+      "statement": "theorem tMass_mono {x y : ℝ} (hx : 0 ≤ x) (hxy : x ≤ y) : tMass x ≤ tMass y",
+      "statement_sha256": "9a90c8999991bdc048bfce25e441b6ebf79fc6460ab4b539151f937a94abbbb9",
+      "source_ids": [
+        "J98-004",
+        "J98-027"
+      ],
+      "result": "The integrated kernel is nondecreasing on the nonnegative half-line.",
+      "scope": "1998 t(7) reference calculation."
+    },
+    {
+      "direct_dependencies": [
+        "ShannonAnalytic.tAntitone",
+        "ShannonAnalytic.tCritical05Bracket",
+        "ShannonAnalytic.tCritical01Bracket"
+      ],
+      "hypotheses": [
+        {
+          "name": "hx",
+          "occurs": true
+        },
+        {
+          "name": "hc",
+          "occurs": true
+        }
+      ],
+      "name": "ShannonAnalytic.gradeAtReal",
+      "status": "Conditionally Verified",
+      "source": "ShannonAnalytic/Grades.lean#L22",
+      "statement": "theorem gradeAtReal {v : ℤ} {x : ℝ} (hx : |x - (v : ℝ)/100| ≤ 1/200)\n    (hc : grade v ≠ .uncertain) :\n    grade v = (if tTwo |x| < 1/100 then .a else if tTwo |x| < 1/20 then .b else .blank)",
+      "statement_sha256": "9aa742456ab648ca3dc3495b836e7c8a53b90c988d7c2904be29f1f0096aaaab",
+      "source_ids": [
+        "J98-004",
+        "J98-027"
+      ],
+      "result": "A definite integer grade agrees with the two-sided probability rule within ±0.005.",
+      "scope": "1998 t(7) reference calculation."
+    },
+    {
+      "direct_dependencies": [
+        "ShannonExact.Thresholds.all_classified",
+        "ShannonAnalytic.gradeAtReal"
+      ],
+      "hypotheses": [
+        {
+          "name": "he",
+          "occurs": true
+        },
+        {
+          "name": "hx",
+          "occurs": true
+        }
+      ],
+      "name": "ShannonAnalytic.gradeAllEntries",
+      "status": "Conditionally Verified",
+      "source": "ShannonAnalytic/Grades.lean#L63",
+      "statement": "theorem gradeAllEntries {e : Entry} (he : e ∈ entries) {x : ℝ}\n    (hx : |x - (e.1 : ℝ)/100| ≤ 1/200) :\n    grade e.1 = (if tTwo |x| < 1/100 then .a else if tTwo |x| < 1/20 then .b else .blank)",
+      "statement_sha256": "b3abcc75d768c606f58d2012df750b622004c85697149a4be0719d44e08f7420",
+      "source_ids": [
+        "J98-004",
+        "J98-027"
+      ],
+      "result": "The two-sided rule agrees with the integer classifier throughout each of the 51 rounding intervals.",
+      "scope": "1998 t(7) reference calculation."
+    },
+    {
+      "direct_dependencies": [
+        "ShannonExact.Thresholds.unique_mismatch",
+        "ShannonAnalytic.gradeAllEntries"
+      ],
+      "hypotheses": [
+        {
+          "name": "he",
+          "occurs": true
+        },
+        {
+          "name": "hx",
+          "occurs": true
+        }
+      ],
+      "name": "ShannonAnalytic.mismatchAfterRounding",
+      "status": "Conditionally Verified",
+      "source": "ShannonAnalytic/Grades.lean#L70",
+      "statement": "theorem mismatchAfterRounding {e : Entry} (he : e ∈ entries) {x : ℝ}\n    (hx : |x - (e.1 : ℝ)/100| ≤ 1/200) :\n    (if tTwo |x| < 1/100 then Mark.a else if tTwo |x| < 1/20 then .b else .blank) ≠ e.2\n      ↔ e = (-317, .a)",
+      "statement_sha256": "ad068fbfed9cc24fa9b72ab1f18536aae5665981a575346deb899407233202bd",
+      "source_ids": [
+        "J98-004",
+        "J98-027"
+      ],
+      "result": "Only −3.17 marked a disagrees with the unadjusted two-sided rule, even allowing ±0.005.",
+      "scope": "1998 t(7) reference calculation."
+    },
+    {
+      "direct_dependencies": [
+        "ShannonAnalytic.tAntitone",
+        "ShannonAnalytic.student_lower_tail",
+        "ShannonAnalytic.tCritical01Bracket",
+        "ShannonAnalytic.tCritical02Bracket"
+      ],
+      "hypotheses": [
+        {
+          "name": "hx",
+          "occurs": true
+        }
+      ],
+      "name": "ShannonAnalytic.roundedNegative317",
+      "status": "Conditionally Verified",
+      "source": "ShannonAnalytic/Grades.lean#L81",
+      "statement": "theorem roundedNegative317 {x : ℝ} (hx : |x - (-317 : ℝ)/100| ≤ 1/200) :\n    1/100 < tTwo |x| ∧ tTwo |x| < 1/20 ∧\n      (∫ t in Set.Iio x, tKernel t / (2*tTotal)) < 1/100",
+      "statement_sha256": "5dc9496c609d8d199aad0c94e26421c059c066b0fd1d7a1ca4841223b9717923",
+      "source_ids": [
+        "J98-004",
+        "J98-027"
+      ],
+      "result": "Throughout [−3.175, −3.165], the two-sided tail lies between 1% and 5% and the lower tail is below 1%.",
+      "scope": "1998 t(7) reference calculation."
+    },
+    {
+      "direct_dependencies": [],
+      "hypotheses": [],
+      "name": "ShannonAnalytic.fTotal_pos",
+      "status": "Verified",
+      "source": "ShannonAnalytic/Laws.lean#L22",
+      "statement": "theorem fTotal_pos : 0 < fTotal",
+      "statement_sha256": "4818a13ab43281a9854f037ebfea798e2dad1acf2be9f1536f1d9401e8507b73",
+      "source_ids": [
+        "S95-020"
+      ],
+      "result": "The proposed normalizing constant is positive.",
+      "scope": "F(3,21) reference calculation."
+    },
+    {
+      "direct_dependencies": [],
+      "hypotheses": [],
+      "name": "ShannonAnalytic.tTotal_pos",
+      "status": "Verified",
+      "source": "ShannonAnalytic/Laws.lean#L23",
+      "statement": "theorem tTotal_pos : 0 < tTotal",
+      "statement_sha256": "5c6aff70fa8eb77b029d8404a8d676ff35d932374162c6769f1c49854d13cb73",
+      "source_ids": [
+        "J98-004",
+        "J98-027"
+      ],
+      "result": "The normalizing constant for the positive half-line is positive.",
+      "scope": "1998 t(7) reference calculation."
+    },
+    {
+      "direct_dependencies": [],
+      "hypotheses": [
+        {
+          "name": "hx",
+          "occurs": true
+        }
+      ],
+      "name": "ShannonAnalytic.fKernel_nonneg",
+      "status": "Conditionally Verified",
+      "source": "ShannonAnalytic/Laws.lean#L25",
+      "statement": "theorem fKernel_nonneg (x : ℝ) (hx : 0 ≤ x) : 0 ≤ fKernel x",
+      "statement_sha256": "b773da6d00d49218b852a99b8972ea89665e409e48639f38c9e3061a54721781",
+      "source_ids": [
+        "S95-020"
+      ],
+      "result": "The kernel is nonnegative on its support.",
+      "scope": "F(3,21) reference calculation."
+    },
+    {
+      "direct_dependencies": [],
+      "hypotheses": [
+        {
+          "name": "_hx",
+          "occurs": false
+        }
+      ],
+      "name": "ShannonAnalytic.tKernel_nonneg",
+      "status": "Conditionally Verified",
+      "source": "ShannonAnalytic/Laws.lean#L28",
+      "statement": "theorem tKernel_nonneg (x : ℝ) (_hx : 0 ≤ x) : 0 ≤ tKernel x",
+      "statement_sha256": "61eb6940bf43c312d04957dee73eab70608a53b84a1f3a52810387ee1e5f74f7",
+      "source_ids": [
+        "J98-004",
+        "J98-027"
+      ],
+      "result": "The kernel is nonnegative on the positive half-line and at zero.",
+      "scope": "1998 t(7) reference calculation."
+    },
+    {
+      "direct_dependencies": [
+        "ShannonAnalytic.fMass_subst",
+        "ShannonAnalytic.primitiveF"
+      ],
+      "hypotheses": [
+        {
+          "name": "hy",
+          "occurs": true
+        }
+      ],
+      "name": "ShannonAnalytic.fMass_formula",
+      "status": "Conditionally Verified",
+      "source": "ShannonAnalytic/Laws.lean#L32",
+      "statement": "theorem fMass_formula {y : ℝ} (hy : 0 ≤ y) :\n    fMass (7 * y^2) = 14 * Real.sqrt 7 * (J 10 y - J 11 y)",
+      "statement_sha256": "3db9313a60ec4746bf06160646055ebfaa44b8ddec78b2a968d397e03dae27dd",
+      "source_ids": [
+        "S95-020"
+      ],
+      "result": "The integral up to 7y² is 14√7 times J₁₀ − J₁₁ for y ≥ 0.",
+      "scope": "F(3,21) reference calculation."
+    },
+    {
+      "direct_dependencies": [
+        "ShannonAnalytic.tMass_subst",
+        "ShannonAnalytic.primitiveT"
+      ],
+      "hypotheses": [],
+      "name": "ShannonAnalytic.tMass_formula",
+      "status": "Verified",
+      "source": "ShannonAnalytic/Laws.lean#L36",
+      "statement": "theorem tMass_formula (y : ℝ) : tMass (Real.sqrt 7 * y) = Real.sqrt 7 * J 3 y",
+      "statement_sha256": "e58f6b77537cf97f5c19b6a0f51f935abf9a73672bff6f78a3df47b729fffd48",
+      "source_ids": [
+        "J98-004",
+        "J98-027"
+      ],
+      "result": "The integral from zero to √7 y equals √7 times J₃.",
+      "scope": "1998 t(7) reference calculation."
+    },
+    {
+      "direct_dependencies": [
+        "ShannonAnalytic.fMass_formula",
+        "ShannonAnalytic.J_limit",
+        "ShannonAnalytic.weightF"
+      ],
+      "hypotheses": [],
+      "name": "ShannonAnalytic.fMass_limit",
+      "status": "Verified",
+      "source": "ShannonAnalytic/Laws.lean#L39",
+      "statement": "theorem fMass_limit : Tendsto fMass atTop (𝓝 fTotal)",
+      "statement_sha256": "3021a5e5a4384edbc264021b2632229ac0701b94f6a64726b1cafe027ece66bd",
+      "source_ids": [
+        "S95-020"
+      ],
+      "result": "The finite integral tends to the proposed total at infinity.",
+      "scope": "F(3,21) reference calculation."
+    },
+    {
+      "direct_dependencies": [
+        "ShannonAnalytic.tMass_formula",
+        "ShannonAnalytic.J_limit",
+        "ShannonAnalytic.weightT"
+      ],
+      "hypotheses": [],
+      "name": "ShannonAnalytic.tMass_limit",
+      "status": "Verified",
+      "source": "ShannonAnalytic/Laws.lean#L51",
+      "statement": "theorem tMass_limit : Tendsto tMass atTop (𝓝 tTotal)",
+      "statement_sha256": "e8ca4f137a2c2dde80ecd8838cc366712ebaaebd1866c9ace5a53e4b970765a0",
+      "source_ids": [
+        "J98-004",
+        "J98-027"
+      ],
+      "result": "The finite integral tends to the proposed positive half-line mass at infinity.",
+      "scope": "1998 t(7) reference calculation."
+    },
+    {
+      "direct_dependencies": [
+        "ShannonAnalytic.fKernel_continuousOn",
+        "ShannonAnalytic.fKernel_nonneg",
+        "ShannonAnalytic.fMass_limit",
+        "ShannonAnalytic.total_of_limit"
+      ],
+      "hypotheses": [],
+      "name": "ShannonAnalytic.fIntegral",
+      "status": "Verified",
+      "source": "ShannonAnalytic/Laws.lean#L61",
+      "statement": "theorem fIntegral : IntegrableOn fKernel (Ioi 0) ∧\n    (∫ t in Ioi (0:ℝ), fKernel t) = fTotal",
+      "statement_sha256": "9eb8c0eebef7becf3169b12f3d0f8132fd4a423d2a8132e1df76ca42d41621fc",
+      "source_ids": [
+        "S95-020"
+      ],
+      "result": "The positive half-line integral exists and equals fTotal.",
+      "scope": "F(3,21) reference calculation."
+    },
+    {
+      "direct_dependencies": [
+        "ShannonAnalytic.tKernel_continuous",
+        "ShannonAnalytic.tKernel_nonneg",
+        "ShannonAnalytic.tMass_limit",
+        "ShannonAnalytic.total_of_limit"
+      ],
+      "hypotheses": [],
+      "name": "ShannonAnalytic.tIntegral",
+      "status": "Verified",
+      "source": "ShannonAnalytic/Laws.lean#L65",
+      "statement": "theorem tIntegral : IntegrableOn tKernel (Ioi 0) ∧\n    (∫ t in Ioi (0:ℝ), tKernel t) = tTotal",
+      "statement_sha256": "86e98b9974f559e8d76c34c8ea9c6f0e50456874acd4e2a65da2e89fa6e57714",
+      "source_ids": [
+        "J98-004",
+        "J98-027"
+      ],
+      "result": "The positive half-line integral exists and equals tTotal.",
+      "scope": "1998 t(7) reference calculation."
+    },
+    {
+      "direct_dependencies": [
+        "ShannonAnalytic.fTotal_pos",
+        "ShannonAnalytic.fKernel_nonneg",
+        "ShannonAnalytic.fIntegral",
+        "ShannonAnalytic.kernelMeasure_isProbability"
+      ],
+      "hypotheses": [],
+      "name": "ShannonAnalytic.fProbability",
+      "status": "Verified",
+      "source": "ShannonAnalytic/Laws.lean#L72",
+      "statement": "theorem fProbability : IsProbabilityMeasure fLaw",
+      "statement_sha256": "f6841fef24ee500e25812b4736bb38896112aa632d9a41fdec91ac4fbbaefc2e",
+      "source_ids": [
+        "S95-020"
+      ],
+      "result": "The normalized kernel defines a probability measure.",
+      "scope": "F(3,21) reference calculation."
+    },
+    {
+      "direct_dependencies": [
+        "ShannonAnalytic.tTotal_pos",
+        "ShannonAnalytic.tKernel_nonneg",
+        "ShannonAnalytic.tIntegral",
+        "ShannonAnalytic.kernelMeasure_isProbability"
+      ],
+      "hypotheses": [],
+      "name": "ShannonAnalytic.absTProbability",
+      "status": "Verified",
+      "source": "ShannonAnalytic/Laws.lean#L75",
+      "statement": "theorem absTProbability : IsProbabilityMeasure absTLaw",
+      "statement_sha256": "4b635423966b19b6276b77fb5c07b752aa86f68533a0590d3c521b0fa5ab9d5f",
+      "source_ids": [
+        "J98-004",
+        "J98-027"
+      ],
+      "result": "The normalized positive half-line kernel defines a probability measure for the magnitude.",
+      "scope": "1998 t(7) reference calculation."
+    },
+    {
+      "direct_dependencies": [
+        "ShannonAnalytic.fProbability",
+        "ShannonAnalytic.kernelMeasure_tail_antitone"
+      ],
+      "hypotheses": [],
+      "name": "ShannonAnalytic.fAntitone",
+      "status": "Verified",
+      "source": "ShannonAnalytic/Laws.lean#L81",
+      "statement": "theorem fAntitone : Antitone fTail",
+      "statement_sha256": "892ccab9e630b73113ff2bcdc2538360f334a6200b134e46208a434828c86169",
+      "source_ids": [
+        "S95-020"
+      ],
+      "result": "The upper-tail probability is nonincreasing on the real line.",
+      "scope": "F(3,21) reference calculation."
+    },
+    {
+      "direct_dependencies": [
+        "ShannonAnalytic.absTProbability",
+        "ShannonAnalytic.kernelMeasure_tail_antitone"
+      ],
+      "hypotheses": [],
+      "name": "ShannonAnalytic.tAntitone",
+      "status": "Verified",
+      "source": "ShannonAnalytic/Laws.lean#L84",
+      "statement": "theorem tAntitone : Antitone tTwo",
+      "statement_sha256": "4d5740dfed516d5d7ec999f1dc8489784044392202589e12ab65792b965a732b",
+      "source_ids": [
+        "J98-004",
+        "J98-027"
+      ],
+      "result": "The upper tail of the magnitude is nonincreasing on the real line.",
+      "scope": "1998 t(7) reference calculation."
+    },
+    {
+      "direct_dependencies": [
+        "ShannonAnalytic.fTotal_pos",
+        "ShannonAnalytic.fKernel_nonneg",
+        "ShannonAnalytic.fIntegral",
+        "ShannonAnalytic.normalized_tail",
+        "ShannonAnalytic.kernelMeasure_tail"
+      ],
+      "hypotheses": [
+        {
+          "name": "hx",
+          "occurs": true
+        }
+      ],
+      "name": "ShannonAnalytic.fTail_eq",
+      "status": "Conditionally Verified",
+      "source": "ShannonAnalytic/Laws.lean#L87",
+      "statement": "theorem fTail_eq {x : ℝ} (hx : 0 ≤ x) : fTail x = 1 - fMass x / fTotal",
+      "statement_sha256": "09063fadba2df9ebea8304c3cff32636828da29a3a2bfc254d30b4b77a6c6c50",
+      "source_ids": [
+        "S95-020"
+      ],
+      "result": "For x ≥ 0 the tail equals one minus the normalized integral up to x.",
+      "scope": "F(3,21) reference calculation."
+    },
+    {
+      "direct_dependencies": [
+        "ShannonAnalytic.tTotal_pos",
+        "ShannonAnalytic.tKernel_nonneg",
+        "ShannonAnalytic.tIntegral",
+        "ShannonAnalytic.normalized_tail",
+        "ShannonAnalytic.kernelMeasure_tail"
+      ],
+      "hypotheses": [
+        {
+          "name": "hx",
+          "occurs": true
+        }
+      ],
+      "name": "ShannonAnalytic.tTwo_eq",
+      "status": "Conditionally Verified",
+      "source": "ShannonAnalytic/Laws.lean#L91",
+      "statement": "theorem tTwo_eq {x : ℝ} (hx : 0 ≤ x) : tTwo x = 1 - tMass x / tTotal",
+      "statement_sha256": "90b17a7a935fbbdecf9610c2426273313eb0d8016ba31342af2d2f913103728f",
+      "source_ids": [
+        "J98-004",
+        "J98-027"
+      ],
+      "result": "For x ≥ 0 the magnitude tail equals one minus the normalized integral up to x.",
+      "scope": "1998 t(7) reference calculation."
+    },
+    {
+      "direct_dependencies": [
+        "ShannonAnalytic.fMass_formula",
+        "ShannonAnalytic.fTail_eq"
+      ],
+      "hypotheses": [
+        {
+          "name": "hy",
+          "occurs": true
+        }
+      ],
+      "name": "ShannonAnalytic.fClosed",
+      "status": "Conditionally Verified",
+      "source": "ShannonAnalytic/Laws.lean#L95",
+      "statement": "theorem fClosed {y : ℝ} (hy : 0 ≤ y) :\n    (1 - fTail (7 * y^2)) * Real.pi = 2 * (J 10 y - J 11 y) / (4199 / 524288)",
+      "statement_sha256": "fe3e2a185c8770183400ae474fe7b4572705d412d9b3c94ef8b464dd424b72b4",
+      "source_ids": [
+        "S95-020"
+      ],
+      "result": "Expresses the complementary probability at 7y² through J₁₀ − J₁₁ for y ≥ 0.",
+      "scope": "F(3,21) reference calculation."
+    },
+    {
+      "direct_dependencies": [
+        "ShannonAnalytic.tMass_formula",
+        "ShannonAnalytic.tTwo_eq"
+      ],
+      "hypotheses": [
+        {
+          "name": "hy",
+          "occurs": true
+        }
+      ],
+      "name": "ShannonAnalytic.tClosed",
+      "status": "Conditionally Verified",
+      "source": "ShannonAnalytic/Laws.lean#L103",
+      "statement": "theorem tClosed {y : ℝ} (hy : 0 ≤ y) :\n    (1 - tTwo (Real.sqrt 7 * y)) * Real.pi = 2 * J 3 y / (5 / 16)",
+      "statement_sha256": "d7b118f82aa31b427abff35ec3652292c84be8bf08bf3d280a26ecde2760d29d",
+      "source_ids": [
+        "J98-004",
+        "J98-027"
+      ],
+      "result": "Expresses the complement of the magnitude tail at √7 y through J₃ for y ≥ 0.",
+      "scope": "1998 t(7) reference calculation."
+    },
+    {
+      "direct_dependencies": [],
+      "hypotheses": [
+        {
+          "name": "hc",
+          "occurs": true
+        },
+        {
+          "name": "hp",
+          "occurs": true
+        },
+        {
+          "name": "hl",
+          "occurs": true
+        }
+      ],
+      "name": "ShannonAnalytic.total_of_limit",
+      "status": "Conditionally Verified",
+      "source": "ShannonAnalytic/Normalize.lean#L21",
+      "statement": "theorem total_of_limit {k : ℝ → ℝ} {c : ℝ}\n    (hc : ContinuousOn k (Ici 0)) (hp : ∀ x, 0 ≤ x → 0 ≤ k x)\n    (hl : Tendsto (fun x => ∫ t in (0 : ℝ)..x, k t) atTop (𝓝 c)) :\n    IntegrableOn k (Ioi 0) ∧ (∫ t in Ioi (0 : ℝ), k t) = c",
+      "statement_sha256": "d75701b321fb1c778b606bb9043126613a78237f401785712eb062a4f8bd5535",
+      "source_ids": [],
+      "result": "Continuity, nonnegativity and a finite integral limit give the integral on the positive half-line.",
+      "scope": "Auxiliary mathematical result."
+    },
+    {
+      "direct_dependencies": [],
+      "hypotheses": [
+        {
+          "name": "hi",
+          "occurs": true
+        },
+        {
+          "name": "hx",
+          "occurs": true
+        }
+      ],
+      "name": "ShannonAnalytic.tail_split",
+      "status": "Conditionally Verified",
+      "source": "ShannonAnalytic/Normalize.lean#L40",
+      "statement": "theorem tail_split {k : ℝ → ℝ} {x : ℝ}\n    (hi : IntegrableOn k (Ioi 0)) (hx : 0 ≤ x) :\n    (∫ t in Ioi (0 : ℝ), k t) = (∫ t in (0 : ℝ)..x, k t) + (∫ t in Ioi x, k t)",
+      "statement_sha256": "9145009886c9e86f24579949163a49eab63458b2bafa891d79656cb746700774",
+      "source_ids": [],
+      "result": "Splits the positive half-line integral at a nonnegative point under integrability.",
+      "scope": "Auxiliary mathematical result."
+    },
+    {
+      "direct_dependencies": [],
+      "hypotheses": [
+        {
+          "name": "hi",
+          "occurs": true
+        },
+        {
+          "name": "hp",
+          "occurs": true
+        },
+        {
+          "name": "htot",
+          "occurs": true
+        },
+        {
+          "name": "hc",
+          "occurs": true
+        }
+      ],
+      "name": "ShannonAnalytic.normalize_kernel",
+      "status": "Conditionally Verified",
+      "source": "ShannonAnalytic/Normalize.lean#L46",
+      "statement": "theorem normalize_kernel {k : ℝ → ℝ} {c : ℝ}\n    (hi : IntegrableOn k (Ioi 0)) (hp : ∀ x, 0 ≤ x → 0 ≤ k x)\n    (htot : (∫ t in Ioi (0 : ℝ), k t) = c) (hc : 0 < c) :\n    IntegrableOn (fun t => k t / c) (Ioi 0) ∧\n    (∀ x, 0 ≤ x → 0 ≤ k x / c) ∧ (∫ t in Ioi (0 : ℝ), k t / c) = 1",
+      "statement_sha256": "6b7f49848e443a921c1ccb4ec7c490c2d7614b69feb8b1e402be1f5e616bd892",
+      "source_ids": [],
+      "result": "Dividing a nonnegative integrable kernel by its positive mass gives a density of total mass one.",
+      "scope": "Auxiliary mathematical result."
+    },
+    {
+      "direct_dependencies": [
+        "ShannonAnalytic.tail_split"
+      ],
+      "hypotheses": [
+        {
+          "name": "hi",
+          "occurs": true
+        },
+        {
+          "name": "hx",
+          "occurs": true
+        },
+        {
+          "name": "htot",
+          "occurs": true
+        },
+        {
+          "name": "hc",
+          "occurs": true
+        }
+      ],
+      "name": "ShannonAnalytic.normalized_tail",
+      "status": "Conditionally Verified",
+      "source": "ShannonAnalytic/Normalize.lean#L56",
+      "statement": "theorem normalized_tail {k : ℝ → ℝ} {x c : ℝ}\n    (hi : IntegrableOn k (Ioi 0)) (hx : 0 ≤ x)\n    (htot : (∫ t in Ioi (0 : ℝ), k t) = c) (hc : 0 < c) :\n    (∫ t in Ioi x, k t / c) = 1 - (∫ t in (0 : ℝ)..x, k t) / c",
+      "statement_sha256": "78384441d6319fbc8c3a6c43eff91c62ebfbee761c7a2aef7dc0e29f3837b525",
+      "source_ids": [],
+      "result": "The normalized upper integral is one minus the normalized integral up to a nonnegative cutoff.",
+      "scope": "Auxiliary mathematical result."
+    },
+    {
+      "direct_dependencies": [
+        "ShannonAnalytic.normalize_kernel"
+      ],
+      "hypotheses": [
+        {
+          "name": "hi",
+          "occurs": true
+        },
+        {
+          "name": "hp",
+          "occurs": true
+        },
+        {
+          "name": "htot",
+          "occurs": true
+        },
+        {
+          "name": "hc",
+          "occurs": true
+        }
+      ],
+      "name": "ShannonAnalytic.kernelMeasure_isProbability",
+      "status": "Conditionally Verified",
+      "source": "ShannonAnalytic/Normalize.lean#L70",
+      "statement": "theorem kernelMeasure_isProbability {k : ℝ → ℝ} {c : ℝ}\n    (hi : IntegrableOn k (Ioi 0)) (hp : ∀ x, 0 ≤ x → 0 ≤ k x)\n    (htot : (∫ t in Ioi (0 : ℝ), k t) = c) (hc : 0 < c) :\n    IsProbabilityMeasure (kernelMeasure k c)",
+      "statement_sha256": "ac8c9c140fcc2241559f9df0e002ba135ed8f4f4239403642261bd63998177c7",
+      "source_ids": [],
+      "result": "An integrable nonnegative kernel with positive total gives a probability measure after normalization.",
+      "scope": "Auxiliary mathematical result."
+    },
+    {
+      "direct_dependencies": [],
+      "hypotheses": [
+        {
+          "name": "hi",
+          "occurs": true
+        },
+        {
+          "name": "hp",
+          "occurs": true
+        },
+        {
+          "name": "hc",
+          "occurs": true
+        },
+        {
+          "name": "hx",
+          "occurs": true
+        }
+      ],
+      "name": "ShannonAnalytic.kernelMeasure_tail",
+      "status": "Conditionally Verified",
+      "source": "ShannonAnalytic/Normalize.lean#L82",
+      "statement": "theorem kernelMeasure_tail {k : ℝ → ℝ} {x c : ℝ}\n    (hi : IntegrableOn k (Ioi 0)) (hp : ∀ x, 0 ≤ x → 0 ≤ k x)\n    (hc : 0 < c) (hx : 0 ≤ x) :\n    (kernelMeasure k c).real (Ioi x) = ∫ t in Ioi x, k t / c",
+      "statement_sha256": "ee35685afeb5c80802a50ce11411eb3b6414a1679f602bd7dd1fc5d0402b53f7",
+      "source_ids": [],
+      "result": "Identifies the mass above a nonnegative point with the integral of the scaled kernel.",
+      "scope": "Auxiliary mathematical result."
+    },
+    {
+      "direct_dependencies": [],
+      "hypotheses": [
+        {
+          "name": "h",
+          "occurs": true
+        }
+      ],
+      "name": "ShannonAnalytic.kernelMeasure_tail_antitone",
+      "status": "Conditionally Verified",
+      "source": "ShannonAnalytic/Normalize.lean#L96",
+      "statement": "theorem kernelMeasure_tail_antitone (k : ℝ → ℝ) {c : ℝ}\n    (h : IsProbabilityMeasure (kernelMeasure k c)) :\n    Antitone (fun x => (kernelMeasure k c).real (Ioi x))",
+      "statement_sha256": "a110e199b500d50b1f2eacdad1e6e1386e85d33c539c857c6d3f9d4a83db6a06",
+      "source_ids": [],
+      "result": "Upper-ray masses are nonincreasing for a probability measure constructed from the kernel.",
+      "scope": "Auxiliary mathematical result."
+    },
+    {
+      "direct_dependencies": [],
+      "hypotheses": [
+        {
+          "name": "hx",
+          "occurs": true
+        }
+      ],
+      "name": "ShannonAnalytic.atanPrecise",
+      "status": "Conditionally Verified",
+      "source": "ShannonAnalytic/Precision.lean#L17",
+      "statement": "theorem atanPrecise {x : ℝ} (hx : 0 ≤ x) :\n    a19 x ≤ Real.arctan x ∧ Real.arctan x ≤ a19 x + x^21/21",
+      "statement_sha256": "9152e2c32a0154c948b06c3d9f22b55f960bdc1a5fc35042641d9011e64d5cb4",
+      "source_ids": [],
+      "result": "Bounds arctangent by degree-19 and degree-21 polynomials for nonnegative inputs.",
+      "scope": "Auxiliary mathematical result."
+    },
+    {
+      "direct_dependencies": [
+        "ShannonAnalytic.atanPrecise",
+        "ShannonAnalytic.fIdentity"
+      ],
+      "hypotheses": [],
+      "name": "ShannonAnalytic.fPrecise",
+      "status": "Verified",
+      "source": "ShannonAnalytic/Precision.lean#L60",
+      "statement": "theorem fPrecise :\n    99858396016493309182/100000000000000000000 < fTail (1/100) ∧\n    fTail (1/100) < 99858396016493309183/100000000000000000000",
+      "statement_sha256": "3a0fb006a32a593b5da4955f02f361b61d564390caa67f05fae3189ee4e33c67",
+      "source_ids": [
+        "S95-020"
+      ],
+      "result": "The upper tail at 0.01 lies strictly between 0.99858396016493309182 and 0.99858396016493309183.",
+      "scope": "F(3,21) reference calculation."
+    },
+    {
+      "direct_dependencies": [
+        "ShannonAnalytic.atanPrecise",
+        "ShannonAnalytic.tIdentity"
+      ],
+      "hypotheses": [],
+      "name": "ShannonAnalytic.tPrecise",
+      "status": "Verified",
+      "source": "ShannonAnalytic/Precision.lean#L83",
+      "statement": "theorem tPrecise :\n    1570784889630611244/100000000000000000000 < tTwo (317/100) ∧\n    tTwo (317/100) < 1570784889630611245/100000000000000000000",
+      "statement_sha256": "d4398f4d062bf09123dd291c56cac4b8cb3e7420ee86f8fafcc30402396ffd83",
+      "source_ids": [
+        "J98-004",
+        "J98-027"
+      ],
+      "result": "The two-sided probability at magnitude 3.17 lies between 0.01570784889630611244 and 0.01570784889630611245.",
+      "scope": "1998 t(7) reference calculation."
+    },
+    {
+      "direct_dependencies": [
+        "ShannonAnalytic.fAntitone",
+        "ShannonAnalytic.fPrecise"
+      ],
+      "hypotheses": [
+        {
+          "name": "h",
+          "occurs": true
+        }
+      ],
+      "name": "ShannonAnalytic.printedTailPrecise",
+      "status": "Conditionally Verified",
+      "source": "ShannonAnalytic/Precision.lean#L111",
+      "statement": "theorem printedTailPrecise {F : ℝ} (h : F < 1/100) :\n    99858396016493309182/100000000000000000000 < fTail F",
+      "statement_sha256": "a6c25dd7e42f19cb04e4b66bb0078fc6e36acd3931045e5cb88aa4b2001c9645",
+      "source_ids": [
+        "S95-020"
+      ],
+      "result": "At any argument below 0.01 the tail exceeds 0.99858396016493309182.",
+      "scope": "F(3,21) reference calculation."
+    },
+    {
+      "direct_dependencies": [],
+      "hypotheses": [],
+      "name": "ShannonAnalytic.J_zero",
+      "status": "Verified",
+      "source": "ShannonAnalytic/Primitive.lean#L27",
+      "statement": "theorem J_zero (n : ℕ) : J n 0 = 0",
+      "statement_sha256": "e520a58ab824e7782a95c4bfe809e1a41cb44e5d242be9f7f1e95a6192c36275",
+      "source_ids": [],
+      "result": "Every primitive in the recurrence vanishes at zero.",
+      "scope": "Auxiliary mathematical result."
+    },
+    {
+      "direct_dependencies": [],
+      "hypotheses": [],
+      "name": "ShannonAnalytic.J_deriv",
+      "status": "Verified",
+      "source": "ShannonAnalytic/Primitive.lean#L42",
+      "statement": "theorem J_deriv (n : ℕ) (x : ℝ) :\n    HasDerivAt (J n) (1 / (1+x^2)^(n+1)) x",
+      "statement_sha256": "29bae2da19817d18a52347eb5de330ebf1a90e985d16211d25a0a85736c36895",
+      "source_ids": [],
+      "result": "The derivative of Jₙ is (1 + x²)⁻⁽ⁿ⁺¹⁾.",
+      "scope": "Auxiliary mathematical result."
+    },
+    {
+      "direct_dependencies": [],
+      "hypotheses": [],
+      "name": "ShannonAnalytic.vanishing",
+      "status": "Verified",
+      "source": "ShannonAnalytic/Primitive.lean#L55",
+      "statement": "theorem vanishing (n : ℕ) :\n    Tendsto (fun x : ℝ => x / (1+x^2)^(n+1)) atTop (𝓝 0)",
+      "statement_sha256": "1d0d55421e37e2f2c83c4eed80281556303ca3e0621a9abafd2e458d835d9e8c",
+      "source_ids": [],
+      "result": "The rational remainder in the recurrence tends to zero at positive infinity.",
+      "scope": "Auxiliary mathematical result."
+    },
+    {
+      "direct_dependencies": [
+        "ShannonAnalytic.vanishing"
+      ],
+      "hypotheses": [],
+      "name": "ShannonAnalytic.J_limit",
+      "status": "Verified",
+      "source": "ShannonAnalytic/Primitive.lean#L66",
+      "statement": "theorem J_limit (n : ℕ) :\n    Tendsto (J n) atTop (𝓝 (weight n * (Real.pi / 2)))",
+      "statement_sha256": "ba49c3e4dca770847c2bc3cecf2aa94fedb9c82d8cf46ef2b326db507bdc452e",
+      "source_ids": [],
+      "result": "At positive infinity Jₙ tends to its recurrence weight times π/2.",
+      "scope": "Auxiliary mathematical result."
+    },
+    {
+      "direct_dependencies": [
+        "ShannonAnalytic.J_zero",
+        "ShannonAnalytic.J_deriv"
+      ],
+      "hypotheses": [],
+      "name": "ShannonAnalytic.primitiveF",
+      "status": "Verified",
+      "source": "ShannonAnalytic/Primitive.lean#L79",
+      "statement": "theorem primitiveF (y : ℝ) :\n    (∫ u in (0:ℝ)..y, u^2 / (1+u^2)^12) = J 10 y - J 11 y",
+      "statement_sha256": "b069bebeeae8f12f999330170867b5ead3995920015f418a66841832bf191986",
+      "source_ids": [
+        "S95-020"
+      ],
+      "result": "The transformed F integral is J₁₀ − J₁₁.",
+      "scope": "F(3,21) reference calculation."
+    },
+    {
+      "direct_dependencies": [
+        "ShannonAnalytic.J_zero",
+        "ShannonAnalytic.J_deriv"
+      ],
+      "hypotheses": [],
+      "name": "ShannonAnalytic.primitiveT",
+      "status": "Verified",
+      "source": "ShannonAnalytic/Primitive.lean#L96",
+      "statement": "theorem primitiveT (y : ℝ) :\n    (∫ u in (0:ℝ)..y, 1 / (1+u^2)^4) = J 3 y",
+      "statement_sha256": "6aac0886b1a20d5314c353750cb158ed2cb01cb262ff6685363019a3ebe6656e",
+      "source_ids": [
+        "J98-004",
+        "J98-027"
+      ],
+      "result": "The transformed t integral is J₃.",
+      "scope": "1998 t(7) reference calculation."
+    },
+    {
+      "direct_dependencies": [],
+      "hypotheses": [],
+      "name": "ShannonAnalytic.weightF",
+      "status": "Verified",
+      "source": "ShannonAnalytic/Primitive.lean#L103",
+      "statement": "theorem weightF : weight 10 - weight 11 = 4199/524288",
+      "statement_sha256": "a2dfdcffc967d11db51bef2d43f3e56171cb53c8fc097379d47798a880d4f57b",
+      "source_ids": [
+        "S95-020"
+      ],
+      "result": "The difference of the two recurrence weights equals 4199/524288.",
+      "scope": "F(3,21) reference calculation."
+    },
+    {
+      "direct_dependencies": [],
+      "hypotheses": [],
+      "name": "ShannonAnalytic.weightT",
+      "status": "Verified",
+      "source": "ShannonAnalytic/Primitive.lean#L104",
+      "statement": "theorem weightT : weight 3 = 5/16",
+      "statement_sha256": "52bf34e57daf1dd79a2b42d2f7744eb7e41840a9da0aef2191855a9214de121d",
+      "source_ids": [
+        "J98-004",
+        "J98-027"
+      ],
+      "result": "The third recurrence weight equals 5/16.",
+      "scope": "1998 t(7) reference calculation."
+    },
+    {
+      "direct_dependencies": [],
+      "hypotheses": [
+        {
+          "name": "hy",
+          "occurs": true
+        }
+      ],
+      "name": "ShannonAnalytic.f_coefficient",
+      "status": "Conditionally Verified",
+      "source": "ShannonAnalytic/Primitive.lean#L108",
+      "statement": "theorem f_coefficient {y : ℝ} (hy : y^2 = 1/700) :\n    J 10 y - J 11 y = (4199/524288) *\n      (Real.arctan y - (462029512702912387446352152817402900 /\n        491168317888233427831341145731662553) * y)",
+      "statement_sha256": "3854e442fcef7ee1944808e29427082ea12f005fa58207b5d126f432e9a81eeb",
+      "source_ids": [
+        "S95-020"
+      ],
+      "result": "Derives the rational coefficient of y when y² = 1/700.",
+      "scope": "F(3,21) reference calculation."
+    },
+    {
+      "direct_dependencies": [],
+      "hypotheses": [
+        {
+          "name": "hy",
+          "occurs": true
+        }
+      ],
+      "name": "ShannonAnalytic.t_coefficient",
+      "status": "Conditionally Verified",
+      "source": "ShannonAnalytic/Primitive.lean#L115",
+      "statement": "theorem t_coefficient {y : ℝ} (hy : y^2 = 100489/70000) :\n    J 3 y = (5/16) * (Real.arctan y +\n      (8323557015410000 / 14866555105920507) * y)",
+      "statement_sha256": "1c27df75df7af3e60d15d1885d48d8a7cd2ef72c02e58e4754a0989aa27e17db",
+      "source_ids": [
+        "J98-004",
+        "J98-027"
+      ],
+      "result": "Derives the rational coefficient of y when y² = 100489/70000.",
+      "scope": "1998 t(7) reference calculation."
+    },
+    {
+      "direct_dependencies": [
+        "ShannonAnalytic.fTotal_pos",
+        "ShannonAnalytic.fKernel_nonneg",
+        "ShannonAnalytic.fIntegral",
+        "ShannonAnalytic.normalize_kernel",
+        "ShannonAnalytic.kernelMeasure_tail"
+      ],
+      "hypotheses": [],
+      "name": "ShannonAnalytic.fTail_continuousOn",
+      "status": "Verified",
+      "source": "ShannonAnalytic/Quantile.lean#L18",
+      "statement": "theorem fTail_continuousOn : ContinuousOn fTail (Ici 0)",
+      "statement_sha256": "d10395f36d1bd43ae9a59fb344c773345b0109cd685ac91e82b88fbc428a3076",
+      "source_ids": [
+        "S95-020"
+      ],
+      "result": "The tail is continuous on the nonnegative half-line.",
+      "scope": "F(3,21) reference calculation."
+    },
+    {
+      "direct_dependencies": [
+        "ShannonAnalytic.fKernel_continuousOn",
+        "ShannonAnalytic.fTotal_pos",
+        "ShannonAnalytic.fKernel_nonneg",
+        "ShannonAnalytic.fIntegral",
+        "ShannonAnalytic.kernelMeasure_tail"
+      ],
+      "hypotheses": [],
+      "name": "ShannonAnalytic.fTail_strictAntiOn",
+      "status": "Verified",
+      "source": "ShannonAnalytic/Quantile.lean#L24",
+      "statement": "theorem fTail_strictAntiOn : StrictAntiOn fTail (Ici 0)",
+      "statement_sha256": "cf2a01e20978ab804ed95513c2da1d7021b371fda207657b03beefe20e204c2e",
+      "source_ids": [
+        "S95-020"
+      ],
+      "result": "The tail decreases strictly on the nonnegative half-line.",
+      "scope": "F(3,21) reference calculation."
+    },
+    {
+      "direct_dependencies": [
+        "ShannonAnalytic.fCriticalBracket",
+        "ShannonAnalytic.fTail_continuousOn",
+        "ShannonAnalytic.fTail_strictAntiOn"
+      ],
+      "hypotheses": [],
+      "name": "ShannonAnalytic.uniqueFCritical",
+      "status": "Verified",
+      "source": "ShannonAnalytic/Quantile.lean#L44",
+      "statement": "theorem uniqueFCritical : ∃! c : ℝ, 0 ≤ c ∧ fTail c = 1/100",
+      "statement_sha256": "e975a73fa638676f0e2dffb4e791b399025c21bb184bafce8879119af3177f8d",
+      "source_ids": [
+        "S95-020"
+      ],
+      "result": "There is exactly one nonnegative cutoff with upper tail 1%.",
+      "scope": "F(3,21) reference calculation."
+    },
+    {
+      "direct_dependencies": [
+        "ShannonAnalytic.fClosed",
+        "ShannonAnalytic.f_coefficient"
+      ],
+      "hypotheses": [
+        {
+          "name": "hy",
+          "occurs": true
+        },
+        {
+          "name": "hsq",
+          "occurs": true
+        }
+      ],
+      "name": "ShannonAnalytic.fIdentity",
+      "status": "Conditionally Verified",
+      "source": "ShannonAnalytic/Results.lean#L18",
+      "statement": "theorem fIdentity {y : ℝ} (hy : 0 ≤ y) (hsq : 700 * y^2 = 1) :\n    (1 - fTail (1 / 100)) * Real.pi =\n      2 * (Real.arctan y - (462029512702912387446352152817402900 /\n        491168317888233427831341145731662553) * y)",
+      "statement_sha256": "003dcccb1c69f7c7c120105e1a619f5ce1ab4fb30c12d2315d43aa5c558edcdb",
+      "source_ids": [
+        "S95-020"
+      ],
+      "result": "Derives the boundary formula for the nonnegative root of 700y² = 1.",
+      "scope": "F(3,21) reference calculation."
+    },
+    {
+      "direct_dependencies": [
+        "ShannonExact.Tails.f_boundary",
+        "ShannonAnalytic.atanF",
+        "ShannonAnalytic.fIdentity"
+      ],
+      "hypotheses": [],
+      "name": "ShannonAnalytic.fBoundary",
+      "status": "Verified",
+      "source": "ShannonAnalytic/Results.lean#L28",
+      "statement": "theorem fBoundary :\n    9985839 / 10000000 < fTail (1 / 100) ∧\n    fTail (1 / 100) < 9985840 / 10000000",
+      "statement_sha256": "0342f18bffacf36bf50c467e57fb390e67d081614f83606afdb601c56dea46e7",
+      "source_ids": [
+        "S95-020"
+      ],
+      "result": "The reference tail at 0.01 is between 0.9985839 and 0.9985840.",
+      "scope": "F(3,21) reference calculation."
+    },
+    {
+      "direct_dependencies": [
+        "ShannonExact.Tails.f_nonrejection",
+        "ShannonAnalytic.atanF",
+        "ShannonAnalytic.fAntitone",
+        "ShannonAnalytic.fIdentity"
+      ],
+      "hypotheses": [
+        {
+          "name": "hl",
+          "occurs": true
+        },
+        {
+          "name": "hu",
+          "occurs": true
+        }
+      ],
+      "name": "ShannonAnalytic.fNonrejection",
+      "status": "Conditionally Verified",
+      "source": "ShannonAnalytic/Results.lean#L43",
+      "statement": "theorem fNonrejection {F : ℝ} (hl : 0 ≤ F) (hu : F < 1 / 100) :\n    99858396 / 100000000 ≤ fTail F ∧ 1 / 100 < fTail F",
+      "statement_sha256": "92fac772e0a1a18bf23bcde2e3b411fc2ee3b699e5d9713d4e5ea00f366ff54f",
+      "source_ids": [
+        "S95-020"
+      ],
+      "result": "For 0 ≤ F < 0.01 the tail is at least 0.99858396 and exceeds 0.01.",
+      "scope": "F(3,21) reference calculation."
+    },
+    {
+      "direct_dependencies": [
+        "ShannonAnalytic.tTotal_pos",
+        "ShannonAnalytic.tIntegral",
+        "ShannonAnalytic.tKernel_total"
+      ],
+      "hypotheses": [],
+      "name": "ShannonAnalytic.student_mass",
+      "status": "Verified",
+      "source": "ShannonAnalytic/Results.lean#L56",
+      "statement": "theorem student_mass :\n    (∫ t : ℝ, tKernel t / (2*tTotal)) = 1",
+      "statement_sha256": "16f67350fd3e396bb51df2bd5dbe36c638d2ffdc6fbc487d2b4eea4548bc7b9c",
+      "source_ids": [
+        "J98-004",
+        "J98-027"
+      ],
+      "result": "The normalized signed density integrates to one on the real line.",
+      "scope": "1998 t(7) reference calculation."
+    },
+    {
+      "direct_dependencies": [
+        "ShannonAnalytic.tTotal_pos",
+        "ShannonAnalytic.tKernel_nonneg",
+        "ShannonAnalytic.tIntegral",
+        "ShannonAnalytic.kernelMeasure_tail",
+        "ShannonAnalytic.tKernel_two_tails"
+      ],
+      "hypotheses": [
+        {
+          "name": "hx",
+          "occurs": true
+        }
+      ],
+      "name": "ShannonAnalytic.student_two_sided",
+      "status": "Conditionally Verified",
+      "source": "ShannonAnalytic/Results.lean#L62",
+      "statement": "theorem student_two_sided {x : ℝ} (hx : 0 ≤ x) :\n    (∫ t in Iio (-x) ∪ Ioi x, tKernel t / (2*tTotal)) = tTwo x",
+      "statement_sha256": "5fdf3a9a987ff73921e00cd58a37dcd5f5037461015b211ae9ba24071eb25447",
+      "source_ids": [
+        "J98-004",
+        "J98-027"
+      ],
+      "result": "For x ≥ 0 the two open tails beyond ±x have combined mass tTwo x.",
+      "scope": "1998 t(7) reference calculation."
+    },
+    {
+      "direct_dependencies": [
+        "ShannonAnalytic.tTotal_pos",
+        "ShannonAnalytic.tKernel_nonneg",
+        "ShannonAnalytic.tIntegral",
+        "ShannonAnalytic.kernelMeasure_tail",
+        "ShannonAnalytic.tKernel_tail_symmetry"
+      ],
+      "hypotheses": [
+        {
+          "name": "hx",
+          "occurs": true
+        }
+      ],
+      "name": "ShannonAnalytic.student_lower_tail",
+      "status": "Conditionally Verified",
+      "source": "ShannonAnalytic/Results.lean#L70",
+      "statement": "theorem student_lower_tail {x : ℝ} (hx : 0 ≤ x) :\n    (∫ t in Iio (-x), tKernel t / (2*tTotal)) = tTwo x / 2",
+      "statement_sha256": "fa268dd7a9c85fd0c1aaebd5d5bddbcf9f1207ea5022d131ebb59bed62ea2fcc",
+      "source_ids": [
+        "J98-004",
+        "J98-027"
+      ],
+      "result": "For x ≥ 0 the mass below −x equals half the magnitude tail at x.",
+      "scope": "1998 t(7) reference calculation."
+    },
+    {
+      "direct_dependencies": [
+        "ShannonAnalytic.atanShift",
+        "ShannonAnalytic.tClosed",
+        "ShannonAnalytic.t_coefficient"
+      ],
+      "hypotheses": [
+        {
+          "name": "hy",
+          "occurs": true
+        },
+        {
+          "name": "hsq",
+          "occurs": true
+        }
+      ],
+      "name": "ShannonAnalytic.tIdentity",
+      "status": "Conditionally Verified",
+      "source": "ShannonAnalytic/Results.lean#L78",
+      "statement": "theorem tIdentity {y : ℝ} (hy : 1 ≤ y) (hsq : 70000 * y^2 = 100489) :\n    (1 - tTwo (317 / 100)) * Real.pi =\n      2 * (Real.pi/4 + Real.arctan ((y-1)/(y+1)) +\n        (8323557015410000 / 14866555105920507) * y)",
+      "statement_sha256": "ae4bb929aca6d41b1e6307f847382c546ae3b4570d59972d54faeb9eb5eedaed",
+      "source_ids": [
+        "J98-004",
+        "J98-027"
+      ],
+      "result": "Derives the boundary formula at magnitude 3.17 given 70000y² = 100489 and y ≥ 1.",
+      "scope": "1998 t(7) reference calculation."
+    },
+    {
+      "direct_dependencies": [
+        "ShannonExact.Tails.t_boundary",
+        "ShannonAnalytic.atanT",
+        "ShannonAnalytic.tIdentity"
+      ],
+      "hypotheses": [],
+      "name": "ShannonAnalytic.tBoundary",
+      "status": "Verified",
+      "source": "ShannonAnalytic/Results.lean#L94",
+      "statement": "theorem tBoundary :\n    15 / 1000 < tTwo (317 / 100) ∧ tTwo (317 / 100) < 16 / 1000 ∧\n    tTwo (317 / 100) / 2 < 1 / 100",
+      "statement_sha256": "8fc786d1fb0b1be28d4b289791164ffb3fc0cf1d37c25b3f2f454a01703d7d04",
+      "source_ids": [
+        "J98-004",
+        "J98-027"
+      ],
+      "result": "At 3.17 the magnitude tail lies between 0.015 and 0.016 and half is below 0.01.",
+      "scope": "1998 t(7) reference calculation."
+    },
+    {
+      "direct_dependencies": [
+        "ShannonAnalytic.fAntitone"
+      ],
+      "hypotheses": [],
+      "name": "ShannonAnalytic.sharpBracket",
+      "status": "Verified",
+      "source": "ShannonAnalytic/SharpCritical.lean#L38",
+      "statement": "theorem sharpBracket :\n    1/100 < fTail (4874046197000/1000000000000) ∧\n    fTail (4874046197001/1000000000000) < 1/100",
+      "statement_sha256": "4e6de3ba401cc13f009e7e3f1efd6607761fa0c9969258c2ecbea51ce38c81ec",
+      "source_ids": [
+        "S95-020"
+      ],
+      "result": "The 1% tail lies strictly between the probabilities at 4.874046197000 and 4.874046197001.",
+      "scope": "F(3,21) reference calculation."
+    },
+    {
+      "direct_dependencies": [
+        "ShannonAnalytic.fAntitone",
+        "ShannonAnalytic.uniqueFCritical",
+        "ShannonAnalytic.sharpBracket"
+      ],
+      "hypotheses": [],
+      "name": "ShannonAnalytic.sharpCritical",
+      "status": "Verified",
+      "source": "ShannonAnalytic/SharpCritical.lean#L44",
+      "statement": "theorem sharpCritical :\n    ∃! c : ℝ, fTail c = 1/100 ∧\n      4874046197000/1000000000000 < c ∧ c < 4874046197001/1000000000000",
+      "statement_sha256": "9ee4fa6173ec5911a0e08206da6a6014116df5756825818f36b721cdc08ffc49",
+      "source_ids": [
+        "S95-020"
+      ],
+      "result": "Exactly one 1% cutoff lies in that open interval of width 10⁻¹².",
+      "scope": "F(3,21) reference calculation."
+    },
+    {
+      "direct_dependencies": [],
+      "hypotheses": [],
+      "name": "ShannonAnalytic.tKernel_tail_symmetry",
+      "status": "Verified",
+      "source": "ShannonAnalytic/Symmetry.lean#L32",
+      "statement": "theorem tKernel_tail_symmetry (x : ℝ) :\n    (∫ t in Iio (-x), tKernel t) = ∫ t in Ioi x, tKernel t",
+      "statement_sha256": "e27eceecf25eae5d1fee0bee216dae43671a22d1c28a144a096eb1a57474dcbf",
+      "source_ids": [
+        "J98-004",
+        "J98-027"
+      ],
+      "result": "Opposite half-line integrals coincide by symmetry.",
+      "scope": "1998 t(7) reference calculation."
+    },
+    {
+      "direct_dependencies": [],
+      "hypotheses": [
+        {
+          "name": "hi",
+          "occurs": true
+        }
+      ],
+      "name": "ShannonAnalytic.tKernel_integrable",
+      "status": "Conditionally Verified",
+      "source": "ShannonAnalytic/Symmetry.lean#L37",
+      "statement": "theorem tKernel_integrable (hi : IntegrableOn tKernel (Ioi 0)) : Integrable tKernel",
+      "statement_sha256": "c26bb152498341419100076d304517f8d46a50068c491cd9fc173166c3658cd8",
+      "source_ids": [
+        "J98-004",
+        "J98-027"
+      ],
+      "result": "Integrability on the positive half-line implies integrability on the entire line.",
+      "scope": "1998 t(7) reference calculation."
+    },
+    {
+      "direct_dependencies": [
+        "ShannonAnalytic.tKernel_tail_symmetry",
+        "ShannonAnalytic.tKernel_integrable"
+      ],
+      "hypotheses": [
+        {
+          "name": "hi",
+          "occurs": true
+        }
+      ],
+      "name": "ShannonAnalytic.tKernel_total",
+      "status": "Conditionally Verified",
+      "source": "ShannonAnalytic/Symmetry.lean#L48",
+      "statement": "theorem tKernel_total (hi : IntegrableOn tKernel (Ioi 0)) :\n    (∫ t : ℝ, tKernel t) = 2 * (∫ t in Ioi 0, tKernel t)",
+      "statement_sha256": "4d02de2decca59a1a47aaafacfc308829a68455e5153d1837d5db2d66197dee5",
+      "source_ids": [
+        "J98-004",
+        "J98-027"
+      ],
+      "result": "The full integral doubles the positive half-line integral under integrability.",
+      "scope": "1998 t(7) reference calculation."
+    },
+    {
+      "direct_dependencies": [
+        "ShannonAnalytic.tKernel_tail_symmetry",
+        "ShannonAnalytic.tKernel_integrable"
+      ],
+      "hypotheses": [
+        {
+          "name": "hi",
+          "occurs": true
+        },
+        {
+          "name": "hx",
+          "occurs": true
+        }
+      ],
+      "name": "ShannonAnalytic.tKernel_two_tails",
+      "status": "Conditionally Verified",
+      "source": "ShannonAnalytic/Symmetry.lean#L55",
+      "statement": "theorem tKernel_two_tails (hi : IntegrableOn tKernel (Ioi 0)) {x : ℝ} (hx : 0 ≤ x) :\n    (∫ t in Iio (-x) ∪ Ioi x, tKernel t) = 2 * (∫ t in Ioi x, tKernel t)",
+      "statement_sha256": "b64d0b9d67f32e8a40b6980f9dbde3478b1569c34592202c19f11a06923ffd2d",
+      "source_ids": [
+        "J98-004",
+        "J98-027"
+      ],
+      "result": "For x ≥ 0 the two tails have twice the upper-tail mass under integrability.",
+      "scope": "1998 t(7) reference calculation."
+    },
+    {
+      "direct_dependencies": [
+        "ShannonAnalytic.atanShiftBelow",
+        "ShannonAnalytic.atanPrecise"
+      ],
+      "hypotheses": [],
+      "name": "ShannonAnalytic.tSharp05Bracket",
+      "status": "Verified",
+      "source": "ShannonAnalytic/TCritical.lean#L36",
+      "statement": "theorem tSharp05Bracket :\n    1/20 < tTwo (2364624251592/1000000000000) ∧ tTwo (2364624251593/1000000000000) < 1/20",
+      "statement_sha256": "6995ca75237b46733acdf9645caeb4f0279db2230c72777f24d043feb21354a8",
+      "source_ids": [
+        "J98-004",
+        "J98-027"
+      ],
+      "result": "Brackets the 5% two-sided crossing to width 10⁻¹².",
+      "scope": "1998 t(7) reference calculation."
+    },
+    {
+      "direct_dependencies": [
+        "ShannonAnalytic.tAntitone",
+        "ShannonAnalytic.tSharp05Bracket"
+      ],
+      "hypotheses": [],
+      "name": "ShannonAnalytic.tCritical05Bracket",
+      "status": "Verified",
+      "source": "ShannonAnalytic/TCritical.lean#L52",
+      "statement": "theorem tCritical05Bracket :\n    1/20 < tTwo (23645/10000) ∧ tTwo (23655/10000) < 1/20",
+      "statement_sha256": "239f38175c2d3fcb210f845c0f9c3b8ff7e48d497803a3b24f8ecdc7f07d08bd",
+      "source_ids": [
+        "J98-004",
+        "J98-027"
+      ],
+      "result": "Brackets the 5% two-sided crossing between 2.3645 and 2.3655.",
+      "scope": "1998 t(7) reference calculation."
+    },
+    {
+      "direct_dependencies": [
+        "ShannonAnalytic.atanShift",
+        "ShannonAnalytic.atanPrecise"
+      ],
+      "hypotheses": [],
+      "name": "ShannonAnalytic.tSharp01Bracket",
+      "status": "Verified",
+      "source": "ShannonAnalytic/TCritical.lean#L58",
+      "statement": "theorem tSharp01Bracket :\n    1/100 < tTwo (3499483297350/1000000000000) ∧ tTwo (3499483297351/1000000000000) < 1/100",
+      "statement_sha256": "31b238a363b1581fac8abee2661f9bd756e796695705544681b1870225f4f123",
+      "source_ids": [
+        "J98-004",
+        "J98-027"
+      ],
+      "result": "Brackets the 1% two-sided crossing to width 10⁻¹².",
+      "scope": "1998 t(7) reference calculation."
+    },
+    {
+      "direct_dependencies": [
+        "ShannonAnalytic.tAntitone",
+        "ShannonAnalytic.tSharp01Bracket"
+      ],
+      "hypotheses": [],
+      "name": "ShannonAnalytic.tCritical01Bracket",
+      "status": "Verified",
+      "source": "ShannonAnalytic/TCritical.lean#L74",
+      "statement": "theorem tCritical01Bracket :\n    1/100 < tTwo (34985/10000) ∧ tTwo (34995/10000) < 1/100",
+      "statement_sha256": "9f04ee59dc220aca71965b4561cb9bc3c8cfbf7d13f21a7a2498e98be26e52b3",
+      "source_ids": [
+        "J98-004",
+        "J98-027"
+      ],
+      "result": "Brackets the 1% two-sided crossing between 3.4985 and 3.4995.",
+      "scope": "1998 t(7) reference calculation."
+    },
+    {
+      "direct_dependencies": [
+        "ShannonAnalytic.atanShift",
+        "ShannonAnalytic.atanPrecise"
+      ],
+      "hypotheses": [],
+      "name": "ShannonAnalytic.tSharp02Bracket",
+      "status": "Verified",
+      "source": "ShannonAnalytic/TCritical.lean#L80",
+      "statement": "theorem tSharp02Bracket :\n    1/50 < tTwo (2997951566868/1000000000000) ∧ tTwo (2997951566869/1000000000000) < 1/50",
+      "statement_sha256": "479b59bc6eb445892db158719dd8d971001794f0eb4fb0435a4da70b8d5c7d65",
+      "source_ids": [
+        "J98-004",
+        "J98-027"
+      ],
+      "result": "Brackets the 2% two-sided crossing to width 10⁻¹².",
+      "scope": "1998 t(7) reference calculation."
+    },
+    {
+      "direct_dependencies": [
+        "ShannonAnalytic.tAntitone",
+        "ShannonAnalytic.tSharp02Bracket"
+      ],
+      "hypotheses": [],
+      "name": "ShannonAnalytic.tCritical02Bracket",
+      "status": "Verified",
+      "source": "ShannonAnalytic/TCritical.lean#L96",
+      "statement": "theorem tCritical02Bracket :\n    1/50 < tTwo (29975/10000) ∧ tTwo (29985/10000) < 1/50",
+      "statement_sha256": "fa856828a8fd2abdd4edfb086c34512cb3bebb76e87200045a5fd4e28b84e95e",
+      "source_ids": [
+        "J98-004",
+        "J98-027"
+      ],
+      "result": "Brackets the 2% two-sided crossing between 2.9975 and 2.9985.",
+      "scope": "1998 t(7) reference calculation."
+    },
+    {
+      "direct_dependencies": [
+        "ShannonAnalytic.tTotal_pos",
+        "ShannonAnalytic.tKernel_nonneg",
+        "ShannonAnalytic.tIntegral",
+        "ShannonAnalytic.normalize_kernel",
+        "ShannonAnalytic.kernelMeasure_tail"
+      ],
+      "hypotheses": [],
+      "name": "ShannonAnalytic.tTwo_continuousOn",
+      "status": "Verified",
+      "source": "ShannonAnalytic/TCritical.lean#L103",
+      "statement": "theorem tTwo_continuousOn : ContinuousOn tTwo (Ici 0)",
+      "statement_sha256": "239633a327da4c3010a2e9f23712c0d76c74a2df8d131e4567768f2c01097e27",
+      "source_ids": [
+        "J98-004",
+        "J98-027"
+      ],
+      "result": "The magnitude tail is continuous on the nonnegative half-line.",
+      "scope": "1998 t(7) reference calculation."
+    },
+    {
+      "direct_dependencies": [
+        "ShannonAnalytic.tKernel_continuous",
+        "ShannonAnalytic.tTotal_pos",
+        "ShannonAnalytic.tKernel_nonneg",
+        "ShannonAnalytic.tIntegral",
+        "ShannonAnalytic.kernelMeasure_tail"
+      ],
+      "hypotheses": [],
+      "name": "ShannonAnalytic.tTwo_strictAntiOn",
+      "status": "Verified",
+      "source": "ShannonAnalytic/TCritical.lean#L109",
+      "statement": "theorem tTwo_strictAntiOn : StrictAntiOn tTwo (Ici 0)",
+      "statement_sha256": "072150725e631883916da208ed72f98054db26ce8d6585a63c3f856b27daeac8",
+      "source_ids": [
+        "J98-004",
+        "J98-027"
+      ],
+      "result": "The magnitude tail decreases strictly on the nonnegative half-line.",
+      "scope": "1998 t(7) reference calculation."
+    },
+    {
+      "direct_dependencies": [
+        "ShannonAnalytic.tAntitone",
+        "ShannonAnalytic.tTwo_continuousOn",
+        "ShannonAnalytic.tTwo_strictAntiOn"
+      ],
+      "hypotheses": [
+        {
+          "name": "ha",
+          "occurs": true
+        },
+        {
+          "name": "hab",
+          "occurs": true
+        },
+        {
+          "name": "h",
+          "occurs": true
+        }
+      ],
+      "name": "ShannonAnalytic.tUnique",
+      "status": "Conditionally Verified",
+      "source": "ShannonAnalytic/TCritical.lean#L129",
+      "statement": "theorem tUnique {p a b : ℝ} (ha : 0 ≤ a) (hab : a ≤ b)\n    (h : p < tTwo a ∧ tTwo b < p) :\n    ∃! c : ℝ, tTwo c = p ∧ a < c ∧ c < b",
+      "statement_sha256": "abce7083665ab2b33b92b2b0c2f62f56a238686021844846ce0ffc52fe6082df",
+      "source_ids": [
+        "J98-004",
+        "J98-027"
+      ],
+      "result": "A strict probability bracket with ordered nonnegative endpoints contains exactly one crossing.",
+      "scope": "1998 t(7) reference calculation."
+    },
+    {
+      "direct_dependencies": [
+        "ShannonAnalytic.tPrecise",
+        "ShannonAnalytic.student_lower_tail"
+      ],
+      "hypotheses": [],
+      "name": "ShannonAnalytic.tLowerPrecise",
+      "status": "Verified",
+      "source": "ShannonAnalytic/TCritical.lean#L143",
+      "statement": "theorem tLowerPrecise :\n    785392444815305622/100000000000000000000 <\n      (∫ t in Iio (-(317/100:ℝ)), tKernel t / (2*tTotal)) ∧\n      (∫ t in Iio (-(317/100:ℝ)), tKernel t / (2*tTotal)) <\n      785392444815305623/100000000000000000000",
+      "statement_sha256": "d13ab1ec002bdf83ff8ea67623ed76f062076bc56946d3a5632ecdd06c0e8643",
+      "source_ids": [
+        "J98-004",
+        "J98-027"
+      ],
+      "result": "At −3.17 the lower tail lies between 0.00785392444815305622 and 0.00785392444815305623.",
+      "scope": "1998 t(7) reference calculation."
+    },
+    {
+      "direct_dependencies": [
+        "ShannonAnalytic.printedTailPrecise",
+        "ShannonAnalytic.fNonrejection"
+      ],
+      "hypotheses": [
+        {
+          "name": "hx",
+          "occurs": true
+        },
+        {
+          "name": "h",
+          "occurs": true
+        }
+      ],
+      "name": "ShannonAnalytic.literalF",
+      "status": "Conditionally Verified",
+      "source": "ShannonAnalytic.lean#L15",
+      "statement": "theorem literalF {x : ℝ} (hx : 0 ≤ x) (h : x < 1/100) :\n    99858396016493309182/100000000000000000000 < fLaw.real (Set.Ioi x) ∧\n    ¬ (fLaw.real (Set.Ioi x) ≤ 1/100)",
+      "statement_sha256": "95790ac0f6cdf6ba0c080c464331115b280a9478a0826ef3686fb4ce2e073415",
+      "source_ids": [
+        "S95-020"
+      ],
+      "result": "For 0 ≤ x < 0.01 the mass above x exceeds 0.99858396016493309182, ruling out upper-tail rejection at 1%.",
+      "scope": "F(3,21) reference calculation."
+    },
+    {
+      "direct_dependencies": [
+        "ShannonAnalytic.tSharp05Bracket",
+        "ShannonAnalytic.tUnique"
+      ],
+      "hypotheses": [],
+      "name": "ShannonAnalytic.uniqueT05",
+      "status": "Verified",
+      "source": "ShannonAnalytic.lean#L20",
+      "statement": "theorem uniqueT05 :\n    ∃! c : ℝ, tTwo c = 1/20 ∧\n      2364624251592/1000000000000 < c ∧ c < 2364624251593/1000000000000",
+      "statement_sha256": "6f5fa53b789c7dd69d26ffaf0b29041fc23b256596bc8ee3d25f8110cbfa8cd1",
+      "source_ids": [
+        "J98-004",
+        "J98-027"
+      ],
+      "result": "The unique two-sided 5% crossing in the bracket lies between 2.364624251592 and 2.364624251593.",
+      "scope": "1998 t(7) reference calculation."
+    },
+    {
+      "direct_dependencies": [
+        "ShannonAnalytic.tSharp01Bracket",
+        "ShannonAnalytic.tUnique"
+      ],
+      "hypotheses": [],
+      "name": "ShannonAnalytic.uniqueT01",
+      "status": "Verified",
+      "source": "ShannonAnalytic.lean#L25",
+      "statement": "theorem uniqueT01 :\n    ∃! c : ℝ, tTwo c = 1/100 ∧\n      3499483297350/1000000000000 < c ∧ c < 3499483297351/1000000000000",
+      "statement_sha256": "39aaa9af3f6108ef2ab2a6059d3b4f7a48b3f2ad7f779467edd6ff8aa2844a19",
+      "source_ids": [
+        "J98-004",
+        "J98-027"
+      ],
+      "result": "The unique two-sided 1% crossing in the bracket lies between 3.499483297350 and 3.499483297351.",
+      "scope": "1998 t(7) reference calculation."
+    },
+    {
+      "direct_dependencies": [
+        "ShannonAnalytic.tSharp02Bracket",
+        "ShannonAnalytic.tUnique"
+      ],
+      "hypotheses": [],
+      "name": "ShannonAnalytic.uniqueTOneSided01",
+      "status": "Verified",
+      "source": "ShannonAnalytic.lean#L30",
+      "statement": "theorem uniqueTOneSided01 :\n    ∃! c : ℝ, tTwo c / 2 = 1/100 ∧\n      2997951566868/1000000000000 < c ∧ c < 2997951566869/1000000000000",
+      "statement_sha256": "7a99032480441e25edf73c95cb88d20b6c6d2fff55545bb686eadf5313a4df65",
+      "source_ids": [
+        "J98-004",
+        "J98-027"
+      ],
+      "result": "The unique one-sided 1% crossing in the positive bracket lies between 2.997951566868 and 2.997951566869.",
+      "scope": "1998 t(7) reference calculation."
     }
   ]
 }

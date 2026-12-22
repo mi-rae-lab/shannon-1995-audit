@@ -1,0 +1,8 @@
+All original Lean modules match v1.1.0. All 15 analytic source files, the analytic theorem list and the endpoint checks match the verified supplement.
+All 11 files under data/ and results/ match v1.1.0 (commit e4a54be5b9ac3920e1a140b4b3e59707e1f1ad7e).
+The portable lockfile pins Mathlib v4.37.1 and matches the eight transitive revisions in its release manifest.
+Both builds used fresh directories for the audit modules and shared the pinned Mathlib build. Each checked nine executables and 10,214 dependency files. All release Lean and Python sources and shell scripts match both tested copies.
+Both builds passed 21 Python tests, the five-file reproduction check, the independent numerical implementation and 117 public theorem checks. The two dependency scans, axiom reports and numerical intervals match byte for byte.
+ShannonExact exports from both builds are identical. All six checker programs accepted each export. Length in bytes 25432498. SHA-256 16cf6bd4c3f14295eafbf9f04c9f4aadb1d18a8f440ef3b1006038cec86c5e5b.
+ShannonAnalytic exports from both builds are identical. All six checker programs accepted each export. Length in bytes 285274997. SHA-256 33cbffb3d5e53357df155aa8247ab7bd0a6acfc17d6a0fa2eb20e97f9e3be5ee.
+Both runs accepted all seven original endpoint pairs and rejected all seven deliberately changed lower endpoints. The seven displayed pairs in ANALYTIC_PROOFS.md match the CSV.

@@ -30,18 +30,56 @@ class TestRegistry(unittest.TestCase):
         self.assertNotIn('h01', [h['name'] for h in bridge['hypotheses']])
         self.assertEqual(bridge['status'], 'Conditionally Verified')
         self.assertEqual(bridge['source_ids'], ['S95-020'])
-        self.assertEqual(sum(t['status'] == 'Verified' for t in by_name.values()), 14)
+        exact = [t for t in by_name.values() if t['name'].startswith('ShannonExact.')]
+        self.assertEqual(len(exact), 29)
+        self.assertEqual(sum(t['status'] == 'Verified' for t in exact), 14)
+
+    def test_analytic_dependencies(self):
+        by_name = {r['name']: r for r in inventory()['theorems']}
+        analytic = [t for t in by_name.values() if t['name'].startswith('ShannonAnalytic.')]
+        self.assertEqual(len(analytic), 88)
+        self.assertEqual(sum(t['status'] == 'Verified' for t in analytic), 46)
+        principal = by_name['ShannonAnalytic.literalF']
+        self.assertEqual([p['name'] for p in principal['hypotheses']], ['hx', 'h'])
+        self.assertEqual(principal['source_ids'], ['S95-020'])
+        self.assertIn('ShannonAnalytic.printedTailPrecise', principal['direct_dependencies'])
+        self.assertIn('ShannonExact.Tails.f_nonrejection',
+                      by_name['ShannonAnalytic.fNonrejection']['direct_dependencies'])
+        grades = by_name['ShannonAnalytic.mismatchAfterRounding']
+        self.assertIn('ShannonExact.Thresholds.unique_mismatch', grades['direct_dependencies'])
+        self.assertIn('J98-027', grades['source_ids'])
+        for short in ['fPrecise', 'tPrecise', 'tLowerPrecise', 'sharpCritical',
+                      'uniqueT05', 'uniqueT01', 'uniqueTOneSided01']:
+            row = by_name['ShannonAnalytic.' + short]
+            self.assertEqual(row['hypotheses'], [])
+            self.assertEqual(row['status'], 'Verified')
 
     def copy_register(self):
         tmp = TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         folder = Path(tmp.name)
-        for item in ['Check.lean','proof_status.json','PROOF_STATUS.md','verification/dependencies.jsonl',
+        for item in ['Check.lean','CheckAnalytic.lean','ShannonAnalytic.lean',
+                     'proof_status.json','PROOF_STATUS.md','verification/dependencies.jsonl',
                      'data/study_parameters.csv','data/jasa1998_transcription.csv']:
             (folder / item).parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / item, folder / item)
         shutil.copytree(ROOT / 'ShannonExact', folder / 'ShannonExact')
+        shutil.copytree(ROOT / 'ShannonAnalytic', folder / 'ShannonAnalytic')
         return folder
+
+    def test_changed_principal_statement(self):
+        tmp = self.copy_register()
+        path = tmp / 'ShannonAnalytic.lean'
+        path.write_text(path.read_text().replace('99858396016493309182', '99858396016493309183'))
+        with self.assertRaisesRegex(ValueError, 'Stale proof_status.json'):
+            run(True, tmp)
+
+    def test_missing_analytic_theorem(self):
+        tmp = self.copy_register()
+        path = tmp / 'CheckAnalytic.lean'
+        path.write_text(path.read_text().replace('#print axioms ShannonAnalytic.fPrecise', ''))
+        with self.assertRaisesRegex(ValueError, 'inventory mismatch'):
+            run(True, tmp)
 
     def test_changed_lean_statement(self):
         tmp = self.copy_register()

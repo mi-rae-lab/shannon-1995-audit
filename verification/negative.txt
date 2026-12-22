@@ -1,0 +1,48 @@
+build-evidence/Invalid.lean:5:133: error: Type mismatch
+  fPrecise
+has type
+  99858396016493309182 / 100000000000000000000 < fTail (1 / 100) ∧
+    fTail (1 / 100) < 99858396016493309183 / 100000000000000000000
+but is expected to have type
+  99858396016493309183 / 100000000000000000000 < fTail (1 / 100) ∧
+    fTail (1 / 100) < 99858396016493309183 / 100000000000000000000
+build-evidence/Invalid.lean:8:133: error: Type mismatch
+  tPrecise
+has type
+  1570784889630611244 / 100000000000000000000 < tTwo (317 / 100) ∧
+    tTwo (317 / 100) < 1570784889630611245 / 100000000000000000000
+but is expected to have type
+  1570784889630611245 / 100000000000000000000 < tTwo (317 / 100) ∧
+    tTwo (317 / 100) < 1570784889630611245 / 100000000000000000000
+build-evidence/Invalid.lean:11:213: error: Type mismatch
+  tLowerPrecise
+has type
+  785392444815305622 / 100000000000000000000 < ∫ (t : ℝ) in Set.Iio (-(317 / 100)), tKernel t / (2 * tTotal) ∧
+    ∫ (t : ℝ) in Set.Iio (-(317 / 100)), tKernel t / (2 * tTotal) < 785392444815305623 / 100000000000000000000
+but is expected to have type
+  785392444815305623 / 100000000000000000000 < ∫ (t : ℝ) in Set.Iio (-(317 / 100)), tKernel t / (2 * tTotal) ∧
+    ∫ (t : ℝ) in Set.Iio (-(317 / 100)), tKernel t / (2 * tTotal) < 785392444815305623 / 100000000000000000000
+build-evidence/Invalid.lean:14:107: error: Type mismatch
+  sharpCritical
+has type
+  ∃! c, fTail c = 1 / 100 ∧ 4874046197000 / 1000000000000 < c ∧ c < 4874046197001 / 1000000000000
+but is expected to have type
+  ∃! c, fTail c = 1 / 100 ∧ 4874046197001 / 1000000000000 < c ∧ c < 4874046197001 / 1000000000000
+build-evidence/Invalid.lean:17:105: error: Type mismatch
+  uniqueT05
+has type
+  ∃! c, tTwo c = 1 / 20 ∧ 2364624251592 / 1000000000000 < c ∧ c < 2364624251593 / 1000000000000
+but is expected to have type
+  ∃! c, tTwo c = 1 / 20 ∧ 2364624251593 / 1000000000000 < c ∧ c < 2364624251593 / 1000000000000
+build-evidence/Invalid.lean:20:106: error: Type mismatch
+  uniqueT01
+has type
+  ∃! c, tTwo c = 1 / 100 ∧ 3499483297350 / 1000000000000 < c ∧ c < 3499483297351 / 1000000000000
+but is expected to have type
+  ∃! c, tTwo c = 1 / 100 ∧ 3499483297351 / 1000000000000 < c ∧ c < 3499483297351 / 1000000000000
+build-evidence/Invalid.lean:23:110: error: Type mismatch
+  uniqueTOneSided01
+has type
+  ∃! c, tTwo c / 2 = 1 / 100 ∧ 2997951566868 / 1000000000000 < c ∧ c < 2997951566869 / 1000000000000
+but is expected to have type
+  ∃! c, tTwo c / 2 = 1 / 100 ∧ 2997951566869 / 1000000000000 < c ∧ c < 2997951566869 / 1000000000000

@@ -1,6 +1,6 @@
 name = "shannon_audit"
-version = "1.1.0"
-defaultTargets = ["ShannonExact"]
+version = "1.2.0"
+defaultTargets = ["ShannonExact", "ShannonAnalytic"]
 fixedToolchain = true
 
 [[require]]
@@ -9,3 +9,6 @@ path = ".lean-local/mathlib4-4.37.1"
 
 [[lean_lib]]
 name = "ShannonExact"
+
+[[lean_lib]]
+name = "ShannonAnalytic"

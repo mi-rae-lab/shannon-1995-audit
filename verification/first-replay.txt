@@ -1,0 +1,18 @@
+Official Lean 4.37.1 commit 6be762c4573d467cf3159beda61a8e74cc269a36
+NDJSON SHA256 16cf6bd4c3f14295eafbf9f04c9f4aadb1d18a8f440ef3b1006038cec86c5e5b
+leanchecker  exit=0
+Lean default kernel accepts the solution
+leanchecker-paranoid  exit=0
+Lean default kernel accepts the solution
+lean4lean  exit=0
+checked 5375 declarations
+nanoda_bin  exit=0
+con-leche  exit=0
+con-leche: accepted 5378 declarations (--verified)
+
+con-leche: stats: phases: parse 0.0s (index 0.0s), check 0.1s
+con-leche: stats: check pool: 0.195s wall, 32 workers, 5379 records, busy 3.247s (51.9%); tail 0.098s after the last start, 32 busy then, 0.659s worker-time in it (20.9%)
+con-leche: stats: peak RSS 0.15 GiB
+con-ron  exit=0
+con-ron: accepted 5378 declarations (--verified)
+All six processes accepted the same export.

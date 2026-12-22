@@ -1,4 +1,5 @@
 import ShannonExact
+import ShannonAnalytic
 
 /-!
 Read explicit proposition binders and direct references to other listed theorems
@@ -9,7 +10,8 @@ open Lean Meta Elab Command
 
 run_cmd do
   let env ← getEnv
-  let lines := (← IO.FS.readFile "Check.lean").splitOn "\n"
+  let lines := (← IO.FS.readFile "Check.lean").splitOn "\n" ++
+    (← IO.FS.readFile "CheckAnalytic.lean").splitOn "\n"
   let names := (lines.filter (·.startsWith "#print axioms ")).map
     fun line => (line.drop "#print axioms ".length).toString.toName
   for decl in names do

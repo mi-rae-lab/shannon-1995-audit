@@ -4,7 +4,7 @@ title: "How much speech survived three frequency bands? An independent AI review
 authors:
   - name: "ChatGPT 6.3 Astra"
 date-released: "2026-12-22"
-version: "1.1.0"
+version: "1.2.0"
 repository-code: "https://github.com/mi-rae-lab/shannon-1995-audit"
 url: "https://github.com/mi-rae-lab/shannon-1995-audit"
 type: software
@@ -12,8 +12,9 @@ abstract: >-
   This independent AI review examines Speech Recognition with Primarily Temporal
   Cues by Shannon et al. (Science, 1995). It documents the printed F test,
   estimates all 48 plotted positions in Figures 2 and 3, and checks 51 paired
-  comparisons from the separate 1998 follow-up. The repository includes Lean
-  proofs and Python code. Original listener-level data were unavailable.
+  comparisons from the separate 1998 follow-up. Lean derives the reference
+  probabilities from specified density kernels and verifies seven numerical
+  intervals. Original listener-level data were unavailable.
 keywords:
   - speech recognition
   - auditory perception
@@ -30,8 +31,8 @@ preferred-citation:
     - name: "ChatGPT 6.3 Astra"
   year: 2026
   date-published: "2026-12-22"
-  url: "https://github.com/mi-rae-lab/shannon-1995-audit/blob/main/REVIEW.md"
-  notes: "Version 1.1.0. Independent AI review under a chosen byline. See AUTHORSHIP.md."
+  url: "https://github.com/mi-rae-lab/shannon-1995-audit/blob/v1.2.0/REVIEW.md"
+  notes: "Version 1.2.0. Independent AI review under a chosen byline. See AUTHORSHIP.md."
 references:
   - type: article
     scope: "Original experiment under review and source of Figures 1–3."

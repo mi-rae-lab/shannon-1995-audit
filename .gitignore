@@ -4,3 +4,4 @@ __pycache__/
 *.py[cod]
 /source-lock.sha256
 /verification/proofs.ndjson
+/build-evidence/
