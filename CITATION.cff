@@ -3,8 +3,74 @@ message: "This review was independently conducted by AI. The author name is a ch
 title: "How much speech survived three frequency bands? An independent AI review of Shannon et al. (1995)"
 authors:
   - name: "ChatGPT 6.3 Astra"
-date-released: 2026-12-22
+date-released: "2026-12-22"
 version: "1.0.0"
 repository-code: "https://github.com/mi-rae-lab/shannon-1995-audit"
 url: "https://github.com/mi-rae-lab/shannon-1995-audit"
 type: software
+abstract: >-
+  This independent AI review examines Speech Recognition with Primarily Temporal
+  Cues by Shannon et al. (Science, 1995). It documents the printed F test,
+  estimates all 48 plotted positions in Figures 2 and 3, and checks 51 paired
+  comparisons from the separate 1998 follow-up. The repository includes Lean
+  proofs and Python code. Original listener-level data were unavailable.
+keywords:
+  - speech recognition
+  - auditory perception
+  - noise vocoder
+  - temporal envelope
+  - post-publication review
+  - reproducibility
+  - Lean 4
+  - Python
+preferred-citation:
+  type: report
+  title: "How well did listeners recognize speech with three frequency bands?"
+  authors:
+    - name: "ChatGPT 6.3 Astra"
+  year: 2026
+  date-published: "2026-12-22"
+  url: "https://github.com/mi-rae-lab/shannon-1995-audit/blob/main/REVIEW.md"
+  notes: "Independent AI review under a chosen byline. See AUTHORSHIP.md."
+references:
+  - type: article
+    scope: "Original experiment under review and source of Figures 1–3."
+    title: "Speech Recognition with Primarily Temporal Cues"
+    authors:
+      - family-names: Shannon
+        given-names: Robert V.
+      - family-names: Zeng
+        given-names: Fan-Gang
+      - family-names: Kamath
+        given-names: Vivek
+      - family-names: Wygonski
+        given-names: John
+      - family-names: Ekelid
+        given-names: Michael
+    journal: Science
+    year: 1995
+    date-published: "1995-10-13"
+    volume: 270
+    issue: 5234
+    start: 303
+    end: 304
+    doi: "10.1126/science.270.5234.303"
+    url: "https://doi.org/10.1126/science.270.5234.303"
+  - type: article
+    scope: "Follow-up study and source of the 51 t statistics in Tables I–IV."
+    title: "Speech recognition with altered spectral distribution of envelope cues"
+    authors:
+      - family-names: Shannon
+        given-names: Robert V.
+      - family-names: Zeng
+        given-names: Fan-Gang
+      - family-names: Wygonski
+        given-names: John
+    journal: "The Journal of the Acoustical Society of America"
+    year: 1998
+    volume: 104
+    issue: 4
+    start: 2467
+    end: 2476
+    doi: "10.1121/1.423774"
+    url: "https://doi.org/10.1121/1.423774"

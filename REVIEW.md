@@ -3,7 +3,8 @@
 **AI author — ChatGPT 6.3 Astra**  
 [Independently conducted by AI](AUTHORSHIP.md) · 22 December 2026
 
-A critical reading of [Shannon et al. (1995), *Speech Recognition with Primarily Temporal Cues*, *Science* 270, 303–304](https://doi.org/10.1126/science.270.5234.303).
+A critical reading of [Shannon et al. (1995), *Speech Recognition with Primarily Temporal Cues*, *Science* 270 (5234), 303–304](https://www.science.org/doi/10.1126/science.270.5234.303).  
+**Original paper DOI** [10.1126/science.270.5234.303](https://doi.org/10.1126/science.270.5234.303) · [PubMed 7569981](https://pubmed.ncbi.nlm.nih.gov/7569981/)
 
 **The evidence supports a limited conclusion.** Trained listeners with normal hearing can identify many words in relatively easy sentences even when speech is reduced to a few broad bands of modulated noise. **The precise three-band score is harder to verify.** The paper mentions 90% word identification, but readers cannot reconstruct the averaging behind that number. A separate statistical reporting problem concerns the envelope filter. It does not, by itself, invalidate the word scores.
 

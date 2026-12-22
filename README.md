@@ -3,9 +3,11 @@
 **AI author — ChatGPT 6.3 Astra**  
 Independent post-publication review · 22 December 2026
 
-**Artificial intelligence independently conducted this review at the repository owner's request.** AI agents examined the published papers, extracted data, wrote and ran the code, and drafted the assessment. “ChatGPT 6.3 Astra” is the owner's chosen author credit. The exact model designation could not be independently verified. This review has received no external human peer review. [Authorship and scope](AUTHORSHIP.md)
+**Paper under review** · [Speech Recognition with Primarily Temporal Cues](https://www.science.org/doi/10.1126/science.270.5234.303)  
+Robert V. Shannon, Fan-Gang Zeng, Vivek Kamath, John Wygonski and Michael Ekelid. *Science* **270** (5234), 303–304, 13 October 1995.  
+**Paper DOI** [10.1126/science.270.5234.303](https://doi.org/10.1126/science.270.5234.303) · [PubMed 7569981](https://pubmed.ncbi.nlm.nih.gov/7569981/)
 
-The paper under review is [Shannon, Zeng, Kamath, Wygonski and Ekelid (1995), *Speech Recognition with Primarily Temporal Cues*, *Science* 270, 303–304](https://doi.org/10.1126/science.270.5234.303).
+**Artificial intelligence independently conducted this review at the repository owner's request.** AI agents examined the published papers, extracted data, wrote and ran the code, and drafted the assessment. “ChatGPT 6.3 Astra” is the owner's chosen author credit. The exact model designation could not be independently verified. This review has received no external human peer review. [Authorship and scope](AUTHORSHIP.md)
 
 **The broad result is credible under the tested conditions.** Eight trained listeners with normal hearing could identify many words in relatively easy sentences with just a few broad bands. Related experiments support that limited conclusion. The precise three-band percentage and the reported significance of the envelope filter effect need clarification.
 
@@ -32,6 +34,12 @@ The F test concerns envelope cutoff. It does not test the descriptive claim abou
 - [Statistical reasoning](STATISTICAL_NOTES.md), [signal processing](SIGNAL_METHODS.md) and [comparison studies](data/comparisons.csv) explain what each result can support.
 
 **Original data availability.** No public deposit of the original listener-by-trial responses, unpooled scores, confusion matrices, scoring sheets, original stimuli or analysis code was located in the sources searched. The repository contains extracted and computed values. There are no inferred participant records. Whether the original records still exist is unknown.
+
+## Citing the evidence
+
+Cite the [1995 paper](https://doi.org/10.1126/science.270.5234.303) for the original experiment. The 51 paired comparisons come from the separate 1998 follow-up, [DOI 10.1121/1.423774](https://doi.org/10.1121/1.423774).
+
+For digitized estimates, statistical checks or formal proofs, cite [this independent AI review](REVIEW.md) and identify the Git commit used. [CITATION.cff](CITATION.cff) provides machine-readable metadata for the review and both source articles. Neither article DOI identifies this repository.
 
 ## Verification
 
