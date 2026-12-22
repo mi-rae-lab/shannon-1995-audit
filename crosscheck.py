@@ -7,6 +7,7 @@ The rational implementation makes all decisions about the printed marks.
 import csv
 from math import pi, sin, cos, sqrt, atan, fsum, gamma
 from pathlib import Path
+from source_check import read_filter_boundary
 
 def simpson(fn, hi, n=4096):
     h = hi/n
@@ -42,6 +43,7 @@ def compare(x, lo, hi, tol):
     return dist
 
 def main():
+    boundary = read_filter_boundary()
     rows = records('tests_1998.csv')
     if len(rows)!=51:
         raise ValueError('Expected 51 entries')
@@ -54,7 +56,7 @@ def main():
                                 r['p_rounded_input_upper'], 1e-12))
     print('Simpson quadrature checked 51 central p-values and 102 rounding endpoints.')
     print(f'Maximum distance outside a decimal enclosure in floating point: {max(gaps):.3g}')
-    targets = [f_sf(.01), t_p(-3.17), t_p(-3.17)/2,
+    targets = [f_sf(float(boundary)), t_p(-3.17), t_p(-3.17)/2,
                critical(f_sf,.01), critical(t_p,.05), critical(t_p,.01), critical(t_p,.02)]
     for r, x in zip(records('probabilities.csv'), targets, strict=True):
         compare(x, r['lower'], r['upper'], 1e-10)

@@ -42,6 +42,7 @@ from math import isqrt
 from typing import NamedTuple
 import argparse
 import unittest
+from source_check import read_filter_boundary
 
 
 def check(condition, message):
@@ -287,8 +288,9 @@ class TestExactBounds(unittest.TestCase):
 
 
 def main(details=False):
+    boundary = read_filter_boundary()
     print('Outward-rounded bounds. Exact rational comparisons precede formatting.')
-    for label, p in [('F(3,21), upper tail at 0.01', f_upper('0.01')),
+    for label, p in [(f'F(3,21), upper tail at {boundary}', f_upper(boundary)),
                      ('t(7), two-sided at -3.17', t_two('-3.17')),
                      ('t(7), lower tail at -3.17', t_two('-3.17').scale(Q(1,2))),
                      ('t(7), two-sided with rounding', rounded_tail(-317)),

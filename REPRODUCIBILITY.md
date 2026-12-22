@@ -25,19 +25,38 @@ From the repository root in a fresh checkout, verify the files before running an
 ```bash
 sha256sum -c SHA256SUMS
 python3 -VV
-python3 -B -m unittest -v exact_bounds
+python3 -B source_check.py
+python3 -B -m unittest -v exact_bounds test_source_check test_proof_registry
+python3 -B proof_registry.py --check
 python3 -B reproduce.py --check
 python3 -B crosscheck.py
 python3 -B exact_bounds.py --all
 ```
 
-The expected results are six passing unit tests, five matching generated files, 48 plot positions, 51 t statistics and 50 matching two-sided classifications. Running `python3 -B reproduce.py` without `--check` rewrites the files in [results](results). See [the figure procedure](FIGURE_READINGS.md) for the separate visual extraction step.
+The expected results are 18 passing unit tests, five matching generated files, 48 plot positions, 51 t statistics and 50 matching two-sided classifications. Running `python3 -B reproduce.py` without `--check` rewrites the files in [results](results). See [the figure procedure](FIGURE_READINGS.md) for the separate visual extraction step.
 
 [exact_bounds.py](exact_bounds.py) uses integer arithmetic, rational intervals, integer square roots, the alternating arctangent series and a cosine-integral recurrence. It brackets each quantile by testing the two endpoints. [crosscheck.py](crosscheck.py) uses floating-point Simpson integration with 4,096 subintervals. It checks the central values and both rounding endpoints against the rational enclosures within an absolute tolerance of 10⁻¹², then checks the summary probabilities and quantiles within 10⁻¹⁰. The two calculations share distribution assumptions.
 
+## Proof register
+
+The [source check](source_check.py) requires one S95-020 record and compares all 12 fields with the reviewed transcription, including the factor, degrees of freedom, inequality, threshold, location and DOI. The upper-tail calculation and sensitivity threshold read the validated decimal text. The 1% significance level remains a separate choice. This guards against transcription drift. A reader must still check the original printed page.
+
+[Inspect.lean](Inspect.lean) inspects the compiled propositions and proof terms. [proof_registry.py](proof_registry.py) combines its output with the public source headers, editorial interpretations and source IDs. The quick check uses the archived dependency scan. The full run regenerates that scan and checks that the Markdown and JSON agree with it. The expression-level analysis reports direct references among the listed theorems and syntactic occurrence of explicit proposition binders. See [the register](PROOF_STATUS.md) for limits.
+
+Each statement fingerprint covers its UTF-8 source header from `theorem` to just before ` := by`. Each linked row fingerprint covers its Python JSON representation with sorted keys, default whitespace and unescaped Unicode. A changed header or source row requires review. Definitions, imports and proof bodies also matter. [SHA256SUMS](SHA256SUMS) covers complete files.
+
+To update the register after reviewing a change, rebuild with the pinned toolchain in a disposable copy, then run the full verification again.
+
+```bash
+lake build ShannonExact
+lake env lean -DwarningAsError=true Inspect.lean > verification/dependencies.jsonl
+python3 -B proof_registry.py --write
+bash verify.sh
+```
+
 ## Full Lean verification
 
-The portable configuration requires Git, Bash, Python and an installation of [Elan](https://github.com/leanprover/elan). Run from the project root on a compatible Linux machine. The first build needs access to the pinned Git repositories. The Mathlib cache command is optional.
+The full check requires CPython 3.14.4. The portable configuration uses Git, Bash and an installation of [Elan](https://github.com/leanprover/elan). Run from the project root on a compatible Linux machine. The first build needs access to the pinned Git repositories. The Mathlib cache command is optional.
 
 ```bash
 elan toolchain install leanprover/lean4:v4.37.1
@@ -67,15 +86,15 @@ bash verify.sh
 | [Anova](ShannonExact/Anova.lean) | A lower bound on the filter F ratio for 8 × 4 bounded observations with a positive error sum of squares. |
 | [Report](ShannonExact/Report.lean) | Inequalities using supplied critical or tail bounds, a participant-weighting constraint, pooling and sentence-capacity examples, rectification algebra and a paired-statistic identity. |
 | [Scoring](ShannonExact/Scoring.lean) | The integer constraints for the rounded 83.71 statistic and witnesses for alternative denominators or truncation. |
-| [Tails](ShannonExact/Tails.lean) | Bounds conditional on supplied distribution identities and elementary-function inequalities. |
+| [Tails](ShannonExact/Tails.lean) | Bounds conditional on supplied distribution identities and elementary-function inequalities. The new F implication also assumes monotonicity. |
 | [Thresholds](ShannonExact/Thresholds.lean) | Classification of 51 printed t values allowing for rounding of both t and the reference cutoffs. |
 
-[verify.sh](verify.sh) checks Lean's commit, builds the modules, recompiles the sources with warnings as errors, examines the [28 named theorems](Check.lean) and runs module replay. The [axiom report](verification/axioms.txt) allows only `propext`, `Classical.choice` and `Quot.sound`. No audited theorem depends on a placeholder proof. The proof code establishes implications given the stated hypotheses. A proof does not validate visual readings, reference distribution assumptions, author intent, paired observations or the conduct of the experiment.
+[verify.sh](verify.sh) checks Lean's commit, builds the modules, recompiles the sources with warnings as errors, examines the [29 named theorems](Check.lean) and runs module replay. The [axiom report](verification/axioms.txt) allows only `propext`, `Classical.choice` and `Quot.sound`. No audited theorem depends on a placeholder proof. The proof code establishes implications given the stated hypotheses. A proof does not validate visual readings, reference distribution assumptions, author intent, paired observations or the conduct of the experiment.
 
 ## Verification record
 
 - [Complete log](verification/run.txt), [probability intervals](verification/interval_results.txt) and [six replay results](verification/replay.txt).
-- [Compressed export](verification/proofs.ndjson.xz) of the named theorems and their dependencies. The uncompressed SHA-256 is `b483b2be96d32ba69db5f36fd51533de461ffd76200e66b5db609334e3a4dc04`. Two clean builds of the audit modules produced identical proof exports.
+- [Compressed export](verification/proofs.ndjson.xz) of the named theorems and their dependencies. The uncompressed SHA-256 is `16cf6bd4c3f14295eafbf9f04c9f4aadb1d18a8f440ef3b1006038cec86c5e5b`. Two clean builds of the audit modules with the same local dependencies produced identical proof exports and dependency scans. The recorded run also checked all nine executable hashes and compared the interval output with v1.0.0.
 - [replay.py](replay.py) runs `leanchecker`, `leanchecker-paranoid`, `lean4lean`, `nanoda_bin`, `con-leche` and `con-ron` on the same locally built export. All six returned zero. Their internal declaration counts differ. They share inputs and some implementation lineage.
 - A preliminary attempt to use Lake's sandboxed paranoid check could not start nested Bubblewrap in this environment. The recorded checks used the executables directly. They did not add a second sandbox. Review the code and replay only exports built locally from trusted sources.
 - The proof export includes declarations generated from [Lean](https://github.com/leanprover/lean4/tree/v4.37.1) and [Mathlib](https://github.com/leanprover-community/mathlib4/tree/v4.37.1) and their dependencies. Upstream authors retain their respective rights. The [Apache 2.0 license](verification/licenses/Apache-2.0.txt) accompanies the relevant upstream material.

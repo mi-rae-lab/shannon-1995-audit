@@ -1,18 +1,18 @@
 Official Lean 4.37.1 commit 6be762c4573d467cf3159beda61a8e74cc269a36
-NDJSON SHA256 b483b2be96d32ba69db5f36fd51533de461ffd76200e66b5db609334e3a4dc04
+NDJSON SHA256 16cf6bd4c3f14295eafbf9f04c9f4aadb1d18a8f440ef3b1006038cec86c5e5b
 leanchecker  exit=0
 Lean default kernel accepts the solution
 leanchecker-paranoid  exit=0
 Lean default kernel accepts the solution
 lean4lean  exit=0
-checked 5373 declarations
+checked 5375 declarations
 nanoda_bin  exit=0
 con-leche  exit=0
-con-leche: accepted 5376 declarations (--verified)
+con-leche: accepted 5378 declarations (--verified)
 
 con-leche: stats: phases: parse 0.0s (index 0.0s), check 0.1s
-con-leche: stats: check pool: 0.190s wall, 32 workers, 5377 records, busy 3.314s (54.3%); tail 0.091s after the last start, 32 busy then, 0.564s worker-time in it (19.3%)
+con-leche: stats: check pool: 0.189s wall, 32 workers, 5379 records, busy 3.350s (55.3%); tail 0.093s after the last start, 32 busy then, 0.611s worker-time in it (20.3%)
 con-leche: stats: peak RSS 0.15 GiB
 con-ron  exit=0
-con-ron: accepted 5376 declarations (--verified)
+con-ron: accepted 5378 declarations (--verified)
 All six processes accepted the same export.

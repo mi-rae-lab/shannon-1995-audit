@@ -4,7 +4,7 @@ title: "How much speech survived three frequency bands? An independent AI review
 authors:
   - name: "ChatGPT 6.3 Astra"
 date-released: "2026-12-22"
-version: "1.0.0"
+version: "1.1.0"
 repository-code: "https://github.com/mi-rae-lab/shannon-1995-audit"
 url: "https://github.com/mi-rae-lab/shannon-1995-audit"
 type: software
@@ -31,7 +31,7 @@ preferred-citation:
   year: 2026
   date-published: "2026-12-22"
   url: "https://github.com/mi-rae-lab/shannon-1995-audit/blob/main/REVIEW.md"
-  notes: "Independent AI review under a chosen byline. See AUTHORSHIP.md."
+  notes: "Version 1.1.0. Independent AI review under a chosen byline. See AUTHORSHIP.md."
 references:
   - type: article
     scope: "Original experiment under review and source of Figures 1–3."

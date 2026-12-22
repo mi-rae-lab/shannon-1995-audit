@@ -1,0 +1,859 @@
+{
+  "version": "1.1.0",
+  "lean": "4.37.1",
+  "mathlib": "v4.37.1",
+  "python": "CPython 3.14.4",
+  "scope": "Formal status concerns the written proposition only. Study interpretations require additional evidence.",
+  "source_table": "data/study_parameters.csv",
+  "source_rows": {
+    "J98-001": {
+      "doi": "10.1121/1.423774",
+      "page": "2467",
+      "row_sha256": "5c046167bdaa5dd0dbd51c0a504968c5b27ad26ef7babd8c3244dc76d626a86e"
+    },
+    "J98-002": {
+      "doi": "10.1121/1.423774",
+      "page": "2468",
+      "row_sha256": "c5360b205cfc5be14c71881d733852b01f6e7cee3739bf1c42c80911b60614e9"
+    },
+    "J98-004": {
+      "doi": "10.1121/1.423774",
+      "page": "2469",
+      "row_sha256": "baaf248916d8a27e793ead7d6addde79dcfcf8e081328db8495e5365528e40ec"
+    },
+    "J98-007": {
+      "doi": "10.1121/1.423774",
+      "page": "2469",
+      "row_sha256": "157ee396c45e34d0105c7a84577e90fa472a45c034146ef0fb44bf3701ec3b02"
+    },
+    "J98-013": {
+      "doi": "10.1121/1.423774",
+      "page": "2469",
+      "row_sha256": "8955f3766513519db039e642f83ba6b6082a00fe03386b2ee7c635fd8dfae806"
+    },
+    "J98-025": {
+      "doi": "10.1121/1.423774",
+      "page": "2469",
+      "row_sha256": "2ab511f0cfc60474584b2d604a27413968e77338c18a001f9fd4548f6e2b5cc8"
+    },
+    "J98-027": {
+      "doi": "10.1121/1.423774",
+      "page": "2469",
+      "row_sha256": "856e069017d4b0c200b851eb0b88b6b84252c4ad234cc89276059128aa71decd"
+    },
+    "J98-028": {
+      "doi": "10.1121/1.423774",
+      "page": "2469",
+      "row_sha256": "a7f237e256a6a596d9206e6c177d65e9f4688ddc4140e568e607521605544331"
+    },
+    "S95-002": {
+      "doi": "10.1126/science.270.5234.303",
+      "page": "303",
+      "row_sha256": "a64c9130b3ca84a7321b723062075c889f576a48ab2e95fe103f2b3054b7f07a"
+    },
+    "S95-004": {
+      "doi": "10.1126/science.270.5234.303",
+      "page": "303",
+      "row_sha256": "f619f9f28410bebc93e401fed4b23df00c7524cc48d92ba3b4fc6809a025b1d9"
+    },
+    "S95-005": {
+      "doi": "10.1126/science.270.5234.303",
+      "page": "303",
+      "row_sha256": "605fc1281c39f1de76c3e9bad435b98eb3f94b0eacc73b111ab0df33a997eedf"
+    },
+    "S95-006": {
+      "doi": "10.1126/science.270.5234.303",
+      "page": "303",
+      "row_sha256": "94ab3229ea2723b36afa87867abd6f4016400773c6496fb92dbf610a2f3f3140"
+    },
+    "S95-020": {
+      "doi": "10.1126/science.270.5234.303",
+      "page": "303",
+      "row_sha256": "bc6aa22b2c68f0d75063e0a5ff162fd999d2ea0fcb631d3cca5ce680909609fe"
+    },
+    "S95-030": {
+      "doi": "10.1126/science.270.5234.303",
+      "page": "304",
+      "row_sha256": "e3d3a87d729f15653596971a13566f7c3e89e1f6a0aa83343877397c9d47d0b6"
+    },
+    "S95-044": {
+      "doi": "10.1126/science.270.5234.303",
+      "page": "304",
+      "row_sha256": "50e04791a3bac7b33cb5b04526d1ce534b8febb0c3ac7d825526675eed7d9bed"
+    },
+    "S95-045": {
+      "doi": "10.1126/science.270.5234.303",
+      "page": "304",
+      "row_sha256": "d8094e9295182b410cd5244fa9ba920ef6f245c22c8efd784bdd1108b5db5550"
+    },
+    "S95-047": {
+      "doi": "10.1126/science.270.5234.303",
+      "page": "304",
+      "row_sha256": "4a8f632c2be354d832b43ee2d1bafd2b1842f0717a543c0210ea5beee8548569"
+    },
+    "S95-048": {
+      "doi": "10.1126/science.270.5234.303",
+      "page": "304",
+      "row_sha256": "b88a52ff75c6328c7fc0e6a59845bc0d706d4535457a0d9cfba0256cd561f999"
+    },
+    "S95-051": {
+      "doi": "10.1126/science.270.5234.303",
+      "page": "304",
+      "row_sha256": "0cf127b697f58a9d3512d52809da14b506c4d1828686a3248c83f31357ef2d91"
+    }
+  },
+  "paired_table": "data/jasa1998_transcription.csv",
+  "paired_table_sha256": "0b7756d462b06dee8b776a7ad36c22026670ab88755bfbaceee2e1af9ca008be",
+  "findings": [
+    {
+      "source_id": "S95-020",
+      "status": "Conditionally Verified",
+      "assessment": "Printed F inequality conflicts with conventional upper-tail significance.",
+      "related_theorems": [
+        "ShannonExact.Report.printed_F_cannot_reject",
+        "ShannonExact.Tails.f_nonrejection"
+      ]
+    },
+    {
+      "source_id": "S95-020",
+      "status": "Computationally Checked",
+      "assessment": "Upper-tail probability at the boundary, not an observed p-value.",
+      "related_theorems": [
+        "ShannonExact.Tails.f_boundary"
+      ]
+    },
+    {
+      "source_id": "S95-020",
+      "status": "Requires Original Data",
+      "assessment": "Observed F and p require the original output or a documented reanalysis.",
+      "related_theorems": []
+    },
+    {
+      "source_id": "S95-051",
+      "status": "Unresolved",
+      "assessment": "An individual cutoff score cannot be recovered from the pooled marker.",
+      "related_theorems": [
+        "ShannonExact.Report.pooling_example"
+      ]
+    },
+    {
+      "source_id": "S95-006",
+      "status": "Unresolved",
+      "assessment": "The operation used on the actual stimuli remains unknown.",
+      "related_theorems": [
+        "ShannonExact.Report.rectification"
+      ]
+    },
+    {
+      "source_id": "J98-028",
+      "status": "Unresolved",
+      "assessment": "The baseline is described as reused. The underlying observations cannot be matched here.",
+      "related_theorems": []
+    },
+    {
+      "source_id": "J98-027",
+      "status": "Conditionally Verified",
+      "assessment": "The −3.17 mark depends on the tail convention.",
+      "related_theorems": [
+        "ShannonExact.Thresholds.unique_mismatch",
+        "ShannonExact.Tails.t_boundary"
+      ]
+    },
+    {
+      "source_id": "J98-025",
+      "status": "Conditionally Verified",
+      "assessment": "The 83.71 constraint depends on scoring and rounding.",
+      "related_theorems": [
+        "ShannonExact.Scoring.signed_rounded_unique",
+        "ShannonExact.Scoring.denominator_witness"
+      ]
+    }
+  ],
+  "theorems": [
+    {
+      "direct_dependencies": [],
+      "hypotheses": [
+        {
+          "name": "hn",
+          "occurs": true
+        }
+      ],
+      "name": "ShannonExact.Anova.center_le",
+      "status": "Conditionally Verified",
+      "source": "ShannonExact/Anova.lean#L30",
+      "statement": "theorem center_le {n : ℕ} (hn : 0 < n) (f : Fin n → K) (b : K) :\n    (∑ i, (f i - avg f)^2) ≤ ∑ i, (f i - b)^2",
+      "statement_sha256": "a95677cd842066eb36d165557d2bf6a1b4d1b4b3347ae976e4fb19acbfc1fa3b",
+      "source_ids": [],
+      "result": "Centering at the mean minimizes the sum of squared deviations.",
+      "scope": "Positive sample size."
+    },
+    {
+      "direct_dependencies": [],
+      "hypotheses": [],
+      "name": "ShannonExact.Anova.residual_eq",
+      "status": "Verified",
+      "source": "ShannonExact/Anova.lean#L70",
+      "statement": "theorem residual_eq (x : Fin 8 → Fin 4 → K) (i : Fin 8) (j : Fin 4) :\n    rowCentered x i j - means (rowCentered x) j =\n      x i j - avg (x i) - means x j + avg (means x)",
+      "statement_sha256": "394e9dcf516bc7914fa44c138153f104a0042c7d4e1a9bfebba5f487c9b3a469",
+      "source_ids": [
+        "S95-002",
+        "S95-004"
+      ],
+      "result": "Row centering followed by column centering equals double centering.",
+      "scope": "Any 8 × 4 array."
+    },
+    {
+      "direct_dependencies": [
+        "ShannonExact.Anova.center_le"
+      ],
+      "hypotheses": [
+        {
+          "name": "h",
+          "occurs": true
+        }
+      ],
+      "name": "ShannonExact.Anova.ssError_le",
+      "status": "Conditionally Verified",
+      "source": "ShannonExact/Anova.lean#L83",
+      "statement": "theorem ssError_le (x : Fin 8 → Fin 4 → K)\n    (h : ∀ i j, 0 ≤ x i j ∧ x i j ≤ 1) : ssError x ≤ 8",
+      "statement_sha256": "466ebb091b4542f2b98e07ffc0601128606d3ef2a1e90df3f66409661cce28e6",
+      "source_ids": [
+        "S95-002",
+        "S95-004",
+        "S95-047",
+        "S95-048"
+      ],
+      "result": "The error sum of squares is at most 8.",
+      "scope": "All 32 proportions lie in [0, 1]."
+    },
+    {
+      "direct_dependencies": [],
+      "hypotheses": [],
+      "name": "ShannonExact.Anova.four_lower",
+      "status": "Verified",
+      "source": "ShannonExact/Anova.lean#L106",
+      "statement": "theorem four_lower (a b c d m : K) :\n    6 * ((b + c + d) / 3 - a)^2 ≤\n      8 * ((a - m)^2 + ((b - m)^2 + ((c - m)^2 + (d - m)^2)))",
+      "statement_sha256": "633cf72220c9201628695b6757b601b84f8729a5c2580b2c5e2ad9f206cff4be",
+      "source_ids": [],
+      "result": "A four-term sum of squares bounds the pooled contrast.",
+      "scope": "Algebraic inequality for five scalars."
+    },
+    {
+      "direct_dependencies": [
+        "ShannonExact.Anova.four_lower"
+      ],
+      "hypotheses": [],
+      "name": "ShannonExact.Anova.ssFilter_ge",
+      "status": "Verified",
+      "source": "ShannonExact/Anova.lean#L112",
+      "statement": "theorem ssFilter_ge (x : Fin 8 → Fin 4 → K) :\n    6 * delta x ^ 2 ≤ ssFilter x",
+      "statement_sha256": "c6cb1af1ee3160de3b161594fbf7c56a05944ad678628a07e2f49c67f905859f",
+      "source_ids": [
+        "S95-002",
+        "S95-004",
+        "S95-047",
+        "S95-048"
+      ],
+      "result": "Filter sum of squares is at least 6δ².",
+      "scope": "δ contrasts three equally weighted columns against column zero."
+    },
+    {
+      "direct_dependencies": [
+        "ShannonExact.Anova.ssError_le",
+        "ShannonExact.Anova.ssFilter_ge"
+      ],
+      "hypotheses": [
+        {
+          "name": "h",
+          "occurs": true
+        },
+        {
+          "name": "he",
+          "occurs": true
+        }
+      ],
+      "name": "ShannonExact.Anova.f_lower",
+      "status": "Conditionally Verified",
+      "source": "ShannonExact/Anova.lean#L118",
+      "statement": "theorem f_lower (x : Fin 8 → Fin 4 → K)\n    (h : ∀ i j, 0 ≤ x i j ∧ x i j ≤ 1) (he : 0 < ssError x) :\n    21 / 4 * delta x ^ 2 ≤ fRatio x",
+      "statement_sha256": "638473a9f3c7de15b207622dad6b0c4ecdd029aeace3459d44d54200c8cde219",
+      "source_ids": [
+        "S95-002",
+        "S95-004",
+        "S95-047",
+        "S95-048"
+      ],
+      "result": "F is at least 21δ²/4.",
+      "scope": "Bounded cells, positive residual variation and the defined 3,21 ratio."
+    },
+    {
+      "direct_dependencies": [
+        "ShannonExact.Anova.f_lower"
+      ],
+      "hypotheses": [
+        {
+          "name": "h",
+          "occurs": true
+        },
+        {
+          "name": "he",
+          "occurs": true
+        },
+        {
+          "name": "hf",
+          "occurs": true
+        }
+      ],
+      "name": "ShannonExact.Anova.necessary",
+      "status": "Conditionally Verified",
+      "source": "ShannonExact/Anova.lean#L126",
+      "statement": "theorem necessary (x : Fin 8 → Fin 4 → K)\n    (h : ∀ i j, 0 ≤ x i j ∧ x i j ≤ 1) (he : 0 < ssError x)\n    (hf : fRatio x < 1 / 100) :\n    delta x ^ 2 < 1 / 525 ∧ |delta x| < 437 / 10000",
+      "statement_sha256": "9701a1c251c833ba081390fcbb728b7f73d138ffd794201e20b75554fa0d215d",
+      "source_ids": [
+        "S95-002",
+        "S95-004",
+        "S95-047",
+        "S95-048",
+        "S95-020"
+      ],
+      "result": "δ² < 1/525 and the absolute gap is below 4.37 percentage points.",
+      "scope": "Bounded cells, positive residual variation and model F < 0.01."
+    },
+    {
+      "direct_dependencies": [],
+      "hypotheses": [
+        {
+          "name": "hf",
+          "occurs": true
+        },
+        {
+          "name": "hc",
+          "occurs": true
+        }
+      ],
+      "name": "ShannonExact.Report.printed_F_cannot_reject",
+      "status": "Conditionally Verified",
+      "source": "ShannonExact/Report.lean#L24",
+      "statement": "theorem printed_F_cannot_reject (F c : K) (hf : F < 1 / 100)\n    (hc : 48735 / 10000 ≤ c) : F < c ∧ ¬ (c ≤ F)",
+      "statement_sha256": "1e7f6939a77401e9f179f9d945628063ffb57068478a014daae418f98b193feb",
+      "source_ids": [
+        "S95-020"
+      ],
+      "result": "F is below the critical cutoff.",
+      "scope": "F < 0.01 and c ≥ 4.8735. The critical value comes from an external table or interval calculation."
+    },
+    {
+      "direct_dependencies": [],
+      "hypotheses": [
+        {
+          "name": "hmono",
+          "occurs": true
+        },
+        {
+          "name": "h01",
+          "occurs": true
+        },
+        {
+          "name": "hF",
+          "occurs": true
+        }
+      ],
+      "name": "ShannonExact.Report.upper_tail_bound",
+      "status": "Conditionally Verified",
+      "source": "ShannonExact/Report.lean#L32",
+      "statement": "theorem upper_tail_bound (sf : K → K) (F : K)\n    (hmono : ∀ a b : K, 0 ≤ a → a ≤ b → sf b ≤ sf a)\n    (h01 : 99858396 / 100000000 ≤ sf (1 / 100))\n    (hF : 0 ≤ F ∧ F < 1 / 100) :\n    99858396 / 100000000 ≤ sf F ∧ 1 / 100 < sf F",
+      "statement_sha256": "8bf20e9a18615e3563baeb3831fcc01f0533b89ca771284ff0cb4e38c5877932",
+      "source_ids": [
+        "S95-020"
+      ],
+      "result": "The tail is at least 0.99858396 and exceeds 0.01.",
+      "scope": "Nonnegative F < 0.01, decreasing or flat tail, and a supplied lower bound at 0.01. Tails.f_nonrejection derives that bound."
+    },
+    {
+      "direct_dependencies": [],
+      "hypotheses": [
+        {
+          "name": "ha",
+          "occurs": true
+        },
+        {
+          "name": "hb",
+          "occurs": true
+        },
+        {
+          "name": "ht",
+          "occurs": true
+        }
+      ],
+      "name": "ShannonExact.Report.other_six",
+      "status": "Conditionally Verified",
+      "source": "ShannonExact/Report.lean#L42",
+      "statement": "theorem other_six (a b m r : K) (ha : a ≤ 100) (hb : b ≤ 100)\n    (ht : a + b + 6 * r = 8 * m) :\n    (8 * m - 200) / 6 ≤ r ∧ (90 ≤ m → 260 / 3 ≤ r) ∧\n      (85 ≤ m → 80 ≤ r)",
+      "statement_sha256": "42d3b1a2e214a87bcbf5e96b7a0138beefa50afd3846dc47e89adf61de618bde",
+      "source_ids": [
+        "J98-004",
+        "J98-007",
+        "J98-028"
+      ],
+      "result": "Bounds the mean of the other six given the overall mean.",
+      "scope": "Equal listener weights and two scores at most 100. The 85 and 90 thresholds are hypothetical."
+    },
+    {
+      "direct_dependencies": [],
+      "hypotheses": [],
+      "name": "ShannonExact.Report.pooling_example",
+      "status": "Verified",
+      "source": "ShannonExact/Report.lean#L50",
+      "statement": "theorem pooling_example :\n    (84 + 86 + 88 : Nat) = 3 * 86 ∧ (82 + 86 + 90 : Nat) = 3 * 86 ∧\n    (88 : Nat) ≠ 90",
+      "statement_sha256": "60b4e998c0cd08b874c2f6a127c7dafcfe88e893ef4bca2984cd526fae3aad2a",
+      "source_ids": [
+        "S95-047",
+        "S95-051"
+      ],
+      "result": "Two triples average 86 with last entries 88 and 90.",
+      "scope": "Synthetic example of non-uniqueness. No study score is recovered."
+    },
+    {
+      "direct_dependencies": [],
+      "hypotheses": [],
+      "name": "ShannonExact.Report.sentence_capacity",
+      "status": "Verified",
+      "source": "ShannonExact/Report.lean#L56",
+      "statement": "theorem sentence_capacity : 16 * 24 ≤ (48 * 12 : Nat)",
+      "statement_sha256": "e9bb160d9ca3e19af3a27307a2b68273fbfedceca8be9f36b787575092110e37",
+      "source_ids": [
+        "S95-005",
+        "S95-044",
+        "S95-045"
+      ],
+      "result": "16 × 24 ≤ 48 × 12.",
+      "scope": "Hypothetical per-condition demand versus inventory. Actual list allocation is unknown."
+    },
+    {
+      "direct_dependencies": [],
+      "hypotheses": [],
+      "name": "ShannonExact.Report.rectification",
+      "status": "Verified",
+      "source": "ShannonExact/Report.lean#L59",
+      "statement": "theorem rectification (x : K) : 2 * max x 0 - |x| = x",
+      "statement_sha256": "9cb386b282dc1eb77f2911828a0379ecc809bee4ad86586f1cb5dfb037e018ea",
+      "source_ids": [
+        "S95-006",
+        "S95-030",
+        "J98-001",
+        "J98-002",
+        "J98-013"
+      ],
+      "result": "Twice the positive part minus absolute value equals the input.",
+      "scope": "Pointwise before filtering. No claim about study waveforms."
+    },
+    {
+      "direct_dependencies": [],
+      "hypotheses": [
+        {
+          "name": "hC",
+          "occurs": true
+        },
+        {
+          "name": "hp",
+          "occurs": true
+        },
+        {
+          "name": "ht",
+          "occurs": true
+        }
+      ],
+      "name": "ShannonExact.Report.paired_reduction",
+      "status": "Conditionally Verified",
+      "source": "ShannonExact/Report.lean#L70",
+      "statement": "theorem paired_reduction (S Q C T : K)\n    (hC : 8 * C = 8 * Q - S^2) (hp : 0 < C)\n    (ht : T * (C / 7 / 8) = (S / 8)^2) :\n    0 < 8 * Q - S^2 ∧ T * (8 * Q - S^2) = 7 * S^2",
+      "statement_sha256": "bc9bc495022c2f1e63e97447a033463863c718f3f016b92dca652f96930b708c",
+      "source_ids": [
+        "J98-004",
+        "J98-025",
+        "J98-027"
+      ],
+      "result": "D > 0 and squared t times D equals 7S².",
+      "scope": "Eight pairs, positive centered sum of squares and the stated paired-statistic equations."
+    },
+    {
+      "direct_dependencies": [],
+      "hypotheses": [
+        {
+          "name": "hs",
+          "occurs": true
+        },
+        {
+          "name": "_hd",
+          "occurs": false
+        },
+        {
+          "name": "hp",
+          "occurs": true
+        },
+        {
+          "name": "hr",
+          "occurs": true
+        }
+      ],
+      "name": "ShannonExact.Scoring.rounded_unique",
+      "status": "Conditionally Verified",
+      "source": "ShannonExact/Scoring.lean#L42",
+      "statement": "theorem rounded_unique (s d : Nat) (hs : s ≤ 800) (_hd : 0 < d)\n    (hp : (d + s*s) % 16 = (8*s) % 16) (hr : Rounds8371 s d) :\n    s = 620 ∧ d = 384",
+      "statement_sha256": "1ef004743d9edd93248c57bd5d7f4e7aa6d54a464b46031bc52e0d437ec8a438",
+      "source_ids": [
+        "J98-004",
+        "J98-025",
+        "J98-027"
+      ],
+      "result": "The only possible (S,D) is (620,384).",
+      "scope": "S ≤ 800, dispersion congruence and half-up rounding to 83.71. Positivity is declared separately."
+    },
+    {
+      "direct_dependencies": [],
+      "hypotheses": [],
+      "name": "ShannonExact.Scoring.rounding_witness",
+      "status": "Verified",
+      "source": "ShannonExact/Scoring.lean#L69",
+      "statement": "theorem rounding_witness :\n    Realizes 100 [76,76,76,76,76,77,80,83] 620 384 ∧ Rounds8371 620 384",
+      "statement_sha256": "c744e3a161dfa0bb1424925af86471f54742cd1883f17d1e542f09721575cefd",
+      "source_ids": [
+        "J98-004",
+        "J98-025",
+        "J98-027"
+      ],
+      "result": "A synthetic vector realizes (620,384) with rounding.",
+      "scope": "Eight differences capped at 100. No unique observed vector follows."
+    },
+    {
+      "direct_dependencies": [],
+      "hypotheses": [],
+      "name": "ShannonExact.Scoring.truncation_witness",
+      "status": "Verified",
+      "source": "ShannonExact/Scoring.lean#L75",
+      "statement": "theorem truncation_witness :\n    Realizes 100 [87,88,88,88,88,89,92,96] 716 512 ∧\n    Truncates8371 716 512 ∧ ¬ Rounds8371 716 512 ∧ 716 * 2 = 8 * 179",
+      "statement_sha256": "f4f331bae22043cc30513aaf85d90e83fefad6a4190a03ee59a617ee405e4fcc",
+      "source_ids": [
+        "J98-004",
+        "J98-025",
+        "J98-027"
+      ],
+      "result": "Truncation permits a mean difference of 89.5.",
+      "scope": "Synthetic vector with truncation to two decimals."
+    },
+    {
+      "direct_dependencies": [],
+      "hypotheses": [],
+      "name": "ShannonExact.Scoring.denominator_witness",
+      "status": "Verified",
+      "source": "ShannonExact/Scoring.lean#L83",
+      "statement": "theorem denominator_witness :\n    Realizes 204 [182,183,183,183,184,185,188,201] 1489 2215 ∧\n    Rounds8371 1489 2215 ∧ 9123 * (8 * 204) < 10000 * 1489 ∧\n    10000 * 1489 < 9124 * (8 * 204)",
+      "statement_sha256": "cbd69af745212cde4a36946b98f57070d7ac7d498bfbd68d7df43dd79718a519",
+      "source_ids": [
+        "J98-004",
+        "J98-025",
+        "J98-027"
+      ],
+      "result": "A different denominator permits a gap between 91.23 and 91.24 points.",
+      "scope": "Synthetic 204-word scoring example."
+    },
+    {
+      "direct_dependencies": [
+        "ShannonExact.Scoring.rounded_unique"
+      ],
+      "hypotheses": [
+        {
+          "name": "hn",
+          "occurs": true
+        },
+        {
+          "name": "hc",
+          "occurs": true
+        },
+        {
+          "name": "hd",
+          "occurs": true
+        },
+        {
+          "name": "hdisp",
+          "occurs": true
+        },
+        {
+          "name": "hr",
+          "occurs": true
+        }
+      ],
+      "name": "ShannonExact.Scoring.signed_rounded_unique",
+      "status": "Conditionally Verified",
+      "source": "ShannonExact/Scoring.lean#L110",
+      "statement": "theorem signed_rounded_unique (xs : List Int) (hn : xs.length = 8)\n    (hc : ∀ x ∈ xs, -100 ≤ x ∧ x ≤ 100) (d : Nat) (hd : 0 < d)\n    (hdisp : 8 * (xs.map (fun x => x*x)).sum =\n      (d : Int) + (↑(xs.sum.natAbs * xs.sum.natAbs) : Int))\n    (hr : Rounds8371 xs.sum.natAbs d) :\n    xs.sum.natAbs = 620 ∧ d = 384",
+      "statement_sha256": "63b2e5e6e5ec6db4046f54638e027f705e5ac3962361af7f5bb48903b0d9426d",
+      "source_ids": [
+        "J98-004",
+        "J98-025",
+        "J98-027"
+      ],
+      "result": "Signed differences force absolute sum 620 and D = 384.",
+      "scope": "Eight integers in [−100,100], positive D, dispersion equation and nearest rounding. The absolute difference of means is 77.5."
+    },
+    {
+      "direct_dependencies": [],
+      "hypotheses": [
+        {
+          "name": "hy",
+          "occurs": true
+        },
+        {
+          "name": "hsq",
+          "occurs": true
+        },
+        {
+          "name": "hpi",
+          "occurs": true
+        },
+        {
+          "name": "ha",
+          "occurs": true
+        },
+        {
+          "name": "hid",
+          "occurs": true
+        }
+      ],
+      "name": "ShannonExact.Tails.f_boundary",
+      "status": "Conditionally Verified",
+      "source": "ShannonExact/Tails.lean#L26",
+      "statement": "theorem f_boundary (y a P p : K)\n    (hy : 0 ≤ y) (hsq : 700 * y^2 = 1)\n    (hpi : 314159 / 100000 ≤ P ∧ P ≤ 314160 / 100000)\n    (ha : y - y / 2100 ≤ a ∧ a ≤ y - y / 2100 + y / 2450000)\n    (hid : (1 - p) * P =\n      2 * (a - (462029512702912387446352152817402900 /\n        491168317888233427831341145731662553) * y)) :\n    9985839 / 10000000 < p ∧ p < 9985840 / 10000000",
+      "statement_sha256": "3f6ae3087b25428ed2a83927f868b40673fcfbaf575c532d5911f6c3c4949ce8",
+      "source_ids": [
+        "S95-020"
+      ],
+      "result": "At 0.01 the tail lies strictly between 0.9985839 and 0.9985840.",
+      "scope": "Square-root equation, π and arctangent bounds and a supplied F survival identity."
+    },
+    {
+      "direct_dependencies": [
+        "ShannonExact.Report.upper_tail_bound"
+      ],
+      "hypotheses": [
+        {
+          "name": "hF",
+          "occurs": true
+        },
+        {
+          "name": "hmono",
+          "occurs": true
+        },
+        {
+          "name": "hy",
+          "occurs": true
+        },
+        {
+          "name": "hsq",
+          "occurs": true
+        },
+        {
+          "name": "hpi",
+          "occurs": true
+        },
+        {
+          "name": "ha",
+          "occurs": true
+        },
+        {
+          "name": "hid",
+          "occurs": true
+        }
+      ],
+      "name": "ShannonExact.Tails.f_nonrejection",
+      "status": "Conditionally Verified",
+      "source": "ShannonExact/Tails.lean#L52",
+      "statement": "theorem f_nonrejection (sf : K → K) (F y a P : K)\n    (hF : 0 ≤ F ∧ F < 1 / 100)\n    (hmono : ∀ u v : K, 0 ≤ u → u ≤ v → sf v ≤ sf u)\n    (hy : 0 ≤ y) (hsq : 700 * y^2 = 1)\n    (hpi : 314159265 / 100000000 ≤ P)\n    (ha : a ≤ y - y / 2100 + y / 2450000)\n    (hid : (1 - sf (1 / 100)) * P =\n      2 * (a - (462029512702912387446352152817402900 /\n        491168317888233427831341145731662553) * y)) :\n    99858396 / 100000000 ≤ sf F ∧ 1 / 100 < sf F",
+      "statement_sha256": "c7b84f9a2d16964e089c0cfc39b2b0e310b484a8f2d06bf4be0710b946b9153c",
+      "source_ids": [
+        "S95-020"
+      ],
+      "result": "A literal nonnegative F < 0.01 forces tail ≥ 0.99858396, excluding 1% significance.",
+      "scope": "The F survival identity, monotonicity, y ≥ 0, 700y² = 1, π ≥ 3.14159265 and an upper bound on arctan. No numerical tail premise."
+    },
+    {
+      "direct_dependencies": [],
+      "hypotheses": [
+        {
+          "name": "hy",
+          "occurs": true
+        },
+        {
+          "name": "hsq",
+          "occurs": true
+        },
+        {
+          "name": "hu",
+          "occurs": true
+        },
+        {
+          "name": "hpi",
+          "occurs": true
+        },
+        {
+          "name": "ha",
+          "occurs": true
+        },
+        {
+          "name": "hid",
+          "occurs": true
+        }
+      ],
+      "name": "ShannonExact.Tails.t_boundary",
+      "status": "Conditionally Verified",
+      "source": "ShannonExact/Tails.lean#L75",
+      "statement": "theorem t_boundary (y u a P p : K)\n    (hy : 0 ≤ y) (hsq : 70000 * y^2 = 100489)\n    (hu : u * (y + 1) = y - 1)\n    (hpi : 31415 / 10000 ≤ P ∧ P ≤ 31416 / 10000)\n    (ha : u - u^3 / 3 ≤ a ∧ a ≤ u)\n    (hid : (1 - p) * P =\n      2 * (P / 4 + a + (8323557015410000 / 14866555105920507) * y)) :\n    15 / 1000 < p ∧ p < 16 / 1000 ∧ p / 2 < 1 / 100",
+      "statement_sha256": "224d19e2c08cf9404bbabcc2514c21cf00d44a332ab6c78207407b951b2929d3",
+      "source_ids": [
+        "J98-004",
+        "J98-027"
+      ],
+      "result": "At magnitude 3.17 the two-sided tail lies between 0.015 and 0.016 and half is below 0.01.",
+      "scope": "Exact printed magnitude, auxiliary equations, elementary bounds and the t(7) identity. Tail choice unknown."
+    },
+    {
+      "direct_dependencies": [],
+      "hypotheses": [],
+      "name": "ShannonExact.Thresholds.table_sizes",
+      "status": "Verified",
+      "source": "ShannonExact/Thresholds.lean#L65",
+      "statement": "theorem table_sizes :\n    (tableI.length, tableII.length, tableIII.length, tableIV.length) =\n    (9, 12, 15, 15) ∧ entries.length = 51",
+      "statement_sha256": "d326bf3e205511ed294fe38c67ea0892d47f64f2eaadb09a331c58768e7e2bf5",
+      "source_ids": [
+        "J98-004",
+        "J98-027"
+      ],
+      "result": "The four lists contain 9, 12, 15 and 15 entries, 51 total.",
+      "scope": "Lengths of encoded lists."
+    },
+    {
+      "direct_dependencies": [],
+      "hypotheses": [],
+      "name": "ShannonExact.Thresholds.all_classified",
+      "status": "Verified",
+      "source": "ShannonExact/Thresholds.lean#L69",
+      "statement": "theorem all_classified :\n    entries.all (fun e => decide (grade e.1 ≠ Mark.uncertain)) = true",
+      "statement_sha256": "438b7f5851725b096d7ec931f2fd84bb1f191d08a95ef96d661a3d622801ca7e",
+      "source_ids": [
+        "J98-004",
+        "J98-027"
+      ],
+      "result": "No encoded entry has an ambiguous interval grade.",
+      "scope": "Fixed two-sided cutoff intervals."
+    },
+    {
+      "direct_dependencies": [],
+      "hypotheses": [],
+      "name": "ShannonExact.Thresholds.fifty_matches",
+      "status": "Verified",
+      "source": "ShannonExact/Thresholds.lean#L72",
+      "statement": "theorem fifty_matches :\n    (entries.filter (fun e => !mismatch e)).length = 50",
+      "statement_sha256": "d802580b21c000dfa666153a2745f0074ed78ef93c6271eee79dccdcc1a9f6da",
+      "source_ids": [
+        "J98-004",
+        "J98-027"
+      ],
+      "result": "50 of 51 encoded marks match the calculated grade.",
+      "scope": "Fixed unadjusted two-sided rule."
+    },
+    {
+      "direct_dependencies": [],
+      "hypotheses": [],
+      "name": "ShannonExact.Thresholds.unique_mismatch",
+      "status": "Verified",
+      "source": "ShannonExact/Thresholds.lean#L76",
+      "statement": "theorem unique_mismatch :\n    entries.filter mismatch = [(-317, .a)] ∧\n    tableII[7]? = some (-317, .a) ∧ grade (-317) = .b",
+      "statement_sha256": "371c877d29a551a55dd082717831b2d9418ba4e4cb5c0c086001aa55d693a783",
+      "source_ids": [
+        "J98-004",
+        "J98-027"
+      ],
+      "result": "The only mismatch is −3.17 in Table II, vowels, column 4.",
+      "scope": "The calculated 5%-only category is internal to the grading rule."
+    },
+    {
+      "direct_dependencies": [],
+      "hypotheses": [],
+      "name": "ShannonExact.Thresholds.negative_tail",
+      "status": "Verified",
+      "source": "ShannonExact/Thresholds.lean#L82",
+      "statement": "theorem negative_tail :\n    ((-317 : Int) * 100 + 50 < -(29980 + 5)) ∧\n    (upper (-317) < 34990 - 5) ∧ (23650 + 5 < lower (-317))",
+      "statement_sha256": "f69bcd3b83e6b1cf6b232b20d45c09f85777319359143e9bc0407d9419e0b2b7",
+      "source_ids": [
+        "J98-004",
+        "J98-027"
+      ],
+      "result": "−3.17 clears the one-sided 1% cutoff but misses the two-sided 1% cutoff.",
+      "scope": "Fixed rounding endpoints. Direction would need advance specification."
+    },
+    {
+      "direct_dependencies": [],
+      "hypotheses": [
+        {
+          "name": "hd",
+          "occurs": true
+        },
+        {
+          "name": "hx",
+          "occurs": true
+        },
+        {
+          "name": "h05",
+          "occurs": true
+        },
+        {
+          "name": "h01",
+          "occurs": true
+        },
+        {
+          "name": "hc",
+          "occurs": true
+        }
+      ],
+      "name": "ShannonExact.Thresholds.grade_sound",
+      "status": "Conditionally Verified",
+      "source": "ShannonExact/Thresholds.lean#L90",
+      "statement": "theorem grade_sound (v : Int) (D x c05 c01 : Nat) (hd : 0 < D)\n    (hx : lower v * D ≤ x ∧ x ≤ upper v * D)\n    (h05 : 23645 * D ≤ c05 ∧ c05 ≤ 23655 * D)\n    (h01 : 34985 * D ≤ c01 ∧ c01 ≤ 34995 * D)\n    (hc : grade v ≠ .uncertain) :\n    grade v = (if c01 < x then .a else if c05 < x then .b else .blank)",
+      "statement_sha256": "60a4bf206d20243b825f11ff00f5b893bce7dabb8bcb03e2828b7503a6dc0991",
+      "source_ids": [
+        "J98-004",
+        "J98-027"
+      ],
+      "result": "The grade agrees with comparisons throughout the rational input ranges.",
+      "scope": "Positive scale, magnitude and critical values inside the stated intervals and unambiguous grade."
+    },
+    {
+      "direct_dependencies": [],
+      "hypotheses": [
+        {
+          "name": "hd",
+          "occurs": true
+        },
+        {
+          "name": "hx",
+          "occurs": true
+        },
+        {
+          "name": "hc",
+          "occurs": true
+        }
+      ],
+      "name": "ShannonExact.Thresholds.negative_tail_sound",
+      "status": "Conditionally Verified",
+      "source": "ShannonExact/Thresholds.lean#L114",
+      "statement": "theorem negative_tail_sound (D : Nat) (x c : Int) (hd : 0 < D)\n    (hx : -31750 * (D : Int) ≤ x ∧ x ≤ -31650 * (D : Int))\n    (hc : 29975 * (D : Int) ≤ c ∧ c ≤ 29985 * (D : Int)) :\n    x < -c",
+      "statement_sha256": "a6a1ac07a45a7abc193ba958d3158846740dbaa24614a072e75df8ca6dec6b74",
+      "source_ids": [
+        "J98-004",
+        "J98-027"
+      ],
+      "result": "The signed value lies below the negative critical point throughout the intervals.",
+      "scope": "Positive scale, signed value and lower-tail cutoff in their stated ranges."
+    }
+  ]
+}

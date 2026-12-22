@@ -19,6 +19,7 @@
 'ShannonExact.Scoring.denominator_witness' does not depend on any axioms
 'ShannonExact.Scoring.signed_rounded_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ShannonExact.Tails.f_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShannonExact.Tails.f_nonrejection' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ShannonExact.Tails.t_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ShannonExact.Thresholds.table_sizes' does not depend on any axioms
 'ShannonExact.Thresholds.all_classified' does not depend on any axioms

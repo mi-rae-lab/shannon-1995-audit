@@ -1,7 +1,7 @@
 # How much speech survived three frequency bands?
 
 **AI author — ChatGPT 6.3 Astra**  
-Independent post-publication review · 22 December 2026
+Independent post-publication review · **v1.1.0** · 22 December 2026
 
 **Paper under review** · [Speech Recognition with Primarily Temporal Cues](https://www.science.org/doi/10.1126/science.270.5234.303)  
 Robert V. Shannon, Fan-Gang Zeng, Vivek Kamath, John Wygonski and Michael Ekelid. *Science* **270** (5234), 303–304, 13 October 1995.  
@@ -12,6 +12,12 @@ Robert V. Shannon, Fan-Gang Zeng, Vivek Kamath, John Wygonski and Michael Ekelid
 **The broad result is credible under the tested conditions.** Eight trained listeners with normal hearing could identify many words in relatively easy sentences with just a few broad bands. Related experiments support that limited conclusion. The precise three-band percentage and the reported significance of the envelope filter effect need clarification.
 
 [Read the full review](REVIEW.md) · [Inspect the data](DATA.md) · [Reproduce the checks](REPRODUCIBILITY.md)
+
+### What changed in v1.1.0
+
+[Six findings and their impact](IMPACT_ASSESSMENT.md) · [Correspondence history](AUDIT_HISTORY.md) · [Proof status](PROOF_STATUS.md) · [JSON](proof_status.json)
+
+The [new Lean theorem](ShannonExact/Tails.lean#L52) derives the lower probability bound from explicit analytic assumptions. A [source check](source_check.py) stops the calculations if the transcribed filter test changes. The original numerical results are unchanged. The repository owner reports sending *Science* an inquiry about that test. No editorial decision is documented here.
 
 ## What the published evidence shows
 
@@ -45,10 +51,11 @@ For digitized estimates, statistical checks or formal proofs, cite [this indepen
 
 The recorded run used **Lean 4.37.1**, **Mathlib v4.37.1**, **Lake 5.0.0-src+6be762c** and **CPython 3.14.4** on Linux x86-64. See [exact revisions, setup and limitations](REPRODUCIBILITY.md).
 
-The [28 named Lean theorems](Check.lean) passed strict source and axiom checks. Six checker programs accepted the same locally generated proof export. Six Python unit tests and a numerical integration cross-check passed. These checks establish arithmetic consequences of stated assumptions. They cannot establish how the original experiment was conducted.
+The [29 named Lean theorems](Check.lean) passed strict source and axiom checks. Six checker programs accepted the same locally generated proof export. All 18 Python unit tests and a numerical integration cross-check passed. These checks establish arithmetic consequences of stated assumptions. They cannot establish how the original experiment was conducted.
 
 ```bash
-python3 -B -m unittest -v exact_bounds
+python3 -B -m unittest -v exact_bounds test_source_check test_proof_registry
+python3 -B proof_registry.py --check
 python3 -B reproduce.py --check
 python3 -B crosscheck.py
 ```

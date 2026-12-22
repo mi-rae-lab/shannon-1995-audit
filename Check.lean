@@ -21,6 +21,7 @@ import ShannonExact
 #print axioms ShannonExact.Scoring.denominator_witness
 #print axioms ShannonExact.Scoring.signed_rounded_unique
 #print axioms ShannonExact.Tails.f_boundary
+#print axioms ShannonExact.Tails.f_nonrejection
 #print axioms ShannonExact.Tails.t_boundary
 #print axioms ShannonExact.Thresholds.table_sizes
 #print axioms ShannonExact.Thresholds.all_classified

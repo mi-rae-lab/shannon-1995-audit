@@ -77,6 +77,10 @@ The code supplies synthetic examples that change the conclusion. Truncation at t
 
 ## 3. Verification boundary
 
-The Lean proofs establish arithmetic implications under their listed hypotheses. The two tail identities, reference quantiles and elementary function bounds enter as assumptions. The Python implementation separately evaluates rational enclosures using trigonometric substitution and a cosine-integral recurrence. Six unit tests and [a separate Simpson integration](crosscheck.py) support the arithmetic. They cannot establish which test the authors ran. The coarse bound in `Tails.f_boundary` gives $p>0.9985839$. The tighter $0.99858396$ lower bound in `Report.upper_tail_bound` is an explicit premise supported by the Python calculation.
+The Lean results hold under the hypotheses in the [proof register](PROOF_STATUS.md). At the boundary, `Tails.f_boundary` gives $p>0.9985839$. This does not by itself give the stronger lower bound $0.99858396$ required by `Report.upper_tail_bound`.
+
+The v1.1.0 theorem [Tails.f_nonrejection](ShannonExact/Tails.lean#L52) derives the stronger bound and passes it to that lemma. For $y\geq 0$ with $700y^2=1$, it first proves $y<0.03779644731$. The proof takes $\pi\geq 3.14159265$, an upper estimate of $\arctan y$, the closed-form F survival identity and monotonicity as inputs. It proves that every $0\leq F<0.01$ has upper-tail probability at least $0.99858396$ under those assumptions. The theorem does not take a numerical probability or critical value as a premise.
+
+The [Python interval calculation](exact_bounds.py) and [Simpson integration](crosscheck.py) separately check the boundary. The two methods share distribution assumptions. Tests check the elementary bounds and the margin in the Lean argument using rational arithmetic. The observed statistic and actual p-value remain unknown.
 
 The most useful records would be the original ANOVA output by outcome, unpooled participant scores, sentence-scoring key, exact test directions, score transformations and the rule for printing statistics. The available evidence warrants focused questions about reporting. It does not establish research misconduct.

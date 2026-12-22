@@ -3,6 +3,7 @@ module
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Ring
 public import Mathlib.Tactic.NormNum
+public import ShannonExact.Report
 
 /-!
 # Checking the direction of two tail probabilities without critical-value tables
@@ -42,6 +43,31 @@ theorem f_boundary (y a P p : K)
     linarith only [hid, ha.2, hy₂, hpi.1, mul_nonneg (sub_nonneg.mpr h) hp0]
   · by_contra! h
     linarith only [hid, ha.1, hy₁, hpi.2, mul_nonneg (sub_nonneg.mpr h) hp0]
+
+/-- Connect the analytic identity at 0.01 to the literal printed inequality.
+    A tighter lower bound on pi and a sharper rational upper bound on y
+    let us discharge the h01 premise of Report.upper_tail_bound. Neither
+    a tail probability nor a critical value is taken as a numerical premise.
+    The identity, elementary inequalities and antitonicity are still inputs. -/
+theorem f_nonrejection (sf : K → K) (F y a P : K)
+    (hF : 0 ≤ F ∧ F < 1 / 100)
+    (hmono : ∀ u v : K, 0 ≤ u → u ≤ v → sf v ≤ sf u)
+    (hy : 0 ≤ y) (hsq : 700 * y^2 = 1)
+    (hpi : 314159265 / 100000000 ≤ P)
+    (ha : a ≤ y - y / 2100 + y / 2450000)
+    (hid : (1 - sf (1 / 100)) * P =
+      2 * (a - (462029512702912387446352152817402900 /
+        491168317888233427831341145731662553) * y)) :
+    99858396 / 100000000 ≤ sf F ∧ 1 / 100 < sf F := by
+  have hyUpper : y < 3779644731 / 100000000000 := by
+    by_contra! h
+    nlinarith only [hsq, mul_nonneg (sub_nonneg.mpr h)
+      (show 0 ≤ y + 3779644731 / 100000000000 by linarith only [hy])]
+  have h01 : 99858396 / 100000000 ≤ sf (1 / 100) := by
+    by_contra! h
+    have hp0 : 0 ≤ P := by linarith
+    linarith only [hid, ha, hyUpper, hpi, mul_nonneg (sub_nonneg.mpr h.le) hp0]
+  exact ShannonExact.Report.upper_tail_bound sf F hmono h01 hF
 
 /-- Two-sided t(7) at |t| = 317/100. Here y = |t|/sqrt(7),
     u = (y-1)/(y+1), a = atan u, so atan y = pi/4 + a.

@@ -10,6 +10,8 @@ A critical reading of [Shannon et al. (1995), *Speech Recognition with Primarily
 
 This is a post-publication assessment of published evidence. It covers the two printed pages, a preliminary abstract, and selected experiments chosen for their relevance to the disputed measurements. The original trial records, analysis output, stimuli, and processing code were unavailable for this assessment. No participant-level reanalysis or new listening experiment was performed.
 
+For the current assessment of each finding, see the [impact summary](IMPACT_ASSESSMENT.md), [proof register](PROOF_STATUS.md) and [record of correspondence](AUDIT_HISTORY.md).
+
 ## What was measured
 
 The [printed report, p. 303 and p. 304, notes 7–9](https://www.cns.nyu.edu/~david/courses/perceptionGrad/Readings/Shannon-Science1995.pdf) describes eight listeners trained for 8–10 hours. Each heard speech processed with one to four frequency bands and four envelope cutoffs (16, 50, 160 and 500 Hz), giving 16 combinations. In each band, changes in speech level over time controlled the level of filtered noise. With three bands, the boundaries were 800 and 1,500 Hz, with an overall upper cutoff of 4 kHz.

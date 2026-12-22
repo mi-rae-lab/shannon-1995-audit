@@ -6,6 +6,7 @@ from io import StringIO
 from pathlib import Path
 from itertools import product
 from exact_bounds import audit, check, t_two, f_upper, criticals
+from source_check import read_filter_boundary
 
 ROOT = Path(__file__).resolve().parent
 def rows(name):
@@ -52,7 +53,7 @@ def t_results():
                *p.show(20)[1:-1].split(', '),pred if pred!='.' else 'none',
                'match' if sig==pred else 'check']
 
-def sensitivity():
+def sensitivity(boundary):
     """An illustrative application of Anova.f_lower using approximate group means."""
     markers={(r['panel'],r['series'],r['bands']):Q(r['y']) for r in rows('plot_readings.csv')}
     def show(x):
@@ -69,7 +70,7 @@ def sensitivity():
             min_abs=max(Q(0),abs(gap)-radius)
             floor=Q(21,4)*min_abs**2
             yield [p,axis['outcome'],displacement,show(gap*100),show((gap-radius)*100),
-                   show((gap+radius)*100),show(floor),'yes' if floor>=Q(1,100) else 'no']
+                   show((gap+radius)*100),show(floor),'yes' if floor>=Q(boundary) else 'no']
 
 def chart(pts):
     table={(b,s):v for p,_,_,b,s,v,*_ in pts if p=='2C'}
@@ -100,8 +101,8 @@ def chart(pts):
     text(24,334,'Source  ·  Shannon et al. (1995), Figure 2C. The paper does not define the error bars.',14)
     return '\n'.join(out+['</g>','</svg>',''])
 
-def outcomes():
-    for label,p in [('F(3,21) upper tail at 0.01',f_upper('0.01')),
+def outcomes(boundary):
+    for label,p in [(f'F(3,21) upper tail at {boundary}',f_upper(boundary)),
                     ('t(7) two-sided at -3.17',t_two('-3.17')),
                     ('t(7) lower tail at -3.17',t_two('-3.17').scale(Q(1,2)))]:
         yield [label,*p.show(20)[1:-1].split(', ')]
@@ -112,6 +113,7 @@ def main():
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--check',action='store_true',help='fail on differences without writing')
     args=ap.parse_args()
+    boundary=read_filter_boundary(ROOT/'data'/'study_parameters.csv')
     pts=list(points())
     jt=list(t_results())
     check(len(jt)==51 and sum(r[-1]=='match' for r in jt)==50,'unexpected t counts')
@@ -119,10 +121,10 @@ def main():
         'panel outcome measure bands series estimate_pct lower_cap_pct upper_cap_pct y_plus_10_px_pct y_minus_10_px_pct status',pts),
         'tests_1998.csv':as_csv(
         'table page outcome column comparison printed_t df printed_mark p_lower p_upper p_rounded_input_lower p_rounded_input_upper calculated_category agreement',jt),
-        'probabilities.csv':as_csv('quantity lower upper',outcomes()),
+        'probabilities.csv':as_csv('quantity lower upper',outcomes(boundary)),
         'sensitivity.csv':as_csv(
-        'panel outcome shift_each_px gap_pp gap_min_pp gap_max_pp conditional_F_floor excludes_F_below_0.01',
-        sensitivity()),
+        f'panel outcome shift_each_px gap_pp gap_min_pp gap_max_pp conditional_F_floor excludes_F_below_{boundary}',
+        sensitivity(boundary)),
         'words.svg':chart(pts)}
     for name,body in outputs.items():
         f=ROOT/'results'/name

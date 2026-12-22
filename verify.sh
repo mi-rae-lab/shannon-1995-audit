@@ -10,6 +10,12 @@ export LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-16}"
 [[ $(cat lean-toolchain) == 'leanprover/lean4:v4.37.1' ]]
 mkdir -p verification
 python3 -VV
+python3 -B - <<'PYTHON'
+import sys
+if sys.implementation.name != "cpython" or sys.version_info[:3] != (3,14,4):
+    raise SystemExit("Full verification requires CPython 3.14.4")
+PYTHON
+python3 -B source_check.py
 lean --version
 lake --version
 lake build ShannonExact
@@ -25,7 +31,7 @@ from pathlib import Path
 import re
 text = Path('verification/axioms.txt').read_text()
 names = re.findall(r'^#print axioms (\S+)',Path('Check.lean').read_text(),re.M)
-if len(names)!=28 or len(set(names))!=28 or text.splitlines()[0]!='"4.37.1"':
+if len(names)!=29 or len(set(names))!=29 or text.splitlines()[0]!='"4.37.1"':
     raise SystemExit('Unexpected count or version')
 for n in names:
     x=[line for line in text.splitlines() if line.startswith("'"+n+"' ")]
@@ -35,13 +41,15 @@ for n in names:
     m=re.search(r'depends on axioms: \[([^\]]+)\]$',line)
     if not m or set(m[1].split(', '))-{'propext','Classical.choice','Quot.sound'}:
         raise SystemExit(line)
-print('28 named theorems, only the three permitted standard axioms.')
+print('29 named theorems, only the three permitted standard axioms.')
 PY
+lake env lean -DwarningAsError=true Inspect.lean > verification/dependencies.jsonl
+python3 -B proof_registry.py --check
 lake env leanchecker --verbose ShannonExact
 mapfile -t thms < <(awk '/^#print axioms / {print $3}' Check.lean)
 lake env leanexport ShannonExact -- "${thms[@]}" > verification/proofs.ndjson
 python3 -B replay.py verification/proofs.ndjson | tee verification/replay.txt
-python3 -B -m unittest -v exact_bounds
+python3 -B -m unittest -v exact_bounds test_source_check test_proof_registry
 python3 -B reproduce.py --check
 python3 -B crosscheck.py
 python3 -B exact_bounds.py --all > verification/interval_results.txt
