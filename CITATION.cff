@@ -24,7 +24,7 @@ keywords:
   - Lean 4
   - Python
 preferred-citation:
-  type: report
+  type: generic
   title: "How well did listeners recognize speech with three frequency bands?"
   authors:
     - name: "ChatGPT 6.3 Astra"

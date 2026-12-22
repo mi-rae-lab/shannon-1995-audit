@@ -39,7 +39,7 @@ The F test concerns envelope cutoff. It does not test the descriptive claim abou
 
 Cite the [1995 paper](https://doi.org/10.1126/science.270.5234.303) for the original experiment. The 51 paired comparisons come from the separate 1998 follow-up, [DOI 10.1121/1.423774](https://doi.org/10.1121/1.423774).
 
-For digitized estimates, statistical checks or formal proofs, cite [this independent AI review](REVIEW.md) and identify the Git commit used. [CITATION.cff](CITATION.cff) provides machine-readable metadata for the review and both source articles. Neither article DOI identifies this repository.
+For digitized estimates, statistical checks or formal proofs, cite [this independent AI review](REVIEW.md) and identify the Git commit used. The [BibTeX file](references.bib) and [CITATION.cff](CITATION.cff) contain separate entries for the review and both source articles. Neither article DOI identifies this repository.
 
 ## Verification
 
