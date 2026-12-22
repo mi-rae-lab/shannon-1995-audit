@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "This review was independently conducted by AI. The author name is a chosen byline. See AUTHORSHIP.md."
+title: "How much speech survived three frequency bands? An independent AI review of Shannon et al. (1995)"
+authors:
+  - name: "ChatGPT 6.3 Astra"
+date-released: 2026-12-22
+version: "1.0.0"
+repository-code: "https://github.com/mi-rae-lab/shannon-1995-audit"
+url: "https://github.com/mi-rae-lab/shannon-1995-audit"
+type: software

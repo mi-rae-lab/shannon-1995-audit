@@ -1,0 +1,49 @@
+panel,bands,series,x,y,upper_cap_y,lower_cap_y,notes
+2A,1,pooled,177,420,365,475,
+2A,2,pooled,287,272,224,319,
+2A,3,pooled,397,208,164,251,lower cap touches triangle
+2A,4,pooled,507,134,103,164,
+2A,1,16Hz,177,491,,552,upper cap obscured
+2A,2,16Hz,287,292,233,351,markers touch
+2A,3,16Hz,397,230,179,281,markers touch
+2A,4,16Hz,507,168,118,216,upper cap touches circle
+2B,1,pooled,591,510,428,592,overlap
+2B,2,pooled,700,326,246,405,
+2B,3,pooled,810,138,97,178,overlap
+2B,4,pooled,920,92,58,126,overlap
+2B,1,16Hz,591,505,401,607,overlap
+2B,2,16Hz,700,356,269,444,
+2B,3,16Hz,810,132,79,185,overlap
+2B,4,16Hz,920,96,55,135,overlap
+2C,1,pooled,1005,735,,,near floor and overlapping caps
+2C,2,pooled,1115,565,439,,lower cap obscured
+2C,3,pooled,1224,168,110,225,
+2C,4,pooled,1335,83,55,110,
+2C,1,16Hz,1005,737,,,near floor and overlapping caps
+2C,2,16Hz,1115,680,622,738,
+2C,3,16Hz,1224,290,199,380,
+2C,4,16Hz,1335,135,,188,upper cap obscured
+3A,1,pooled,179,292,,,
+3A,2,pooled,289,129,,,overlap
+3A,3,pooled,399,104,,,overlap
+3A,4,pooled,509,98,,,overlap
+3A,1,16Hz,179,432,,,
+3A,2,16Hz,289,130,,,overlap and center uncertain
+3A,3,16Hz,399,92,,,overlap and center uncertain
+3A,4,16Hz,509,103,,,overlap and center uncertain
+3B,1,pooled,591,224,,,
+3B,2,pooled,701,92,,,
+3B,3,pooled,811,92,,,
+3B,4,pooled,922,79,,,
+3B,1,16Hz,591,388,,,
+3B,2,16Hz,701,137,,,
+3B,3,16Hz,811,151,,,
+3B,4,16Hz,922,135,,,
+3C,1,pooled,1005,651,,,
+3C,2,pooled,1116,546,,,
+3C,3,pooled,1225,443,,,
+3C,4,pooled,1337,308,,,
+3C,1,16Hz,1005,741,,,
+3C,2,16Hz,1116,616,,,
+3C,3,16Hz,1225,478,,,
+3C,4,16Hz,1337,383,,,

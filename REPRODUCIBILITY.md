@@ -1,0 +1,87 @@
+# Reproduce the audit
+
+**AI author — ChatGPT 6.3 Astra**  
+[Independently conducted by AI](AUTHORSHIP.md) · 22 December 2026
+
+## Recorded environment
+
+| Component | Version or identity used in the recorded verification |
+|---|---|
+| Lean | [v4.37.1](https://github.com/leanprover/lean4/releases/tag/v4.37.1), release build for x86_64-unknown-linux-gnu, commit [6be762c4573d467cf3159beda61a8e74cc269a36](https://github.com/leanprover/lean4/commit/6be762c4573d467cf3159beda61a8e74cc269a36) |
+| Mathlib | [v4.37.1](https://github.com/leanprover-community/mathlib4/releases/tag/v4.37.1), commit [58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf](https://github.com/leanprover-community/mathlib4/commit/58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf). The [Lake lockfile](lake-manifest.json) also pins its eight dependencies. |
+| Lake | `5.0.0-src+6be762c`, bundled with Lean 4.37.1 |
+| Proof export | `lean4export` 3.1.0, format 3.1.0, generated with the bundled `leanexport` |
+| Python | CPython 3.14.4, main build dated Aug 20 2026, 10:41:58, compiled with GCC 15.2.0 |
+| OS | Ubuntu 26.04.1 LTS, Linux 7.0.0-48-generic, x86-64 |
+| Supporting tools | Bash 5.3.9, Git 2.53.0, XZ Utils 5.8.3. Elan 4.5.0 was present. The recorded run selected a project-local compiler directly. |
+| Figure preparation | Poppler `pdftoppm` 26.01.0, Pillow 12.1.1 and NumPy 2.3.5 for scan inspection. The final marker readings involved visual judgment. |
+
+The SHA-256 of the Lean Linux release archive used here was `dd354d8f12414de3ca9c53290c70c38f4272bd6d6c9b659da24fd3438873bea1`. [toolchain.sha256](verification/toolchain.sha256) identifies the nine executable files used for the Lean build, export and replay. An earlier development run explored Lean and Mathlib 4.36.0. All proof results reported here were regenerated with 4.37.1.
+
+## Quick numerical reproduction
+
+From the repository root in a fresh checkout, verify the files before running any command that rewrites them. The analysis scripts use the Python standard library. No pip packages, R, SciPy or data downloads are needed for these checks.
+
+```bash
+sha256sum -c SHA256SUMS
+python3 -VV
+python3 -B -m unittest -v exact_bounds
+python3 -B reproduce.py --check
+python3 -B crosscheck.py
+python3 -B exact_bounds.py --all
+```
+
+The expected results are six passing unit tests, five matching generated files, 48 plot positions, 51 t statistics and 50 matching two-sided classifications. Running `python3 -B reproduce.py` without `--check` rewrites the files in [results](results). See [the figure procedure](FIGURE_READINGS.md) for the separate visual extraction step.
+
+[exact_bounds.py](exact_bounds.py) uses integer arithmetic, rational intervals, integer square roots, the alternating arctangent series and a cosine-integral recurrence. It brackets each quantile by testing the two endpoints. [crosscheck.py](crosscheck.py) uses floating-point Simpson integration with 4,096 subintervals. It checks the central values and both rounding endpoints against the rational enclosures within an absolute tolerance of 10⁻¹², then checks the summary probabilities and quantiles within 10⁻¹⁰. The two calculations share distribution assumptions.
+
+## Full Lean verification
+
+The portable configuration requires Git, Bash, Python and an installation of [Elan](https://github.com/leanprover/elan). Run from the project root on a compatible Linux machine. The first build needs access to the pinned Git repositories. The Mathlib cache command is optional.
+
+```bash
+elan toolchain install leanprover/lean4:v4.37.1
+lean --version
+lake --version
+lake exe cache get Mathlib.Tactic.Linarith Mathlib.Tactic.Ring Mathlib.Tactic.NormNum
+bash verify.sh
+```
+
+The checked-in [toolchain file](lean-toolchain) selects the version for the project. Keep the checked-in lockfile. The project builds the imported Mathlib modules and their dependencies. The six replay executables must be available in the selected Lean distribution. The script rewrites some verification logs, so timing and file checksums can change on rerun.
+
+**How the recorded run differed.** Direct Git network access was unavailable to the local build shell. The recorded run used extracted release sources with the [local path configuration](verification/local) and a clean build directory for the audit modules. The local compiler was selected by [activate-lean.sh](activate-lean.sh). [inputs_check.py](inputs_check.py) verified hashes for 10,214 local dependency files, checked the toolchain pin and cross-checked all 51 signed values and marks and two analytic coefficients. The repository's portable Git manifest was compared with the Mathlib release manifest. A fresh online clone and download of all dependencies was not tested in this session.
+
+For an equivalent local archive setup, place the Lean distribution at `.lean-local/lean-4.37.1-linux`, the Mathlib source at `.lean-local/mathlib4-4.37.1`, and the eight dependency source trees at `.lean-local/packages/<name>`, using the package names and revisions in the Git lockfile. In a disposable copy of the project use the two local Lake files and the uncompressed source hash list.
+
+```bash
+cp verification/local/lakefile.toml verification/local/lake-manifest.json .
+xz -dc verification/local/source-lock.sha256.xz > source-lock.sha256
+sha256sum -c --quiet source-lock.sha256
+bash verify.sh
+```
+
+## What Lean checked
+
+| Module | Scope |
+|---|---|
+| [Anova](ShannonExact/Anova.lean) | A lower bound on the filter F ratio for 8 × 4 bounded observations with a positive error sum of squares. |
+| [Report](ShannonExact/Report.lean) | Inequalities using supplied critical or tail bounds, a participant-weighting constraint, pooling and sentence-capacity examples, rectification algebra and a paired-statistic identity. |
+| [Scoring](ShannonExact/Scoring.lean) | The integer constraints for the rounded 83.71 statistic and witnesses for alternative denominators or truncation. |
+| [Tails](ShannonExact/Tails.lean) | Bounds conditional on supplied distribution identities and elementary-function inequalities. |
+| [Thresholds](ShannonExact/Thresholds.lean) | Classification of 51 printed t values allowing for rounding of both t and the reference cutoffs. |
+
+[verify.sh](verify.sh) checks Lean's commit, builds the modules, recompiles the sources with warnings as errors, examines the [28 named theorems](Check.lean) and runs module replay. The [axiom report](verification/axioms.txt) allows only `propext`, `Classical.choice` and `Quot.sound`. No audited theorem depends on a placeholder proof. The proof code establishes implications given the stated hypotheses. A proof does not validate visual readings, reference distribution assumptions, author intent, paired observations or the conduct of the experiment.
+
+## Verification record
+
+- [Complete log](verification/run.txt), [probability intervals](verification/interval_results.txt) and [six replay results](verification/replay.txt).
+- [Compressed export](verification/proofs.ndjson.xz) of the named theorems and their dependencies. The uncompressed SHA-256 is `b483b2be96d32ba69db5f36fd51533de461ffd76200e66b5db609334e3a4dc04`. Two clean builds of the audit modules produced identical proof exports.
+- [replay.py](replay.py) runs `leanchecker`, `leanchecker-paranoid`, `lean4lean`, `nanoda_bin`, `con-leche` and `con-ron` on the same locally built export. All six returned zero. Their internal declaration counts differ. They share inputs and some implementation lineage.
+- A preliminary attempt to use Lake's sandboxed paranoid check could not start nested Bubblewrap in this environment. The recorded checks used the executables directly. They did not add a second sandbox. Review the code and replay only exports built locally from trusted sources.
+- The proof export includes declarations generated from [Lean](https://github.com/leanprover/lean4/tree/v4.37.1) and [Mathlib](https://github.com/leanprover-community/mathlib4/tree/v4.37.1) and their dependencies. Upstream authors retain their respective rights. The [Apache 2.0 license](verification/licenses/Apache-2.0.txt) accompanies the relevant upstream material.
+
+To check the archived export without submitting it to a proof checker, run
+
+```bash
+xz -dc verification/proofs.ndjson.xz | sha256sum
+```

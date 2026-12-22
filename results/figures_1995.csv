@@ -1,0 +1,49 @@
+panel,outcome,measure,bands,series,estimate_pct,lower_cap_pct,upper_cap_pct,y_plus_10_px_pct,y_minus_10_px_pct,status
+2A,consonants,percent correct,1,pooled,48,40,56,47,50,graph estimate
+2A,consonants,percent correct,2,pooled,69,63,76,68,71,graph estimate
+2A,consonants,percent correct,3,pooled,78,72,85,77,80,graph estimate
+2A,consonants,percent correct,4,pooled,89,85,93,88,90,graph estimate
+2A,consonants,percent correct,1,16Hz,38,29,,37,40,graph estimate
+2A,consonants,percent correct,2,16Hz,66,58,75,65,68,graph estimate
+2A,consonants,percent correct,3,16Hz,75,68,83,74,77,graph estimate
+2A,consonants,percent correct,4,16Hz,84,77,91,83,86,graph estimate
+2B,vowels,percent correct,1,pooled,35,24,47,34,37,graph estimate
+2B,vowels,percent correct,2,pooled,61,50,73,60,63,graph estimate
+2B,vowels,percent correct,3,pooled,88,82,94,87,90,graph estimate
+2B,vowels,percent correct,4,pooled,95,90,100,93,96,graph estimate
+2B,vowels,percent correct,1,16Hz,36,21,51,34,37,graph estimate
+2B,vowels,percent correct,2,16Hz,57,45,69,56,59,graph estimate
+2B,vowels,percent correct,3,16Hz,89,81,97,88,90,graph estimate
+2B,vowels,percent correct,4,16Hz,94,89,100,93,96,graph estimate
+2C,words in sentences,percent correct,1,pooled,3,,,1,4,graph estimate
+2C,words in sentences,percent correct,2,pooled,27,,45,26,29,graph estimate
+2C,words in sentences,percent correct,3,pooled,84,76,92,82,85,graph estimate
+2C,words in sentences,percent correct,4,pooled,96,92,100,94,97,graph estimate
+2C,words in sentences,percent correct,1,16Hz,3,,,1,4,graph estimate
+2C,words in sentences,percent correct,2,16Hz,11,2,19,9,12,graph estimate
+2C,words in sentences,percent correct,3,16Hz,66,53,79,65,68,graph estimate
+2C,words in sentences,percent correct,4,16Hz,88,81,,87,90,graph estimate
+3A,voicing,percent information received,1,pooled,67,,,65,68,graph estimate
+3A,voicing,percent information received,2,pooled,90,,,89,91,graph estimate
+3A,voicing,percent information received,3,pooled,94,,,92,95,graph estimate
+3A,voicing,percent information received,4,pooled,94,,,93,96,graph estimate
+3A,voicing,percent information received,1,16Hz,47,,,46,48,graph estimate
+3A,voicing,percent information received,2,16Hz,90,,,88,91,graph estimate
+3A,voicing,percent information received,3,16Hz,95,,,94,97,graph estimate
+3A,voicing,percent information received,4,16Hz,94,,,92,95,graph estimate
+3B,manner,percent information received,1,pooled,76,,,75,78,graph estimate
+3B,manner,percent information received,2,pooled,95,,,94,96,graph estimate
+3B,manner,percent information received,3,pooled,95,,,94,96,graph estimate
+3B,manner,percent information received,4,pooled,97,,,95,98,graph estimate
+3B,manner,percent information received,1,16Hz,53,,,52,54,graph estimate
+3B,manner,percent information received,2,16Hz,89,,,87,90,graph estimate
+3B,manner,percent information received,3,16Hz,87,,,85,88,graph estimate
+3B,manner,percent information received,4,16Hz,89,,,87,90,graph estimate
+3C,place,percent information received,1,pooled,16,,,14,17,graph estimate
+3C,place,percent information received,2,pooled,30,,,29,32,graph estimate
+3C,place,percent information received,3,pooled,45,,,44,47,graph estimate
+3C,place,percent information received,4,pooled,64,,,63,66,graph estimate
+3C,place,percent information received,1,16Hz,3,,,1,4,graph estimate
+3C,place,percent information received,2,16Hz,21,,,19,22,graph estimate
+3C,place,percent information received,3,16Hz,40,,,39,42,graph estimate
+3C,place,percent information received,4,16Hz,54,,,52,55,graph estimate

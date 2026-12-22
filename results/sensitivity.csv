@@ -1,0 +1,7 @@
+panel,outcome,shift_each_px,gap_pp,gap_min_pp,gap_max_pp,conditional_F_floor,excludes_F_below_0.01
+2A,consonants,0,5.231317,5.231317,5.231317,0.014368,yes
+2A,consonants,10,5.231317,2.384342,8.078292,0.002985,no
+2B,vowels,0,0.817923,0.817923,0.817923,0.000351,no
+2B,vowels,10,0.817923,-2.027027,3.662873,0.000000,no
+2C,words in sentences,0,10.363248,10.363248,10.363248,0.056383,yes
+2C,words in sentences,10,10.363248,7.514245,13.212251,0.029644,yes

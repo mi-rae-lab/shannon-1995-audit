@@ -1,0 +1,99 @@
+{
+  "version": "1.3.0",
+  "packagesDir": ".lake/packages",
+  "packages": [
+    {
+      "type": "path",
+      "dir": ".lean-local/mathlib4-4.37.1",
+      "name": "mathlib",
+      "scope": "",
+      "configFile": "lakefile.lean",
+      "manifestFile": "lake-manifest.json",
+      "inherited": false,
+      "copy": false
+    },
+    {
+      "type": "path",
+      "scope": "leanprover-community",
+      "name": "plausible",
+      "manifestFile": "lake-manifest.json",
+      "inherited": true,
+      "configFile": "lakefile.toml",
+      "dir": ".lean-local/packages/plausible",
+      "copy": false
+    },
+    {
+      "type": "path",
+      "scope": "leanprover-community",
+      "name": "LeanSearchClient",
+      "manifestFile": "lake-manifest.json",
+      "inherited": true,
+      "configFile": "lakefile.toml",
+      "dir": ".lean-local/packages/LeanSearchClient",
+      "copy": false
+    },
+    {
+      "type": "path",
+      "scope": "leanprover-community",
+      "name": "importGraph",
+      "manifestFile": "lake-manifest.json",
+      "inherited": true,
+      "configFile": "lakefile.toml",
+      "dir": ".lean-local/packages/importGraph",
+      "copy": false
+    },
+    {
+      "type": "path",
+      "scope": "leanprover-community",
+      "name": "proofwidgets",
+      "manifestFile": "lake-manifest.json",
+      "inherited": true,
+      "configFile": "lakefile.lean",
+      "dir": ".lean-local/packages/proofwidgets",
+      "copy": false
+    },
+    {
+      "type": "path",
+      "scope": "leanprover-community",
+      "name": "aesop",
+      "manifestFile": "lake-manifest.json",
+      "inherited": true,
+      "configFile": "lakefile.toml",
+      "dir": ".lean-local/packages/aesop",
+      "copy": false
+    },
+    {
+      "type": "path",
+      "scope": "leanprover-community",
+      "name": "Qq",
+      "manifestFile": "lake-manifest.json",
+      "inherited": true,
+      "configFile": "lakefile.toml",
+      "dir": ".lean-local/packages/Qq",
+      "copy": false
+    },
+    {
+      "type": "path",
+      "scope": "leanprover-community",
+      "name": "batteries",
+      "manifestFile": "lake-manifest.json",
+      "inherited": true,
+      "configFile": "lakefile.toml",
+      "dir": ".lean-local/packages/batteries",
+      "copy": false
+    },
+    {
+      "type": "path",
+      "scope": "leanprover",
+      "name": "Cli",
+      "manifestFile": "lake-manifest.json",
+      "inherited": true,
+      "configFile": "lakefile.toml",
+      "dir": ".lean-local/packages/Cli",
+      "copy": false
+    }
+  ],
+  "name": "shannon_audit",
+  "lakeDir": ".lake",
+  "fixedToolchain": true
+}

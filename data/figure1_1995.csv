@@ -1,0 +1,10 @@
+page,figure,parameter,value,unit,notes
+303,1,token,shoo cat,,Example spectrogram
+303,1,panel_order,original|4|3|2|1,bands,Top to bottom
+303,1,time_labels,0|0.5|1.0|1.5,s,Axis labels
+303,1,frequency_labels,0|2|4,kHz,Axis labels
+303,1,scale_endpoints,-60|0,dB,Relative shading scale
+303,1,two_band_divisions,1500,Hz,Caption
+303,1,three_band_divisions,800|1500,Hz,Caption
+303,1,four_band_divisions,800|1500|2500,Hz,Caption
+303,1,final_lowpass,4,kHz,Caption

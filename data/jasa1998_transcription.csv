@@ -1,0 +1,52 @@
+table,page,outcome,comparison,printed_t,df,printed_marker
+I,2470,Sentences,LIN-LIN vs STD-STD,7.26,7,a
+I,2470,Sentences,LOG-LOG vs STD-STD,4.76,7,a
+I,2470,Sentences,LIN-LIN vs LOG-LOG,-0.21,7,none
+I,2470,Vowels,LIN-LIN vs STD-STD,8.77,7,a
+I,2470,Vowels,LOG-LOG vs STD-STD,3.33,7,b
+I,2470,Vowels,LIN-LIN vs LOG-LOG,-3.41,7,b
+I,2470,Consonants,LIN-LIN vs STD-STD,0.85,7,none
+I,2470,Consonants,LOG-LOG vs STD-STD,4.11,7,a
+I,2470,Consonants,LIN-LIN vs LOG-LOG,2.41,7,b
+II,2471,Sentences,LIN-LOG vs STD-STD,32.19,7,a
+II,2471,Sentences,LOG-LIN vs STD-STD,83.71,7,a
+II,2471,Sentences,LIN-LOG vs single,2.24,7,none
+II,2471,Sentences,LOG-LIN vs single,0.50,7,none
+II,2471,Vowels,LIN-LOG vs STD-STD,15.50,7,a
+II,2471,Vowels,LOG-LIN vs STD-STD,10.49,7,a
+II,2471,Vowels,LIN-LOG vs single,-1.70,7,none
+II,2471,Vowels,LOG-LIN vs single,-3.17,7,a
+II,2471,Consonants,LIN-LOG vs STD-STD,9.58,7,a
+II,2471,Consonants,LOG-LIN vs STD-STD,9.80,7,a
+II,2471,Consonants,LIN-LOG vs single,0.66,7,none
+II,2471,Consonants,LOG-LIN vs single,1.22,7,none
+III,2473,Sentences,LIN 1 k vs LIN-LIN,22.24,7,a
+III,2473,Sentences,LIN 2 k vs LIN-LIN,28.64,7,a
+III,2473,Sentences,LIN 3 k vs LIN-LIN,27.58,7,a
+III,2473,Sentences,LIN 4 k vs LIN-LIN,31.44,7,a
+III,2473,Sentences,LOG 8 mm vs LOG-LOG,21.27,7,a
+III,2473,Vowels,LIN 1 k vs LIN-LIN,9.77,7,a
+III,2473,Vowels,LIN 2 k vs LIN-LIN,9.26,7,a
+III,2473,Vowels,LIN 3 k vs LIN-LIN,11.15,7,a
+III,2473,Vowels,LIN 4 k vs LIN-LIN,8.64,7,a
+III,2473,Vowels,LOG 8 mm vs LOG-LOG,11.43,7,a
+III,2473,Consonants,LIN 1 k vs LIN-LIN,0.74,7,none
+III,2473,Consonants,LIN 2 k vs LIN-LIN,4.33,7,a
+III,2473,Consonants,LIN 3 k vs LIN-LIN,6.56,7,a
+III,2473,Consonants,LIN 4 k vs LIN-LIN,9.43,7,a
+III,2473,Consonants,LOG 8 mm vs LOG-LOG,2.28,7,none
+IV,2474,Sentences,STD 3 dB,9.98,7,a
+IV,2474,Sentences,STD 6 dB,9.20,7,a
+IV,2474,Sentences,STD 18 dB,3.27,7,b
+IV,2474,Sentences,STD 200 Hz,2.09,7,none
+IV,2474,Sentences,STD Sine,-5.41,7,a
+IV,2474,Vowels,STD 3 dB,16.33,7,a
+IV,2474,Vowels,STD 6 dB,9.77,7,a
+IV,2474,Vowels,STD 18 dB,0.96,7,none
+IV,2474,Vowels,STD 200 Hz,2.43,7,b
+IV,2474,Vowels,STD Sine,0.29,7,none
+IV,2474,Consonants,STD 3 dB,10.81,7,a
+IV,2474,Consonants,STD 6 dB,10.35,7,a
+IV,2474,Consonants,STD 18 dB,3.14,7,b
+IV,2474,Consonants,STD 200 Hz,2.29,7,none
+IV,2474,Consonants,STD Sine,-1.90,7,none

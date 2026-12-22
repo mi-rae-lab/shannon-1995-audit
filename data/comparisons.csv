@@ -1,0 +1,16 @@
+study,experiment,material,condition,bands,measure,relation,percent,source_location,source_url
+Dorman et al. 1997,1,HINT,noise,4,words,is,94,p. 2407,https://embaudio.grame.fr/cochlear.pdf#page=6
+Dorman et al. 1997,1,consonants,noise,4,consonants,is,87,p. 2407,https://embaudio.grame.fr/cochlear.pdf#page=6
+Dorman et al. 1997,1,Iowa vowels,noise,4,vowels,is,76,p. 2407,https://embaudio.grame.fr/cochlear.pdf#page=6
+Dorman et al. 1997,2,Iowa vowels,unaltered mapping,4,vowels,is,76,p. 2409,https://embaudio.grame.fr/cochlear.pdf#page=8
+Dorman et al. 1997,2,Iowa vowels,reversed mapping,4,vowels,is,35,p. 2409,https://embaudio.grame.fr/cochlear.pdf#page=8
+Loizou et al. 1999,1,multiple talkers,sine,3,words,visual range,20..29,Fig. 1 p. 2100,https://ecs.utdallas.edu/loizou/cimplants/channels.pdf#page=4
+Loizou et al. 1999,1,multiple talkers,sine,4,words,is,63,p. 2099 text,https://ecs.utdallas.edu/loizou/cimplants/channels.pdf#page=3
+Zeng et al. 2005,2,CUNY,noise and sine summary,4,keywords,at least,80,Fig. 4 discussion,https://doi.org/10.1073/pnas.0406460102
+Zeng et al. 2005,2,HINT,noise and sine summary,4,keywords,at least,80,Fig. 4 discussion,https://doi.org/10.1073/pnas.0406460102
+Roberts et al. 2011,main,synthetic sentences,reconstructed trajectories,6,phonetic segments,is,28.1,Fig. 3 discussion,https://pmc.ncbi.nlm.nih.gov/articles/PMC3081737/
+Roberts et al. 2011,main,synthetic sentences,fixed resonances,6,phonetic segments,is,12.0,Fig. 3 discussion,https://pmc.ncbi.nlm.nih.gov/articles/PMC3081737/
+Kong et al. 2015,1,CUNY,vocoder alone,3,words,is,69,II.B.2.b,https://pmc.ncbi.nlm.nih.gov/articles/PMC4441702/
+Kong et al. 2015,1,IEEE,vocoder alone,3,words,is,36,II.B.2.b,https://pmc.ncbi.nlm.nih.gov/articles/PMC4441702/
+Kong et al. 2015,1,CUNY,vocoder alone,4,words,is,75,II.B.2.b,https://pmc.ncbi.nlm.nih.gov/articles/PMC4441702/
+Kong et al. 2015,1,IEEE,vocoder alone,4,words,is,43,II.B.2.b,https://pmc.ncbi.nlm.nih.gov/articles/PMC4441702/

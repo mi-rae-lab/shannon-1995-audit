@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 358" role="img" aria-labelledby="title desc">
+<title id="title">Word identification by band count</title>
+<desc id="desc">Approximate values digitized from Figure 2C. The pooled curve rises from 3 to 96 percent. The 16 Hz curve rises from 3 to 88 percent.</desc>
+<rect width="850" height="358" rx="12" fill="#f6f9fa"/>
+<g font-family="Arial,Helvetica,sans-serif" fill="#183548">
+<text x="24" y="33" font-size="22" font-weight="700" text-anchor="start" fill="#183548">Words identified in sentences</text>
+<text x="24" y="58" font-size="15" font-weight="400" text-anchor="start" fill="#183548">Graph estimates, rounded to whole percentages</text>
+<text x="24" y="94" font-size="14" font-weight="700" text-anchor="start" fill="#183548">Bands</text>
+<text x="653" y="84" font-size="14" font-weight="700" text-anchor="middle" fill="#006b68">Pooled</text>
+<text x="653" y="101" font-size="12" font-weight="400" text-anchor="middle" fill="#006b68">50 / 160 / 500 Hz</text>
+<text x="782" y="94" font-size="14" font-weight="700" text-anchor="middle" fill="#9b4c21">16 Hz</text>
+<path d="M111.0 108V298" stroke="#cedce1"/>
+<text x="111.0" y="97" font-size="12" font-weight="400" text-anchor="middle" fill="#183548">0%</text>
+<path d="M202.0 108V298" stroke="#cedce1"/>
+<text x="202.0" y="97" font-size="12" font-weight="400" text-anchor="middle" fill="#183548">20%</text>
+<path d="M293.0 108V298" stroke="#cedce1"/>
+<text x="293.0" y="97" font-size="12" font-weight="400" text-anchor="middle" fill="#183548">40%</text>
+<path d="M384.0 108V298" stroke="#cedce1"/>
+<text x="384.0" y="97" font-size="12" font-weight="400" text-anchor="middle" fill="#183548">60%</text>
+<path d="M475.0 108V298" stroke="#cedce1"/>
+<text x="475.0" y="97" font-size="12" font-weight="400" text-anchor="middle" fill="#183548">80%</text>
+<path d="M566.0 108V298" stroke="#cedce1"/>
+<text x="566.0" y="97" font-size="12" font-weight="400" text-anchor="middle" fill="#183548">100%</text>
+<text x="45" y="138" font-size="17" font-weight="700" text-anchor="middle" fill="#183548">1</text>
+<rect x="111" y="122" width="13.65" height="8" fill="#006b68" rx="3"/>
+<text x="653" y="139" font-size="17" font-weight="700" text-anchor="middle" fill="#006b68">3%</text>
+<rect x="111" y="136" width="13.65" height="8" fill="#9b4c21" rx="3"/>
+<text x="782" y="139" font-size="17" font-weight="700" text-anchor="middle" fill="#9b4c21">3%</text>
+<text x="45" y="185" font-size="17" font-weight="700" text-anchor="middle" fill="#183548">2</text>
+<rect x="111" y="169" width="122.85" height="8" fill="#006b68" rx="3"/>
+<text x="653" y="186" font-size="17" font-weight="700" text-anchor="middle" fill="#006b68">27%</text>
+<rect x="111" y="183" width="50.05" height="8" fill="#9b4c21" rx="3"/>
+<text x="782" y="186" font-size="17" font-weight="700" text-anchor="middle" fill="#9b4c21">11%</text>
+<text x="45" y="232" font-size="17" font-weight="700" text-anchor="middle" fill="#183548">3</text>
+<rect x="111" y="216" width="382.20" height="8" fill="#006b68" rx="3"/>
+<text x="653" y="233" font-size="17" font-weight="700" text-anchor="middle" fill="#006b68">84%</text>
+<rect x="111" y="230" width="300.30" height="8" fill="#9b4c21" rx="3"/>
+<text x="782" y="233" font-size="17" font-weight="700" text-anchor="middle" fill="#9b4c21">66%</text>
+<text x="45" y="279" font-size="17" font-weight="700" text-anchor="middle" fill="#183548">4</text>
+<rect x="111" y="263" width="436.80" height="8" fill="#006b68" rx="3"/>
+<text x="653" y="280" font-size="17" font-weight="700" text-anchor="middle" fill="#006b68">96%</text>
+<rect x="111" y="277" width="400.40" height="8" fill="#9b4c21" rx="3"/>
+<text x="782" y="280" font-size="17" font-weight="700" text-anchor="middle" fill="#9b4c21">88%</text>
+<text x="24" y="334" font-size="14" font-weight="400" text-anchor="start" fill="#183548">Source  ·  Shannon et al. (1995), Figure 2C. The paper does not define the error bars.</text>
+</g>
+</svg>

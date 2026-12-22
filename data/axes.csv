@@ -1,0 +1,7 @@
+panel,outcome,measure,crop_x,crop_y,y_at_100,y_at_0
+2A,consonants,percent correct,1820,380,56.5,759
+2B,vowels,percent correct,1820,380,54.5,757.5
+2C,words in sentences,percent correct,1820,380,53.5,755.5
+3A,voicing,percent information received,1820,1500,59,762.5
+3B,manner,percent information received,1820,1500,57,760.5
+3C,place,percent information received,1820,1500,57,760.5

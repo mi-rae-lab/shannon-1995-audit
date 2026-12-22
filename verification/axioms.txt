@@ -1,0 +1,29 @@
+"4.37.1"
+'ShannonExact.Anova.center_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShannonExact.Anova.residual_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShannonExact.Anova.ssError_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShannonExact.Anova.four_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShannonExact.Anova.ssFilter_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShannonExact.Anova.f_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShannonExact.Anova.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShannonExact.Report.printed_F_cannot_reject' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShannonExact.Report.upper_tail_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShannonExact.Report.other_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShannonExact.Report.pooling_example' does not depend on any axioms
+'ShannonExact.Report.sentence_capacity' does not depend on any axioms
+'ShannonExact.Report.rectification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShannonExact.Report.paired_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShannonExact.Scoring.rounded_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShannonExact.Scoring.rounding_witness' does not depend on any axioms
+'ShannonExact.Scoring.truncation_witness' does not depend on any axioms
+'ShannonExact.Scoring.denominator_witness' does not depend on any axioms
+'ShannonExact.Scoring.signed_rounded_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShannonExact.Tails.f_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShannonExact.Tails.t_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShannonExact.Thresholds.table_sizes' does not depend on any axioms
+'ShannonExact.Thresholds.all_classified' does not depend on any axioms
+'ShannonExact.Thresholds.fifty_matches' does not depend on any axioms
+'ShannonExact.Thresholds.unique_mismatch' depends on axioms: [propext, Classical.choice]
+'ShannonExact.Thresholds.negative_tail' does not depend on any axioms
+'ShannonExact.Thresholds.grade_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShannonExact.Thresholds.negative_tail_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
