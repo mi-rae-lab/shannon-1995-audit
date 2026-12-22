@@ -33,6 +33,9 @@ CSV files are UTF-8 with headers and decimal points. Blank fields mean that a qu
 | [tests_1998.csv](results/tests_1998.csv) | 51 | Two-sided p bounds at the displayed t and allowing ±0.005 for rounding. Column number starts at 1. The calculated category uses the strongest nominal threshold met. |
 | [probabilities.csv](results/probabilities.csv) | 7 | Tail probabilities at specific boundaries and reference critical values. |
 | [words.svg](results/words.svg) | 1 chart | A new drawing of the eight Figure 2C estimates. |
+| [filter-tail.svg](results/filter-tail.svg) | 1 chart | Upper-tail F(3,21) curve from the reference calculation, with the boundary and critical value from probabilities.csv. |
+| [reading-sensitivity.svg](results/reading-sensitivity.svg) | 1 chart | Ten-pixel displacement scenarios from sensitivity.csv against a conditional bound on the gap. |
+| [test-direction.svg](results/test-direction.svg) | 1 chart | Tail choices for the 1998 comparison at −3.17 using probabilities.csv, tests_1998.csv and symmetry. |
 
 Probability bounds enclose calculation or rounding uncertainty. They are not sampling confidence intervals. For very small probabilities, read the decimal text directly or use arbitrary-precision arithmetic. A spreadsheet may display fewer digits. The artificial examples in [Scoring.lean](ShannonExact/Scoring.lean) and [Report.lean](ShannonExact/Report.lean) illustrate logical possibilities only.
 

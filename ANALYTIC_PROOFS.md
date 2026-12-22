@@ -11,6 +11,10 @@ For the central F law with 3 and 21 degrees of freedom, the [principal theorem](
 
 Here and in the table, the F law is defined by normalizing its density on the positive half-line. The boundary is a reference calculation. The experiment's observed statistic and p-value remain unknown. In particular, the proof is compatible with a missing statistic or an intended probability label. This test concerns the envelope cutoff. The separate claim about word identification with three bands is outside its scope.
 
+![The F(3,21) upper tail falls from about 0.998584 at the printed boundary of 0.01 to 0.01 at the critical F of about 4.874. The observed statistic is unknown.](results/filter-tail.svg)
+
+The curve uses a logarithmic probability axis. The marked values come from the [archived intervals](results/probabilities.csv). The line between points illustrates the model. The proof covers every nonnegative F below the printed boundary.
+
 ## Seven enclosures checked directly in Lean
 
 Each pair consists of strict rational bounds. The type checks in [Endpoints.lean](Endpoints.lean) are generated from the archived [CSV](results/probabilities.csv). Exact division in the real numbers avoids floating-point roundoff. All three probability intervals have width 10⁻²⁰. Each critical-value interval has width 10⁻¹².
@@ -25,7 +29,13 @@ Each pair consists of strict rational bounds. The type checks in [Endpoints.lean
 | t two-sided 1% cutoff | 3.499483297350 | 3.499483297351 | uniqueT01 |
 | t one-sided 1% cutoff | 2.997951566868 | 2.997951566869 | uniqueTOneSided01 |
 
+## Test direction in the 1998 follow-up
+
+![For the 1998 vowel comparison at t = −3.17, the two-sided p-value is about 0.01571 and the lower-tail value is about 0.00785. Rounding by up to 0.005 leaves them on opposite sides of 0.01.](results/test-direction.svg)
+
 The t results concern the **1998 follow-up** ([DOI 10.1121/1.423774](https://doi.org/10.1121/1.423774)). For each of its 51 signed entries, [the rounding proof](ShannonAnalytic/Grades.lean) permits any real statistic within ±0.005 of the displayed value, including the endpoints. Under the unadjusted two-sided t(7) rule, the only disagreement is Table II's −3.17 with the 1% mark. A prespecified negative direction would support that mark throughout the rounding interval. The actual direction remains unknown. The 51 results are significance classifications. The three high-precision probability enclosures apply at the displayed F and t values.
+
+The [comparison data](results/tests_1998.csv) give the two-sided ranges. Symmetry gives half that probability for the negative tail throughout this interval. The [figure instructions](REPRODUCIBILITY.md#companion-figures) explain how to reproduce the plots.
 
 ## Proof route
 

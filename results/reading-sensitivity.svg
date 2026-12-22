@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="469" viewBox="0 0 960 469" role="img" aria-labelledby="title desc">
+<title id="title">Only the word gap stays outside the required range</title>
+<desc id="desc">The shaded region shows a necessary condition for F below 0.01 in the balanced model. Allowing ten pixels of vertical error per marker leaves the word gap above 7.51 points. These are sensitivity ranges with fixed calibration, not confidence intervals.</desc>
+<rect width="960" height="469" fill="#f6f9fa" rx="12"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="30.00" y="32.00" font-size="15" font-weight="700" fill="#006a68" text-anchor="start">1995   /   FIGURE 2     •     SENSITIVITY TO GRAPH READINGS</text>
+<text x="30.00" y="70.00" font-size="27" font-weight="700" fill="#163449" text-anchor="start">Only the word gap stays outside the required range</text>
+<text x="30.00" y="99.00" font-size="17" font-weight="400" fill="#455f71" text-anchor="start">Pooled 50, 160 and 500 Hz minus 16 Hz, averaged over the four band counts</text>
+<rect x="212.00" y="155.00" width="580.00" height="182.00" fill="white"/>
+<rect x="259.43" y="155.00" width="253.13" height="182.00" fill="#dcefea"/>
+<path d="M212.00 155.00L212.00 337.00" stroke="#cbd9e0" stroke-width="1" stroke-dasharray="none"/>
+<text x="212.00" y="360.00" font-size="16" font-weight="400" fill="#455f71" text-anchor="middle">−6</text>
+<path d="M270.00 155.00L270.00 337.00" stroke="#cbd9e0" stroke-width="1" stroke-dasharray="none"/>
+<text x="270.00" y="360.00" font-size="16" font-weight="400" fill="#455f71" text-anchor="middle">−4</text>
+<path d="M328.00 155.00L328.00 337.00" stroke="#cbd9e0" stroke-width="1" stroke-dasharray="none"/>
+<text x="328.00" y="360.00" font-size="16" font-weight="400" fill="#455f71" text-anchor="middle">−2</text>
+<path d="M386.00 155.00L386.00 337.00" stroke="#455f71" stroke-width="1" stroke-dasharray="none"/>
+<text x="386.00" y="360.00" font-size="16" font-weight="400" fill="#455f71" text-anchor="middle">0</text>
+<path d="M444.00 155.00L444.00 337.00" stroke="#cbd9e0" stroke-width="1" stroke-dasharray="none"/>
+<text x="444.00" y="360.00" font-size="16" font-weight="400" fill="#455f71" text-anchor="middle">2</text>
+<path d="M502.00 155.00L502.00 337.00" stroke="#cbd9e0" stroke-width="1" stroke-dasharray="none"/>
+<text x="502.00" y="360.00" font-size="16" font-weight="400" fill="#455f71" text-anchor="middle">4</text>
+<path d="M560.00 155.00L560.00 337.00" stroke="#cbd9e0" stroke-width="1" stroke-dasharray="none"/>
+<text x="560.00" y="360.00" font-size="16" font-weight="400" fill="#455f71" text-anchor="middle">6</text>
+<path d="M618.00 155.00L618.00 337.00" stroke="#cbd9e0" stroke-width="1" stroke-dasharray="none"/>
+<text x="618.00" y="360.00" font-size="16" font-weight="400" fill="#455f71" text-anchor="middle">8</text>
+<path d="M676.00 155.00L676.00 337.00" stroke="#cbd9e0" stroke-width="1" stroke-dasharray="none"/>
+<text x="676.00" y="360.00" font-size="16" font-weight="400" fill="#455f71" text-anchor="middle">10</text>
+<path d="M734.00 155.00L734.00 337.00" stroke="#cbd9e0" stroke-width="1" stroke-dasharray="none"/>
+<text x="734.00" y="360.00" font-size="16" font-weight="400" fill="#455f71" text-anchor="middle">12</text>
+<path d="M792.00 155.00L792.00 337.00" stroke="#cbd9e0" stroke-width="1" stroke-dasharray="none"/>
+<text x="792.00" y="360.00" font-size="16" font-weight="400" fill="#455f71" text-anchor="middle">14</text>
+<path d="M259.43 155.00L259.43 337.00" stroke="#006a68" stroke-width="2" stroke-dasharray="5 4"/>
+<path d="M512.57 155.00L512.57 337.00" stroke="#006a68" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="386.00" y="142.00" font-size="17" font-weight="700" fill="#006a68" text-anchor="middle">Required for F &lt; 0.01</text>
+<text x="929.00" y="142.00" font-size="17" font-weight="700" fill="#163449" text-anchor="end">Gap (points)</text>
+<text x="30.00" y="192.00" font-size="17" font-weight="600" fill="#163449" text-anchor="start">Consonants</text>
+<path d="M455.15 186.00L620.27 186.00" stroke="#163449" stroke-width="3" stroke-dasharray="none"/>
+<path d="M455.15 177.00L455.15 195.00" stroke="#163449" stroke-width="2.5" stroke-dasharray="none"/>
+<path d="M620.27 177.00L620.27 195.00" stroke="#163449" stroke-width="2.5" stroke-dasharray="none"/>
+<circle cx="537.71" cy="186.00" r="5" fill="#163449" stroke="#163449" stroke-width="3"/>
+<text x="927.00" y="192.00" font-size="19" font-weight="700" fill="#163449" text-anchor="end">5.23</text>
+<text x="30.00" y="252.00" font-size="17" font-weight="600" fill="#163449" text-anchor="start">Vowels</text>
+<path d="M327.22 246.00L492.22 246.00" stroke="#163449" stroke-width="3" stroke-dasharray="none"/>
+<path d="M327.22 237.00L327.22 255.00" stroke="#163449" stroke-width="2.5" stroke-dasharray="none"/>
+<path d="M492.22 237.00L492.22 255.00" stroke="#163449" stroke-width="2.5" stroke-dasharray="none"/>
+<circle cx="409.72" cy="246.00" r="5" fill="#163449" stroke="#163449" stroke-width="3"/>
+<text x="927.00" y="252.00" font-size="19" font-weight="700" fill="#163449" text-anchor="end">0.82</text>
+<text x="30.00" y="312.00" font-size="17" font-weight="600" fill="#163449" text-anchor="start">Words in sentences</text>
+<path d="M603.91 306.00L769.16 306.00" stroke="#99451c" stroke-width="3" stroke-dasharray="none"/>
+<path d="M603.91 297.00L603.91 315.00" stroke="#99451c" stroke-width="2.5" stroke-dasharray="none"/>
+<path d="M769.16 297.00L769.16 315.00" stroke="#99451c" stroke-width="2.5" stroke-dasharray="none"/>
+<circle cx="686.53" cy="306.00" r="5" fill="#99451c" stroke="#99451c" stroke-width="3"/>
+<text x="927.00" y="312.00" font-size="19" font-weight="700" fill="#99451c" text-anchor="end">10.36</text>
+<text x="502.00" y="389.00" font-size="17" font-weight="600" fill="#163449" text-anchor="middle">Difference in percentage points</text>
+<text x="30.00" y="423.00" font-size="16" font-weight="400" fill="#163449" text-anchor="start">Shading shows the balanced model’s necessary range (absolute gap below 100/√525 points).</text>
+<text x="30.00" y="448.00" font-size="16" font-weight="400" fill="#455f71" text-anchor="start">Whiskers allow ±10 pixels per marker at fixed calibration. They are not confidence intervals.</text>
+</g>
+</svg>

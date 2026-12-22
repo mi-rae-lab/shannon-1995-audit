@@ -16,6 +16,8 @@ The [middle column of p. 303](https://www.cns.nyu.edu/~david/courses/perceptionG
 
 Under the conventional upper-tail reference law, the boundary $F=0.01$ gives $p\approx0.998583960164933$. For any smaller nonnegative statistic the tail probability is larger. The 1% critical value is about 4.874046, consistent with the [NIST F table, 1% section, denominator df 21 and numerator df 3](https://www.itl.nist.gov/div898/handbook/eda/section3/eda3673.htm). The boundary calculation is **not** a recovered study p-value. A missing test value or shorthand for a p-value could explain the line. We cannot distinguish those possibilities from an analysis error.
 
+![The F(3,21) upper tail falls from about 0.998584 at the printed boundary of 0.01 to 0.01 at the critical F of about 4.874. The observed statistic is unknown.](results/filter-tail.svg)
+
 ### Conditional check using the design
 
 Assume an ordinary balanced repeated-measures analysis of one outcome, with eight listeners and four filter settings. Let $x_{ij}$ be each listener's proportion correct for filter $j$, averaged equally over the four band counts. Set $m_j$ to its across-listener mean. Write
@@ -31,9 +33,13 @@ F=\frac{SS_{\rm filter}/3}{SS_{\rm error}/21}
 \geq \frac{21}{4}\delta^2.
 $$
 
-Consequently a literal $F<0.01$ requires $\delta^2<1/525$, or an absolute difference below **4.37 percentage points**. This is a necessary condition. Satisfying it would not imply a small F. The bound concerns the average over band counts, not the separation of two points at one band count. The degrees of freedom are compatible with this model but do not identify it. Unequal weights, missing observations, transformed scores or a different error term require fresh analysis. No proof step uses pixels as observations.
+Consequently a literal $F<0.01$ requires $\delta^2<1/525$, or an absolute difference strictly below $100/\sqrt{525}$ percentage points (about 4.3644). This is a necessary condition. Satisfying it would not imply a small F. The bound concerns the average over band counts, not the separation of two points at one band count. The degrees of freedom are compatible with this model but do not identify it. Unequal weights, missing observations, transformed scores or a different error term require fresh analysis. No proof step uses pixels as observations.
 
 For an exploratory application, assume the plotted means have exactly the equal weights above. [Figure 2C readings](FIGURE_READINGS.md) imply a gap around 10.36 percentage points. Even moving every marker by up to ten pixels against the gap at fixed calibration leaves about 7.51 points, corresponding to a conditional F lower bound near 0.0296. This exceeds the printed 0.01 but falls far short of 4.874. The exercise cannot establish significance. Under the same perturbation the corresponding bounds for consonants and vowels cannot exclude a value below 0.01. The [sensitivity table](results/sensitivity.csv) includes all three outcomes.
+
+![In the balanced model, the absolute gap must be below about 4.36 percentage points. With each marker shifted by up to ten pixels, the word gap spans 7.51 to 13.21 points. Consonant and vowel ranges overlap the required region.](results/reading-sensitivity.svg)
+
+Each dot is a difference between two digitized series averaged over band counts. Only the word interval stays entirely outside the shaded region. That comparison depends on the model above and cannot establish a significant filter effect.
 
 ### What the figures support
 
@@ -60,6 +66,8 @@ The signed values and superscripts in the code were compared with the rendered p
 | [Table IV, p. 2474](https://cpb-us-e2.wpmucdn.com/faculty.sites.uci.edu/dist/6/480/files/2015/08/1998-Shannon-Zeng-Wygonski-JASA.pdf#page=8) | 7 / 3 / 5 | 15 of 15 |
 
 At Table II, vowels, fourth comparison (LOG–LIN versus single channel), the printed $t=-3.17$ carries the 1% annotation. Its two-sided p-value is approximately 0.01571. Even allowing $\pm0.005$ for printing, the range is approximately 0.01560–0.01582. A prespecified negative-tail test would instead give about 0.00785 and would support the annotation. The methods do not resolve the direction. Selecting the direction after seeing the sign would not justify a one-sided test. Table II defines only the 1% mark. The code's “b” is shorthand for the calculated 5%-only category, not a claim that Table II required a particular symbol.
+
+![For the 1998 vowel comparison at t = −3.17, the two-sided p-value is about 0.01571 and the lower-tail value is about 0.00785. Rounding by up to 0.005 leaves them on opposite sides of 0.01.](results/test-direction.svg)
 
 The [NIST t table, df 7](https://www.itl.nist.gov/div898/handbook/eda/section3/eda3672.htm) gives 2.365 and 3.499 for two-sided 5% and 1%, and 2.998 for one-sided 1%. The classifications are robust to half-unit rounding at the last printed digit of both inputs. The 51 cells are comparisons, not independent experiments. Agreement does not validate raw data, multiplicity control or model assumptions.
 

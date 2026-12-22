@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="406" viewBox="0 0 960 406" role="img" aria-labelledby="title desc">
+<title id="title">The 1% decision depends on the test direction</title>
+<desc id="desc">At t = −3.17 with 7 degrees of freedom, two-sided p is about 0.01571 and lower-tail p is about 0.00785. Both classifications hold across ±0.005.</desc>
+<rect width="960" height="406" fill="#f6f9fa" rx="12"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="30.00" y="32.00" font-size="15" font-weight="700" fill="#006a68" text-anchor="start">1998   /   VOWEL RECOGNITION     •     JASA, TABLE II, COLUMN 4</text>
+<text x="30.00" y="70.00" font-size="27" font-weight="700" fill="#163449" text-anchor="start">The 1% decision depends on the test direction</text>
+<text x="30.00" y="99.00" font-size="17" font-weight="400" fill="#455f71" text-anchor="start">LOG–LIN versus single channel    ·    t(7) = −3.17    ·    Unadjusted p-values</text>
+<rect x="242.00" y="154.00" width="660.00" height="141.00" fill="white"/>
+<rect x="242.00" y="154.00" width="220.00" height="141.00" fill="#e1f1ee"/>
+<path d="M242.00 154.00L242.00 295.00" stroke="#cbd9e0" stroke-width="1" stroke-dasharray="none"/>
+<text x="242.00" y="320.00" font-size="16" font-weight="400" fill="#455f71" text-anchor="middle">0.006</text>
+<path d="M352.00 154.00L352.00 295.00" stroke="#cbd9e0" stroke-width="1" stroke-dasharray="none"/>
+<text x="352.00" y="320.00" font-size="16" font-weight="400" fill="#455f71" text-anchor="middle">0.008</text>
+<path d="M462.00 154.00L462.00 295.00" stroke="#cbd9e0" stroke-width="1" stroke-dasharray="none"/>
+<text x="462.00" y="320.00" font-size="16" font-weight="400" fill="#455f71" text-anchor="middle">0.010</text>
+<path d="M572.00 154.00L572.00 295.00" stroke="#cbd9e0" stroke-width="1" stroke-dasharray="none"/>
+<text x="572.00" y="320.00" font-size="16" font-weight="400" fill="#455f71" text-anchor="middle">0.012</text>
+<path d="M682.00 154.00L682.00 295.00" stroke="#cbd9e0" stroke-width="1" stroke-dasharray="none"/>
+<text x="682.00" y="320.00" font-size="16" font-weight="400" fill="#455f71" text-anchor="middle">0.014</text>
+<path d="M792.00 154.00L792.00 295.00" stroke="#cbd9e0" stroke-width="1" stroke-dasharray="none"/>
+<text x="792.00" y="320.00" font-size="16" font-weight="400" fill="#455f71" text-anchor="middle">0.016</text>
+<path d="M902.00 154.00L902.00 295.00" stroke="#cbd9e0" stroke-width="1" stroke-dasharray="none"/>
+<text x="902.00" y="320.00" font-size="16" font-weight="400" fill="#455f71" text-anchor="middle">0.018</text>
+<path d="M462.00 147.00L462.00 295.00" stroke="#99451c" stroke-width="2.5" stroke-dasharray="6 4"/>
+<text x="462.00" y="138.00" font-size="17" font-weight="700" fill="#99451c" text-anchor="middle">1% cutoff</text>
+<text x="30.00" y="187.00" font-size="19" font-weight="700" fill="#163449" text-anchor="start">Two-sided</text>
+<text x="30.00" y="211.00" font-size="16" font-weight="400" fill="#455f71" text-anchor="start">Above 1%</text>
+<path d="M769.94 190.00L781.97 190.00" stroke="#006a68" stroke-width="3" stroke-dasharray="none"/>
+<path d="M769.94 181.00L769.94 199.00" stroke="#006a68" stroke-width="2.5" stroke-dasharray="none"/>
+<path d="M781.97 181.00L781.97 199.00" stroke="#006a68" stroke-width="2.5" stroke-dasharray="none"/>
+<circle cx="775.93" cy="190.00" r="2" fill="#006a68" stroke="#006a68" stroke-width="3"/>
+<text x="795.93" y="196.00" font-size="18" font-weight="700" fill="#006a68" text-anchor="start">0.01571</text>
+<text x="775.93" y="216.00" font-size="15" font-weight="400" fill="#455f71" text-anchor="middle">0.01560 to 0.01582</text>
+<text x="30.00" y="257.00" font-size="19" font-weight="700" fill="#163449" text-anchor="start">Lower tail</text>
+<text x="30.00" y="281.00" font-size="16" font-weight="400" fill="#455f71" text-anchor="start">Below 1%</text>
+<path d="M340.97 260.00L346.99 260.00" stroke="#006a68" stroke-width="3" stroke-dasharray="none"/>
+<path d="M340.97 251.00L340.97 269.00" stroke="#006a68" stroke-width="2.5" stroke-dasharray="none"/>
+<path d="M346.99 251.00L346.99 269.00" stroke="#006a68" stroke-width="2.5" stroke-dasharray="none"/>
+<circle cx="343.97" cy="260.00" r="2" fill="#006a68" stroke="#006a68" stroke-width="3"/>
+<text x="363.97" y="266.00" font-size="18" font-weight="700" fill="#006a68" text-anchor="start">0.00785</text>
+<text x="327.97" y="286.00" font-size="15" font-weight="400" fill="#455f71" text-anchor="middle">0.00780 to 0.00791</text>
+<text x="30.00" y="356.00" font-size="17" font-weight="400" fill="#163449" text-anchor="start">Dots use the printed t. Whiskers cover rounding from −3.175 to −3.165.</text>
+<text x="30.00" y="382.00" font-size="16" font-weight="400" fill="#455f71" text-anchor="start">A lower-tail test would require a prespecified direction. The paper leaves the direction unclear.</text>
+</g>
+</svg>

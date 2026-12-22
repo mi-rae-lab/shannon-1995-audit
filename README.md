@@ -34,6 +34,12 @@ Starting with the specified central F(3,21) and Student t(7) densities, Lean now
 
 The F test concerns envelope cutoff. It does not test the descriptive claim about the number of frequency bands. These findings warrant a request for clarification. They do not establish research misconduct.
 
+### Reading the filter test
+
+![The F(3,21) upper tail falls from about 0.998584 at the printed boundary of 0.01 to 0.01 at the critical F of about 4.874. The observed statistic is unknown.](results/filter-tail.svg)
+
+The open circle shows the boundary of the printed inequality. The shaded region begins at the 1% critical value. See the [proof and numerical bounds](ANALYTIC_PROOFS.md#main-result), the [effect of graph-reading error](STATISTICAL_NOTES.md#conditional-check-using-the-design) and the [separate 1998 test-direction comparison](ANALYTIC_PROOFS.md#test-direction-in-the-1998-follow-up).
+
 ## Evidence available here
 
 - [97 source-linked entries](data/study_parameters.csv) document design settings, printed claims, ambiguities and derived quantities from four publications.
@@ -60,6 +66,7 @@ Run the following commands for the complete verification with the [specified too
 ```bash
 sha256sum -c SHA256SUMS
 bash verify.sh
+python3 -B plot_checks.py --check
 ```
 
 [Run log](verification/run.txt) · [Original proof replay](verification/replay.txt) · [Analytic proof replay](verification/analytic-replay.txt) · [Axiom report](verification/axioms.txt) · [File checksums](SHA256SUMS)
